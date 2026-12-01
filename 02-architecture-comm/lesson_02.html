@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2.2 Aorta（Zenoh 46 话题）主干道与 ROS 2 兼容子集 | VBOT EDU 架构与通信</title>
-<meta name="description" content="VBOT EDU 架构与通信模块 Lesson 02：拆解 ROS 2 DDS 与 Aorta(Zenoh) 的协议巴别塔，速查 46 条核心话题，掌握板载节点与 rmw_zenoh_cpp 两套破壁方案。">
+<title>2.2 Aorta 主干道与 ROS 2 兼容子集 | VBOT DEV 架构通信</title>
 <style>
 /* ===== 风格契约 v1 · 预设 A 清爽技术文档风（全教程统一，勿改） ===== */
 :root{
@@ -21,6 +20,7 @@
   --font-mono:"Cascadia Code",Consolas,"JetBrains Mono","Courier New",monospace;
 }
 /* ===== 风格契约结束 ===== */
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.8;font-size:16px}
@@ -123,6 +123,29 @@ footer.nav .dir{display:block;font-size:12px;color:var(--muted);margin-bottom:2p
 footer.nav .ttl{display:block;font-size:15px;color:var(--accent-dark);font-weight:600}
 footer.nav a.home-link{flex:0 0 auto;text-align:center}
 
+/* 甘特时间线 */
+.gantt{margin:20px 0}
+.gantt .row{display:flex;align-items:center;margin:8px 0}
+.gantt .lbl{width:190px;font-size:13.5px;color:var(--fg);flex-shrink:0}
+.gantt .track{flex:1;position:relative;height:28px;background:var(--card);border:1px solid var(--border);border-radius:6px}
+.gantt .bar{position:absolute;top:3px;bottom:3px;background:linear-gradient(90deg,var(--accent),#22d3ee);border-radius:5px;color:#fff;font-size:11.5px;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.gantt .axis{display:flex;margin-left:190px;font-size:11.5px;color:var(--muted)}
+.gantt .axis span{flex:1;text-align:left}
+
+/* 决策流程图 */
+.flow{display:flex;flex-direction:column;align-items:center;margin:24px 0}
+.fnode{border:2px solid var(--accent);background:var(--accent-light);border-radius:var(--radius);padding:10px 18px;font-size:14px;text-align:center;max-width:460px}
+.fnode b{color:var(--accent-dark)}
+.fnode.start{border-radius:99px;background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.fnode.decision{background:var(--warn-bg);border-color:var(--warn-bd)}
+.fnode.end{border-radius:99px;background:var(--ok-bg);border-color:var(--ok-bd);color:#15803d;font-weight:600}
+.fdown{color:var(--accent);font-size:18px;line-height:1.5;text-align:center}
+.fdown small{display:block;font-size:12px;color:var(--muted)}
+.fbranch{display:flex;gap:28px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin:4px 0}
+.fcol{display:flex;flex-direction:column;align-items:center}
+.fcol .tag-y{font-size:12px;font-weight:700;color:#15803d;background:var(--ok-bg);border:1px solid var(--ok-bd);border-radius:99px;padding:1px 10px;margin-bottom:4px}
+.fcol .tag-n{font-size:12px;font-weight:700;color:#92400e;background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:99px;padding:1px 10px;margin-bottom:4px}
+
 /* 交互小实验 */
 .lab{background:var(--card);border:1px solid var(--accent);border-radius:var(--radius);padding:18px 20px;margin:26px 0}
 .lab h4{margin:0 0 6px;color:var(--accent-dark);font-size:16px}
@@ -147,6 +170,8 @@ footer.nav a.home-link{flex:0 0 auto;text-align:center}
   .topo{flex-direction:column;align-items:center}
   .topo .link{min-width:auto;padding:6px 0}
   .topo .link .arrow{transform:rotate(90deg)}
+  .gantt .lbl{width:110px;font-size:12px}
+  .gantt .axis{margin-left:110px}
   .fbranch{flex-direction:column;align-items:center;gap:8px}
 }
 /* 打印 */
@@ -158,115 +183,32 @@ footer.nav a.home-link{flex:0 0 auto;text-align:center}
   a{color:var(--fg);text-decoration:none}
 }
 
-/* ===== 本课专属：Lesson 02（仅追加，不改配色 / 字体 / 间距体系） ===== */
-/* 目录“返回目录”不参与编号 */
-.toc .home::before{content:none}
-/* 关键数字 */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 12px;text-align:center}
-.stat b{display:block;font-size:22px;line-height:1.35;color:var(--accent-dark)}
-.stat span{font-size:12.5px;color:var(--muted)}
 
-/* 协议隔离巴别塔 */
-.babel{display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:14px;align-items:stretch;margin:26px 0}
-.zone{border:2px solid var(--border);border-radius:var(--radius);padding:14px;background:var(--bg)}
-.zone.dds{border-color:var(--muted);background:var(--card)}
-.zone.zenoh{border-color:var(--accent);background:var(--accent-light)}
-.zone-h{font-weight:700;font-size:14.5px;color:var(--accent-dark);margin-bottom:10px;line-height:1.5}
-.zone.dds .zone-h{color:var(--muted)}
-.zone-h span{display:block;font-size:11.5px;font-weight:400;color:var(--muted);font-family:var(--font-mono)}
-.chip{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12.5px;margin:6px 0;line-height:1.55}
-.chip code{font-size:11.5px;padding:0 4px}
-.chip.dim{color:var(--muted)}
-.chip.bridge{border-style:dashed;border-color:var(--accent);background:var(--tip-bg);color:var(--accent-dark);font-weight:600}
-.zone-note{font-size:12px;color:var(--danger-bd);margin-top:8px;font-weight:600;line-height:1.5}
-.rift{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 0;text-align:center}
-.rift-x{width:34px;height:34px;border-radius:50%;background:var(--danger-bg);border:2px solid var(--danger-bd);color:var(--danger-bd);font-weight:700;font-size:18px;line-height:30px}
-.rift-t{font-size:12.5px;font-weight:700;color:var(--danger-bd)}
-.rift-s{font-size:11.5px;color:var(--muted);line-height:1.55}
-.bridge-box{margin-top:10px;width:100%;border:1px dashed var(--accent);border-radius:8px;background:var(--bg);padding:8px 6px;font-size:11.5px;color:var(--accent-dark);line-height:1.55}
-.bridge-box b{display:block;font-family:var(--font-mono);font-size:10.5px;word-break:break-all}
-.bridge-box span{color:var(--muted)}
+img{max-width:100%;border-radius:var(--radius)}
+p>img{border:1px solid var(--border);display:block;margin:18px auto 6px}
+p>img+em,figure+em{display:block;text-align:center;font-size:13px;color:var(--muted)}
+blockquote{border-left:4px solid var(--tip-bd);background:var(--tip-bg);border-radius:0 var(--radius) var(--radius) 0;padding:10px 18px;margin:20px 0;font-size:15px}
+blockquote p{margin:6px 0}
+video{border-radius:var(--radius);border:1px solid var(--border);background:#000}
+pre.mermaid{background:var(--card);border:1px dashed var(--accent);color:var(--muted);font-size:12.5px}
+pre.mermaid::before{content:"流程图源码（mermaid）";display:block;font-size:11px;color:var(--accent);margin-bottom:6px;font-family:var(--font-body)}
+hr{border:none;border-top:1px solid var(--border);margin:32px 0}
+mjx-container{overflow-x:auto;max-width:100%}
 
-/* 两方案对比流程 */
-.duel{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
-.scheme{border:1px solid var(--border);border-radius:var(--radius);padding:16px;background:var(--bg)}
-.scheme.a{border-color:var(--accent);background:var(--card)}
-.scheme.b{border-style:dashed}
-.scheme-h{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.scheme-h b{font-size:14.5px;color:var(--accent-dark)}
-.scheme.b .scheme-h b{color:var(--muted)}
-.pill{font-size:11px;font-weight:700;border-radius:99px;padding:1px 9px;background:var(--ok-bg);border:1px solid var(--ok-bd);color:#15803d;white-space:nowrap}
-.pill.gray{background:var(--card);border-color:var(--border);color:var(--muted)}
-.path{display:flex;flex-direction:column;gap:0}
-.pstep{border:1px solid var(--border);border-radius:8px;background:var(--bg);padding:8px 10px;font-size:12.5px;text-align:center;line-height:1.5}
-.pstep b{display:block;font-size:12.5px;color:var(--fg)}
-.pstep small{color:var(--muted);font-size:11.5px}
-.pstep.hot{border-color:var(--accent);background:var(--accent-light)}
-.parr{text-align:center;color:var(--accent);font-size:14px;line-height:1.45}
-.scheme.b .parr{color:var(--muted)}
-.scheme-note{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.6}
-
-/* 46 话题表 */
-.table-scroll{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
-.table-scroll table{margin:0;min-width:640px}
-.table-scroll td code{white-space:nowrap}
-.topic-table{min-width:720px}
-.topic-table th.grp{background:var(--accent-light);color:var(--accent-dark);font-size:13px;letter-spacing:.02em;border-top:2px solid var(--accent)}
-.topic-table td:first-child{font-weight:600}
-.topic-table code{white-space:nowrap}
-.topic-table .tnote{font-size:12.5px;color:var(--muted);background:var(--bg)}
-.table-note{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.7}
-.scroll-hint{display:none}
-
-/* 实验：下拉与轨迹 */
-.lab .lab-lead{color:var(--fg);font-size:14.5px;margin:0 0 12px}
-.labgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-.labfield{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted);line-height:1.5}
-.labfield select{padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:var(--font-body);font-size:14px;background:var(--bg);color:var(--fg);width:100%}
-.labfield select:focus{outline:2px solid var(--accent-light);border-color:var(--accent)}
-.lab button.ghost{background:var(--bg);color:var(--muted);border:1px solid var(--border)}
-.lab button.ghost:hover{background:var(--card);color:var(--fg);border-color:var(--accent)}
-.result .verdict{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 10px;margin-right:8px;border:1px solid transparent;white-space:nowrap;vertical-align:1px}
-.result.ok .verdict{background:#dcfce7;border-color:var(--ok-bd);color:#15803d}
-.result.bad .verdict{background:#fee2e2;border-color:var(--danger-bd);color:#b91c1c}
-.result.warn .verdict{background:#fef3c7;border-color:var(--warn-bd);color:#92400e}
-.result code{background:rgba(255,255,255,.65)}
-.trace{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;padding:12px;border:1px dashed var(--border);border-radius:8px;background:var(--bg);font-size:12.5px}
-.trace[hidden]{display:none}
-.tstep{border:1px solid var(--border);border-radius:7px;padding:4px 9px;background:var(--card);color:var(--fg);line-height:1.5}
-.tstep small{display:block;font-size:10.5px;color:var(--muted)}
-.tstep.good{border-color:var(--ok-bd);background:var(--ok-bg);color:#15803d}
-.tstep.bad{border-color:var(--danger-bd);background:var(--danger-bg);color:#b91c1c;font-weight:600}
-.tarr{color:var(--muted);font-size:12px}
-.lab-hint{font-size:12px;color:var(--muted);margin-top:8px}
-
-@media (max-width:768px){
-  .babel{grid-template-columns:1fr}
-  .rift{flex-direction:row;flex-wrap:wrap;justify-content:center}
-  .bridge-box{width:auto;margin-top:0}
-  .duel{grid-template-columns:1fr}
-  .labgrid{grid-template-columns:1fr}
-  .trace{gap:4px;flex-direction:column;align-items:stretch}
-  .tarr{transform:rotate(90deg);text-align:center}
-  .tstep{text-align:center}
-  .scroll-hint{display:block;font-size:12px;color:var(--muted);margin:6px 0 0;text-align:right}
-}
-/* ===== 本课专属样式结束 ===== */
 </style>
+
 </head>
 <body>
 
 <nav class="toc" id="nav">
-  <div class="brand">VBOT EDU 架构与通信</div>
+  <div class="brand">VBOT DEV 架构通信</div>
   <div class="sub">模块 02 · Lesson 02</div>
   <ol>
-    <li><a href="#s0">巴别塔：协议隔离根因</a></li>
-    <li><a href="#s1">46 条核心话题速查</a></li>
-    <li><a href="#s2">破壁两套方案</a></li>
-    <li><a href="#s3">Aorta 命令行万能探针</a></li>
-    <li><a href="#s4">小实验：话题穿越测试</a></li>
-    <li><a href="#s5">本课小结</a></li>
+    <li><a href="#s1">根因：两条协议栈的边界</a></li>
+    <li><a href="#s2">开放接口全景（48 路由 + 25 service + RCP action）</a></li>
+    <li><a href="#s3">类型系统：FlatBuffers 与 aorta_msgs</a></li>
+    <li><a href="#s4">官方 SDK 标准接入</a></li>
+    <li><a href="#s5">Aorta CLI 万能探针（排障杀手锏）</a></li>
   </ol>
   <a class="home" href="index.html">← 返回目录</a>
 </nav>
@@ -277,484 +219,338 @@ footer.nav a.home-link{flex:0 0 auto;text-align:center}
 <header class="lesson">
   <div class="badges">
     <span class="badge no">Lesson 02</span>
-    <span class="badge safe">安全级别：信息型（informational）</span>
-    <span class="badge ver">固件基准 V1.6.0</span>
+    <span class="badge safe">安全级别：信息型</span>
+    <span class="badge ver">应用基准 V1.6.0-15 / -17</span>
   </div>
-  <h1>Aorta（Zenoh 46 话题）主干道与 ROS 2 兼容子集</h1>
-  <p class="meta">预计阅读 12 分钟 · 前置课程：<a href="lesson_01.html">2.1 双大脑硬件架构拆解与物理边界</a> · 关键词：Aorta · Zenoh · rmw_zenoh_cpp · Domain 178</p>
+  <h1>2.2 Aorta 主干道与 ROS 2 兼容子集</h1>
+  <p class="meta">唯一官方事实源：<a href="https://github.com/VitaDynamics/vbot-lab">VitaDynamics/vbot-lab</a>（release/V1.6.0）· 源文档 <a href="2.2-zenoh-and-ros2-bridge.md">2.2-zenoh-and-ros2-bridge.md</a></p>
 </header>
 
 <details class="talk">
-  <summary>🎙️ 展开直播口播导语（讲师版）</summary>
-  <div class="body">
-    <p>“各位直播间的同学们，请大家打起十二分精神！本节是整套进阶体系中价值最高、最容易拯救你生命的一堂课！几乎 90% 的 ROS 老手在刚拿到这台机器狗时，都会经历长达数天的怀疑人生：‘为什么我在自己笔记本电脑上明明能 ping 通机器狗，执行 <code>ros2 topic list</code> 甚至能看到话题名字，但执行 <code>ros2 topic echo /imu_raw</code> 却像死水一潭，半天吐不出来一个字节？为什么向 <code>/vel_cmd</code> 投递速度包，机器狗却稳如泰山、毫无反应？’答案只有一句话：<b>Aorta 通信总线才是整个系统的绝对主力主干道，ROS 2 在这里仅仅是一个本地兼容子集！</b>今天我们就来彻底拆穿这个‘通信巴别塔’的秘密！”</p>
-  </div>
+<summary>🎙️ 展开直播口播导语</summary>
+<div class="body">
+<p><em>“为什么电脑上的 ROS 2 发指令狗根本不听？因为 <strong>Aorta (Zenoh) 才是原生主干道</strong>，ROS 2 只是设备本机的 bridge 兼容子集！今天把 48 条开放路由、25 个 service 和 RCP action 的全景图铺开，再教你用官方 Python/C++ SDK 正确接入。”</em></p>
+</div>
 </details>
 
-<h2 id="goals" style="margin-top:24px;border-bottom:none;padding-bottom:0;font-size:17.5px">本课学习目标</h2>
-<ul class="goals">
-  <li>说清 ROS 2 DDS 与 Aorta（Zenoh）为什么互相“看不见”：协议栈不同、Domain 隔离与 ACL 静默丢弃三重叠加</li>
-  <li>记住 46 条核心话题 = 43 条遥测输出 + 3 条控制输入，能查到常用话题的 Aorta 原生路由与 ROS 2 桥接名</li>
-  <li>用方案 A 在板载节点跑通通信，理解共享内存路径 &lt; 0.2 毫秒的意义</li>
-  <li>仅在外接 GPU 工作站场景下使用方案 B（<code>rmw_zenoh_cpp</code> + Domain 178）</li>
-  <li>用 <code>aorta topic list</code> / <code>echo</code> / <code>service list</code> / <code>schema get</code> 四条命令 3 秒摸清总线状况</li>
+<p>事实源：<a href="https://github.com/VitaDynamics/vbot-lab/blob/main/docs/interfaces/aorta-ros2.zh-CN.md">vbot-lab <code>docs/interfaces/aorta-ros2.zh-CN.md</code></a>。</p>
+<h2 id="s1">🔍 一、根因：两条协议栈的边界</h2>
+<ul>
+<li><strong>Aorta</strong> 是原生通信层（Zenoh 传输，FlatBuffers 序列化）。设备 CLI（<code>aorta topic/service/schema/action</code>）直接访问；</li>
+<li><strong><code>aorta_ros2_bridge</code></strong> 由系统启动，把<strong>部分已公开接口</strong>映射为 ROS 2 Humble 话题/服务——不是完全等价的另一套接口；</li>
+<li>bridge 的 DDS 传输<strong>仅限设备本机</strong>（<code>ROS_LOCALHOST_ONLY=1</code>，Domain 178）。<strong>电脑上装 ROS 2 设相同 Domain 也收不到</strong>——这不是 bug，是设计边界；</li>
+<li>电脑侧接入的正解：<strong>Aorta Python/C++ SDK</strong>（发布版 wheel / Bazel 制品），或设备端 CLI + SSH。</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+    Robot[&quot;机器人服务 (Aorta/Zenoh)&quot;] --&gt; Bridge[&quot;aorta_ros2_bridge&lt;br&gt;(设备本机, Domain 178)&quot;]
+    Robot --&gt; CLI[&quot;设备 aorta CLI&quot;]
+    Robot --&gt; SDK[&quot;Aorta Python/C++ SDK&lt;br&gt;(设备 venv / 交叉编译)&quot;]
+    Bridge --&gt; LocalROS[&quot;设备本机 ros2 topic/service&quot;]
+    DevPC[&quot;开发者电脑&quot;] -- SSH --&gt; CLI
+</code></pre>
+<h2 id="s2">🛣️ 二、开放接口全景（48 路由 + 25 service + RCP action）</h2>
+<p>topic 表共 <strong>48 条 Aorta 路由：44 个订阅输出 + 4 个控制输入</strong>。按功能域速查（完整字段以 <a href="https://github.com/VitaDynamics/vbot-lab/blob/main/docs/interfaces/aorta-ros2.zh-CN.md">接口表</a> 为准）：</p>
+<h3>订阅输出（节选常用）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">功能域</th>
+<th style="text-align: left;">Aorta topic</th>
+<th style="text-align: left;">ROS 2 topic</th>
+<th style="text-align: left;">Aorta 根类型 → ROS 类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">电池</td>
+<td style="text-align: left;"><code>/bms_state</code></td>
+<td style="text-align: left;"><code>/bms_state</code></td>
+<td style="text-align: left;"><code>bms.BmsState</code> → <code>lowlevel_msg/BmsState</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">机身 IMU</td>
+<td style="text-align: left;"><code>/imu_raw</code></td>
+<td style="text-align: left;"><code>/imu_raw</code></td>
+<td style="text-align: left;"><code>aorta.topic.sensor.Imu</code> → <code>sensor_msgs/Imu</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">雷达点云</td>
+<td style="text-align: left;"><code>/lidar_points</code></td>
+<td style="text-align: left;"><code>/lidar_points</code></td>
+<td style="text-align: left;"><code>foxglove.PointCloud</code> → <code>sensor_msgs/PointCloud2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">头部触摸</td>
+<td style="text-align: left;"><code>/uwb/head_touch</code></td>
+<td style="text-align: left;"><code>/uwb/head_touch</code></td>
+<td style="text-align: left;"><code>aorta.uwb.HeadTouchEvent</code> → <code>aorta_msgs/HeadTouchEvent</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">左/右相机 H.265</td>
+<td style="text-align: left;"><code>/image_left_raw/h265</code>（另有 <code>_half</code>/<code>_quarter</code>/<code>_undistort</code> 变体）</td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;"><code>foxglove.CompressedVideo</code> → <code>foxglove_msgs/CompressedVideo</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">2D 目标检测</td>
+<td style="text-align: left;"><code>/perception/detections2d</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;"><code>perception.Detection2DArray</code> → <code>vision_msgs/Detection2DArray</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">人体关键点</td>
+<td style="text-align: left;"><code>/perception/poses</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;"><code>perception.PoseDetection</code> → <code>vision_msgs/PoseDetection</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">运动状态</td>
+<td style="text-align: left;"><code>/locomotion/status</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;"><code>locomotion.LocomotionStatus</code> → <code>software_msgs/LocomotionStatus</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">任务报告</td>
+<td style="text-align: left;"><code>/locomotion/body/task_report</code>、<code>/locomotion/action_report</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;"><code>aorta.topic.task.TaskReport</code> 等</td>
+</tr>
+<tr>
+<td style="text-align: left;">ASR 文本</td>
+<td style="text-align: left;"><code>/speech/asr_result</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;"><code>aorta.topic.speech.AsrResult</code> → <code>aorta_msgs/AsrResult</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">语音事件</td>
+<td style="text-align: left;"><code>/voice/event</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;"><code>aorta.voice.VoiceEvent</code> → <code>aorta_msgs/VoiceEvent</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">系统状态</td>
+<td style="text-align: left;"><code>/system/sm_status</code></td>
+<td style="text-align: left;"><code>/sm/status</code></td>
+<td style="text-align: left;"><code>sm.SmStatus</code> → <code>software_msgs/SystemStateMachineStatus</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">OTA 版本</td>
+<td style="text-align: left;"><code>/ota_version</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;"><code>aorta.topic.system_monitor.OtaVersion</code> → <code>std_msgs/String</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">SLAM</td>
+<td style="text-align: left;"><code>/slam/status</code>、<code>/odometry</code>、<code>/slam/grid_map/compressed</code></td>
+<td style="text-align: left;">同名 / <code>/grid_map/compressed</code></td>
+<td style="text-align: left;">见 <a href="https://github.com/VitaDynamics/vbot-lab/blob/main/docs/guides/mapping-localization.zh-CN.md">建图定位指南</a></td>
+</tr>
+</tbody>
+</table>
+<h3>控制输入（4 条，发布即可能触发物理行为）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">用途</th>
+<th style="text-align: left;">Aorta topic</th>
+<th style="text-align: left;">ROS 2 topic</th>
+<th style="text-align: left;">类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">摇杆输入</td>
+<td style="text-align: left;"><code>/locomotion/joy</code></td>
+<td style="text-align: left;"><code>/joy</code></td>
+<td style="text-align: left;"><code>locomotion.Joy</code> → <code>sensor_msgs/Joy</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>速度输入</strong></td>
+<td style="text-align: left;"><code>/locomotion/velocity_command</code></td>
+<td style="text-align: left;"><code>/vel_cmd</code></td>
+<td style="text-align: left;"><code>aorta.topic.navigation.Twist</code> → <code>geometry_msgs/Twist</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">耳灯亮度调制</td>
+<td style="text-align: left;"><code>/light/ear_modulation</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;"><code>aorta.topic.peripheral.EarModulation</code>（value ∈ [0,1]）</td>
+</tr>
+<tr>
+<td style="text-align: left;">扬声器 PCM</td>
+<td style="text-align: left;"><code>/audio/play_pcm</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;"><code>aorta.topic.audio.PcmPlayback</code>（16kHz/16bit/单声道）</td>
+</tr>
+</tbody>
+</table>
+<p>ROS bridge 对控制输入实施<strong>单写者占用、校验与输入中断超时</strong>；会话结束运动路由发送终止零指令。这些是 <strong>bridge 行为</strong>，直接 Aorta 发布者不自动继承。</p>
+<h3>常用 service（请求/响应，共 25 个）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Aorta service</th>
+<th style="text-align: left;">ROS 2 service</th>
+<th style="text-align: left;">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/firmware_version/{motor,servo,lidar,uwb}</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;">固件查询（<code>target_device_type</code> 0–3）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/get_jpeg_images</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;">JPEG 单帧（响应尺寸以实际 VSE 通道为准）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/display_node/play_emotion</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;">播放表情</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/light_node/control</code> / <code>/light_node/gradient</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;">耳灯灯效 / 渐变</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/locomotion/set_run_mode</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;">切换运行模式（站起 MANUAL）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/locomotion/lowlevel_action</code></td>
+<td style="text-align: left;"><code>/sm/action/lowlevel</code></td>
+<td style="text-align: left;">机身动作（趴下/安全停止/策略）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/locomotion/head_action</code></td>
+<td style="text-align: left;"><code>/head_action</code></td>
+<td style="text-align: left;">头部角度/轨迹</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/locomotion/control_enable</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;">暂停/恢复控制循环（<code>std_srvs/SetBool</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/speech/set_speak</code></td>
+<td style="text-align: left;"><code>/set_speak</code></td>
+<td style="text-align: left;">TTS 播报 / 音效播放</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/speech_control</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;">语音策略查询/修改</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/volume_control</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;">音量查询/调整</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/slam/set_slam_mode</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;">建图/保存/定位模式</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/rcp/function_input</code></td>
+<td style="text-align: left;"><code>/function_input</code></td>
+<td style="text-align: left;">RCP 兼容提交（仅受理）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/function/following</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;">跟随/导航模式</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/system/power_saving/enable</code></td>
+<td style="text-align: left;">同名</td>
+<td style="text-align: left;">低功耗模式</td>
+</tr>
+</tbody>
+</table>
+<h3>RCP action</h3>
+<p><code>/rcp/execute_task</code> 是 <strong>action</strong>（<code>ExecuteTaskGoal/Result/FeedbackData</code> ↔ <code>aorta_msgs/action/ExecuteTask</code>），支持反馈、终态与取消——详见 <a href="../03-embodied-agent/lesson_01.html">3.1 课</a>。</p>
+<h2 id="s3">📦 三、类型系统：FlatBuffers 与 aorta_msgs</h2>
+<ul>
+<li><strong>Aorta 侧</strong>：FlatBuffers Schema 位于 vbot-lab <code>schemas/aorta/</code>，Python 生成代码随 <code>aorta-msgs</code> / <code>vbot-edu-msgs</code> wheel 交付；</li>
+<li><strong>ROS 侧</strong>：<code>.msg/.srv/.action</code> 定义位于 <code>schemas/ros2/</code>（<code>aorta_msgs</code>、<code>function_msgs</code>、<code>speech_msgs</code> 等），bridge 路由与 QoS 限制记录在 <code>schemas/ros2/routes.json</code>；</li>
+<li><strong>路由同名 ≠ 语义等价</strong>：解码前分别查 Aorta Schema 与 ROS 类型；部分字段在桥接中拆分、合并或省略（如 GNSS fusion 拆成两条 ROS 输出、UWB 交互上下文不进 ROS）。</li>
+</ul>
+<h2 id="s4">🐍 四、官方 SDK 标准接入</h2>
+<h3>Python（<code>packages/aorta/python</code>）</h3>
+<p>从 <a href="https://github.com/VitaDynamics/vbot-lab/releases/tag/edu-sdk-2026.10.31">edu-sdk-2026.10.31 Release</a> 下载四个配套 wheel（<code>aorta-sdk</code>、<code>aorta-msgs</code>、<code>vbot-edu-msgs</code> 均 <code>2026.10.20</code> + <code>flatbuffers 25.12.19</code>），按平台选 <code>linux_aarch64</code>（S100）/ <code>linux_x86_64</code> / <code>macosx_11_0_arm64</code>：</p>
+<div class="codewrap"><span class="lang">bash</span><pre><code class="language-bash">python -m pip install --no-index --find-links artifacts/wheelhouse \
+  aorta-sdk==2026.10.20 aorta-msgs==2026.10.20 vbot-edu-msgs==2026.10.20 flatbuffers==25.12.19
+</code></pre></div>
+<p>订阅范式（源自 <code>recipes/subscribe-state/main.py</code>）：</p>
+<div class="codewrap"><span class="lang">python</span><pre><code class="language-python">from recipes.common import device_node, inbox, parser, run
+import time
+
+with device_node(&quot;my_app&quot;) as (sdk, node):
+    from locomotion.LocomotionStatus import LocomotionStatus
+    with inbox(node, sdk, &quot;/locomotion/status&quot;) as receive:   # 有界队列 16
+        deadline = time.monotonic() + 10
+        msg = LocomotionStatus.GetRootAs(receive(deadline), 0)
+        print(msg.HeartbeatSeq(), msg.Posture(), msg.Motion())
+</code></pre></div>
+<p>Service 范式（源自 <code>recipes/service-call/main.py</code>，以耳灯状态查询为例）：</p>
+<div class="codewrap"><span class="lang">python</span><pre><code class="language-python">from recipes.common import device_node, rpc
+
+with device_node(&quot;my_app&quot;) as (sdk, node):
+    import get_light_status_schema_meta as schema
+    from aorta.services.peripheral.GetLightStatusResponse import GetLightStatusResponse
+
+    def fill(builder, header):
+        schema.GetLightStatusRequestStart(builder)
+        schema.GetLightStatusRequestAddAortaHeader(builder, header)
+        return schema.GetLightStatusRequestEnd(builder)
+
+    resp = rpc(node, sdk, &quot;/light_node/status&quot;, schema, GetLightStatusResponse, fill, timeout=10)
+    print(resp.Status(), resp.CurrentMode(), resp.CurrentBrightness())
+</code></pre></div>
+<h3>C++（<code>packages/aorta/cpp</code>）</h3>
+<p>SDK 版本 <code>2026.10.20</code>、ABI 13、Schema pack <code>2026.10.20-v4</code>。Bazel 交叉编译 ARM64 设备二进制，部署二进制 + 动态库即可运行，设备无需 Python venv。见 <a href="https://github.com/VitaDynamics/vbot-lab/blob/main/packages/aorta/cpp/README.zh-CN.md">C++ SDK 指南</a>。</p>
+<h2 id="s5">🛠️ 五、Aorta CLI 万能探针（排障杀手锏）</h2>
+<p>在设备 shell（已加载 1.1 环境）逐条限时执行：</p>
+<div class="codewrap"><span class="lang">bash</span><pre><code class="language-bash">timeout 15s aorta topic list                          # 活跃话题清单
+timeout 15s aorta topic echo /imu_raw --count 1       # 采样 1 条 IMU 验证总线
+timeout 15s aorta service list                        # 注册的 service
+timeout 15s aorta schema get /locomotion/status --describe   # 数据结构契约
+timeout 15s aorta action info /rcp/execute_task       # RCP provider 信息（不提交目标）
+</code></pre></div>
+<ul>
+<li>列表可能含 <code>absent</code> 条目：可列出 ≠ 有数据到达；</li>
+<li>部分输出仅在有订阅者时激活；事件流两次事件之间安静属正常；</li>
+<li>退出码 <code>124</code> = 观测窗口内没收到样本，不能据此判定接口不可用，更不能据此放行控制动作。</li>
 </ul>
 
-<h2 id="s0">一、根因拆解：协议隔离的“巴别塔”</h2>
 
-<p>传统 ROS 2（从 Foxy 到 Humble）默认采用基于 <b>DDS</b>（Data Distribution Service）的中间件，其中最普及的实现是 eProsima 的 <b>FastRTPS</b>，而它严重依赖局域网内频繁的 <b>UDP 组播发现</b>机制。</p>
-
-<p>在追求高带宽视频流传输与端侧微秒级确定性的现代化具身机器人上，VBOT 自研了 <b>Aorta 通信框架</b>——底层基于 Eclipse 顶级开源项目 <b>Zenoh</b> 协议构建。两套协议栈各跑各的，于是就有了这座“通信巴别塔”：</p>
-
-<div class="babel" role="img" aria-label="协议隔离示意图：左侧为 PC 上的 ROS 2 DDS 域（Domain 0，FastRTPS 组播发现），右侧为主板上的 Aorta Zenoh 域（Domain 178，46 条核心话题），中间是不可直连的屏障与仅在本机回环桥接的 aorta_ros2_bridge">
-  <div class="zone dds">
-    <div class="zone-h">ROS 2 DDS 域<span>PC · 默认 Domain 0</span></div>
-    <div class="chip">开发节点 / 调试终端</div>
-    <div class="chip">RMW：<code>rmw_fastrtps_cpp</code></div>
-    <div class="chip dim">UDP 组播发现</div>
-    <div class="chip dim"><code>ros2 topic echo</code> 持续无输出</div>
-    <div class="zone-note">看得到残留话题名，收不到真实载荷</div>
-  </div>
-  <div class="rift">
-    <div class="rift-x">×</div>
-    <div class="rift-t">两侧不可直连</div>
-    <div class="rift-s">DDS 报文无法穿透 Zenoh Session 屏障<br>PC Domain 0 ≠ 主板 Domain 178</div>
-    <div class="bridge-box"><b>aorta_ros2_bridge</b><span>板载协议转接器<br>仅 127.0.0.1 桥接</span></div>
-  </div>
-  <div class="zone zenoh">
-    <div class="zone-h">Aorta（Zenoh）域<span>主板 · ROS_DOMAIN_ID=178</span></div>
-    <div class="chip">Aorta 原生总线 · 开放 46 条核心话题</div>
-    <div class="chip bridge">aorta_ros2_bridge → 本地 ROS 2 子集</div>
-    <div class="chip dim">底盘 14 关节运控与传感器硬件驱动</div>
-    <div class="chip dim">共享内存（POSIX Shared Memory）</div>
-  </div>
-</div>
-
-<p>一句话总结图意：<b>你 PC 上的 ROS 2 域和主板上的 Aorta 域，中间没有默认直通的车道。</b>桥接器只长在主板这一侧，而且仅在本地回环上工作。</p>
-
-<h3>为什么会出现“能看到话题却收不到数据”的灵异现象？</h3>
-
-<ol class="steps">
-  <li><b>网络层假握手</b>偶尔看到的节点信息，往往来自此前残留的组播缓存；真实的底层数据载荷全部流淌在 Zenoh 会话内，DDS 订阅者根本无法解包。</li>
-  <li><b>域隔离（Domain Isolation）</b>板载 ROS 2 系统被硬件严格约束在 <code>ROS_DOMAIN_ID=178</code>；如果你的电脑运行在默认的 Domain 0，两者在物理逻辑端口上根本不在同一个次元。</li>
-  <li><b>ACL 访问控制表的“静默丢弃”</b>Aorta 内部配备了经过强类型校验的 <b>56 行 EDU Schema 规则</b>。任何未在白名单中声明的非法话题名或非法数据类型，在总线层面会被直接静默丢弃——既不报错，也不响应，表现就是完全没有反应。</li>
-</ol>
-
-<div class="callout danger"><span class="t">🚨 能 ping 通，不等于能收数据</span>ICMP 只证明 IP 层可达，数据要走的是协议层。排障时按顺序核对三件事：<b>协议栈</b>（DDS 还是 Zenoh）、<b>域号</b>（是不是 178）、<b>白名单</b>（话题名与消息类型是否在 56 行 EDU Schema 内）。</div>
-
-<h2 id="s1">二、46 条 Aorta 核心话题全景速查</h2>
-
-<p>Aorta 总线向开发者一次性开放了 <b>46 条核心话题</b>——包括 <b>43 条高频遥测输出</b>与 <b>3 条控制输入</b>。下表按运动控制、感知、音频与灯光、系统分组，照录官方速查表中的 9 条常用核心路径：左列是主干道上的 Aorta 原生路由，右列是板载 ROS 2 桥接后你熟悉的名字。</p>
-
-<div class="stats">
-  <div class="stat"><b>46</b><span>条核心话题</span></div>
-  <div class="stat"><b>43 + 3</b><span>遥测输出 + 控制输入</span></div>
-  <div class="stat"><b>178</b><span>强制 ROS Domain</span></div>
-  <div class="stat"><b>&lt; 0.2 ms</b><span>板载共享内存延迟</span></div>
-</div>
-
-<div class="table-scroll">
-<table class="topic-table">
-  <thead>
-    <tr><th>功能模块</th><th>Aorta 原生路由（主干道）</th><th>ROS 2 本地桥接话题</th><th>传输语义 / 频次 / 消息类型</th></tr>
-  </thead>
-  <tbody>
-    <tr><th class="grp" colspan="4">运动控制与遥控</th></tr>
-    <tr>
-      <td>底盘速度输入</td>
-      <td><code>/locomotion/velocity_command</code></td>
-      <td><b><code>/vel_cmd</code></b></td>
-      <td><b>唯一合法底盘速度写入</b>，20Hz 连续输入（<code>Twist</code>）</td>
-    </tr>
-    <tr>
-      <td>手柄遥控输入</td>
-      <td><code>/locomotion/joy</code></td>
-      <td><code>/joy</code></td>
-      <td>模拟遥控器摇杆与按键状态（<code>Joy</code>）</td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr><th class="grp" colspan="4">感知与视觉</th></tr>
-    <tr>
-      <td>机身高频姿态</td>
-      <td><code>/imu_raw</code></td>
-      <td><code>/lowlevel/imu_raw</code></td>
-      <td>100Hz 原始加速度计 / 陀螺仪 / 四元数（<code>Imu</code>）</td>
-    </tr>
-    <tr>
-      <td>360° 激光雷达</td>
-      <td><code>/lidar_points</code></td>
-      <td><code>/vbot/lidar/point_cloud</code></td>
-      <td>10Hz 三维空间深度点云（<code>PointCloud2</code>）</td>
-    </tr>
-    <tr>
-      <td>双目视频流</td>
-      <td><code>/image_left_raw/h265</code></td>
-      <td>—</td>
-      <td>H.265 硬件视频压缩编码流（需 Aorta SDK）</td>
-    </tr>
-    <tr>
-      <td>17 点人体骨骼</td>
-      <td><code>/perception/poses</code></td>
-      <td><code>/perception/poses</code></td>
-      <td>NPU 内置骨骼模型推理结果（Logit 置信度）</td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr><th class="grp" colspan="4">音频与灯光（外设输入）</th></tr>
-    <tr>
-      <td>耳灯调制输入</td>
-      <td><code>/light/ear_modulation</code></td>
-      <td><code>/light/ear_modulation</code></td>
-      <td>左右耳 RGB 灯光动态调制输入</td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr><th class="grp" colspan="4">系统与任务编排</th></tr>
-    <tr>
-      <td>BMS 电池健康</td>
-      <td><code>/bms_state</code></td>
-      <td><code>/vbot/bms_state</code></td>
-      <td>实时电量百分比、母线电压、各电芯温度</td>
-    </tr>
-    <tr>
-      <td>RCP 任务编排</td>
-      <td><code>/rcp/execute_task</code></td>
-      <td><code>/rcp/execute_task</code></td>
-      <td>Action 动作流服务（支持 DAG 任务图）</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-<p class="scroll-hint">← 左右滑动查看完整表格 →</p>
-<p class="table-note">说明：官方速查表仅列出上述 9 条常用核心路径；音频等其余话题未在源文档中给出具体路由名，本课不作臆造，完整 46 条请以主板实机的 <code>aorta topic list</code> 输出为准。</p>
-
-<div class="callout warn"><span class="t">⚠️ 两个容易踩的坑</span>第一，底盘速度只有 <code>/vel_cmd</code>（原生 <code>/locomotion/velocity_command</code>）这一条合法写入通道，20Hz 连续输入 <code>Twist</code>；第二，话题名或消息类型一旦不在 56 行白名单内，总线会<b>静默丢弃</b>，不会给你任何报错——看起来就像“发出去石沉大海”。</div>
-
-<h2 id="s2">三、破壁两套方案：板载节点 vs PC Zenoh 插件</h2>
-
-<p>要让数据跨过这座巴别塔，官方给了两条路。路线一旦选错，后面所有配置和排障都是白费——先看两条数据路径的本质差异：</p>
-
-<div class="duel" role="img" aria-label="两方案数据路径对比：方案 A 板载节点经 POSIX 共享内存直达 Aorta 总线；方案 B 在 PC 上使用 rmw_zenoh_cpp 经 Zenoh 会话接入 Aorta 总线">
-  <div class="scheme a">
-    <div class="scheme-h"><span class="pill">★★★★★ 强烈推荐</span><b>方案 A：板载节点</b></div>
-    <div class="path">
-      <div class="pstep"><b>你的节点（板载）</b><small>SSH 登录计算主板直接运行</small></div>
-      <div class="parr">↓</div>
-      <div class="pstep hot"><b>POSIX 共享内存</b><small>零拷贝 · 延迟 &lt; 0.2 ms</small></div>
-      <div class="parr">↓</div>
-      <div class="pstep"><b>Aorta 总线（Zenoh）</b><small>46 条核心话题</small></div>
-      <div class="parr">↓</div>
-      <div class="pstep"><b>运控 / 传感器驱动</b><small>底盘 14 关节与硬件</small></div>
-    </div>
-    <p class="scheme-note">数据不出主板，完全摆脱 Wi-Fi 丢包困扰。</p>
-  </div>
-  <div class="scheme b">
-    <div class="scheme-h"><span class="pill gray">仅外接 GPU 工作站</span><b>方案 B：PC + Zenoh RMW</b></div>
-    <div class="path">
-      <div class="pstep"><b>你的节点（PC）</b><small>如外挂 RTX 4090 移动工作站</small></div>
-      <div class="parr">↓</div>
-      <div class="pstep hot"><b>rmw_zenoh_cpp</b><small>RMW_IMPLEMENTATION</small></div>
-      <div class="parr">↓</div>
-      <div class="pstep"><b>Zenoh 会话</b><small>ROS_DOMAIN_ID=178</small></div>
-      <div class="parr">↓</div>
-      <div class="pstep"><b>Aorta 总线 · 桥接话题</b><small>如 /lowlevel/imu_raw</small></div>
-    </div>
-    <p class="scheme-note">用于订阅全量激光点云等重负载场景，日常调试不作为默认路线。</p>
-  </div>
-</div>
-
-<h3>方案 A：板载节点运行模式（强烈推荐 ★★★★★）</h3>
-
-<p><b>一句话法则：不要在你的电脑上去费劲编译配置一整套 RMW，直接 SSH 登录到机器狗计算主板上写代码！</b></p>
-
-<ul class="goals">
-  <li><b>零拷贝极速通信</b>：节点间直接通过 Linux 共享内存（POSIX Shared Memory）通信，传输延迟 <b>&lt; 0.2 毫秒</b>，完全摆脱 Wi-Fi 丢包困扰；</li>
-  <li><b>环境完全开箱即用</b>：主板出厂即预装了完全匹配的 <code>aorta-sdk</code> 与 <code>vbot_ros2_msgs</code>。</li>
-</ul>
-
-<p><b>板载快速启动环境配置：</b>在计算主板终端的 <code>~/.bashrc</code> 尾部，确保包含官方标准注入块：</p>
-
-<div class="codewrap"><span class="lang">bash</span><button class="copy" type="button">复制</button>
-<pre><code># 激活板载 ROS 2 与 Aorta 运行时
-source /opt/vita/ros/humble/setup.bash
-source /opt/vita/aorta/ros/local_setup.bash
-
-# 强制绑定本地回环与官方 178 域
-export ROS_DOMAIN_ID=178
-export ROS_LOCALHOST_ONLY=1
-export ZENOH_SESSION_CONFIG_URI=/opt/vita/aorta/edu/edu_session.json5</code></pre>
-</div>
-
-<div class="callout ok"><span class="t">✅ 三行 export 各司其职</span><code>ROS_DOMAIN_ID=178</code> 对齐官方域；<code>ROS_LOCALHOST_ONLY=1</code> 强制绑定本地回环；<code>ZENOH_SESSION_CONFIG_URI</code> 指向 EDU 会话配置 <code>edu_session.json5</code>。写进 <code>~/.bashrc</code> 后记得重新登录或 <code>source ~/.bashrc</code> 使其生效。</div>
-
-<h3>方案 B：PC 安装 Zenoh RMW 插件（仅外接 GPU 工作站）</h3>
-
-<p>如果你有一台外挂的 RTX 4090 移动工作站，需要订阅全量激光点云，可以按官方三步走：</p>
-
-<div class="codewrap"><span class="lang">bash</span><button class="copy" type="button">复制</button>
-<pre><code># 1. 在 PC 上安装 Zenoh RMW
-sudo apt update &amp;&amp; sudo apt install ros-humble-rmw-zenoh-cpp
-
-# 2. 导出环境变量
-export RMW_IMPLEMENTATION=rmw_zenoh_cpp
-export ROS_DOMAIN_ID=178
-# 3. 此时再执行 echo 即可畅通接收数据流
-ros2 topic echo /lowlevel/imu_raw</code></pre>
-</div>
-
-<div class="callout warn"><span class="t">⚠️ 方案 B 的三个前提，缺一不可</span>PC 上装好 <code>ros-humble-rmw-zenoh-cpp</code>；<code>RMW_IMPLEMENTATION=rmw_zenoh_cpp</code> 已导出；<code>ROS_DOMAIN_ID=178</code> 已对齐。源文档同时标注板载桥接器“仅在 127.0.0.1 桥接”，因此方案 B 的定位是外接 GPU 工作站的专用通道，日常开发请优先方案 A。</div>
-
-<h3>怎么选：一张表定路线</h3>
-
-<div class="table-scroll">
-<table>
-  <thead>
-    <tr><th>维度</th><th>方案 A：板载节点</th><th>方案 B：PC + Zenoh RMW</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>代码运行位置</td><td>计算主板（SSH 登录）</td><td>你的 PC</td></tr>
-    <tr><td>通信路径</td><td>POSIX 共享内存 → Aorta 总线</td><td><code>rmw_zenoh_cpp</code> → Zenoh 会话 → Aorta 总线</td></tr>
-    <tr><td>延迟</td><td>&lt; 0.2 ms</td><td>源文档未给出指标</td></tr>
-    <tr><td>适用场景</td><td>日常开发、高频运控、现场调测</td><td>外接 GPU 工作站订阅全量点云</td></tr>
-    <tr><td>环境准备</td><td>主板预装 <code>aorta-sdk</code> 与 <code>vbot_ros2_msgs</code>，注入环境变量即可</td><td><code>apt</code> 安装 <code>ros-humble-rmw-zenoh-cpp</code>，再导出两个环境变量</td></tr>
-  </tbody>
-</table>
-</div>
-<p class="scroll-hint">← 左右滑动查看完整表格 →</p>
-
-<h2 id="s3">四、Aorta 命令行万能探针（排障杀手锏）</h2>
-
-<p>在计算主板上，善用官方提供的 <code>aorta</code> CLI 工具，能在 3 秒内摸清总线状况：</p>
-
-<div class="codewrap"><span class="lang">bash</span><button class="copy" type="button">复制</button>
-<pre><code># 1. 查看总线上当前所有活跃的话题清单
-aorta topic list
-
-# 2. 采样 1 条 IMU 原始报文验证总线是否真的活蹦乱跳
-aorta topic echo /imu_raw --count 1
-
-# 3. 检查所有注册的 RPC 服务
-aorta service list
-
-# 4. 打印指定话题的底层数据结构契约描述
-aorta schema get /imu_raw --describe</code></pre>
-</div>
-
-<h3>四条命令分别回答什么问题</h3>
-
-<div class="table-scroll">
-<table>
-  <thead>
-    <tr><th>命令</th><th>回答的问题</th><th>典型使用时机</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>aorta topic list</code></td><td>总线上现在有哪些活跃话题？</td><td>刚接手设备，确认话题是否真的起来了</td></tr>
-    <tr><td><code>aorta topic echo /imu_raw --count 1</code></td><td>总线是否真的在出数据？</td><td><code>ros2 topic echo</code> 卡住时，先验证源头是否有数据</td></tr>
-    <tr><td><code>aorta service list</code></td><td>注册了哪些 RPC 服务？</td><td>调用 Action / RPC 之前确认服务在线</td></tr>
-    <tr><td><code>aorta schema get /imu_raw --describe</code></td><td>这个话题的底层结构契约是什么？</td><td>写解析代码前对齐字段与类型，避免被 56 行白名单丢弃</td></tr>
-  </tbody>
-</table>
-</div>
-<p class="scroll-hint">← 左右滑动查看完整表格 →</p>
-
-<div class="callout"><span class="t">💡 排障顺序不要反</span>先跑 <code>aorta topic echo /imu_raw --count 1</code> 确认总线有数据，再用 <code>ros2 topic echo</code> 验证桥接。探针有数据、PC 收不到 → 按“桥接话题 → Domain → RMW”三层核对；探针也没数据 → 问题在总线或驱动层，先别折腾 ROS 2 环境。</div>
-
-<h2 id="s4">五、🧪 小实验：话题穿越测试</h2>
-
-<p>下面把真实排障场景压缩成一次点击：选一条话题，再选代码运行的位置，看看数据能不能穿过协议边界抵达你的节点。判定结果会同时给出原因和关键配置。</p>
-
-<div class="lab">
-  <p class="lab-lead"><b>选择话题与运行位置，点击“测试连通”。</b></p>
-  <div class="labgrid">
-    <label class="labfield" for="lab-topic">① 话题（ROS 2 桥接名 · 消息类型）
-      <select id="lab-topic">
-        <option value="vel_cmd">/vel_cmd · 底盘速度（Twist）</option>
-        <option value="imu">/lowlevel/imu_raw · 机身高频姿态（Imu）</option>
-        <option value="poses">/perception/poses · 17 点人体骨骼</option>
-        <option value="lidar">/vbot/lidar/point_cloud · 360° 激光雷达</option>
-        <option value="bms">/vbot/bms_state · BMS 电池健康</option>
-        <option value="image">/image_left_raw/h265 · 双目视频流</option>
-      </select>
-    </label>
-    <label class="labfield" for="lab-place">② 运行位置
-      <select id="lab-place">
-        <option value="board">板载节点（SSH 登录计算主板）</option>
-        <option value="pc_rmw">PC + Zenoh RMW 插件（rmw_zenoh_cpp）</option>
-        <option value="pc_dds">PC 裸 ROS 2 DDS（默认 FastRTPS）</option>
-      </select>
-    </label>
-  </div>
-  <div class="labrow">
-    <button id="lab-btn" type="button">测试连通</button>
-    <button id="lab-reset" class="ghost" type="button">重置</button>
-  </div>
-  <div id="lab-res" class="result" role="status" aria-live="polite"></div>
-  <div id="lab-trace" class="trace" hidden></div>
-  <p class="lab-hint">提示：改动任一选项后需重新测试；判定逻辑只依据本课源文档中的路由、桥接与 Domain 事实。</p>
-</div>
-
-<h2 id="s5">六、本课小结</h2>
-
-<p>把这一课压缩成三句话：<b>主干道是 Aorta，不是 ROS 2；ROS 2 数据只走板载本地桥接；跨设备调试先对齐 Domain 178 与 RMW。</b></p>
-
-<div class="table-scroll">
-<table>
-  <thead>
-    <tr><th>你现在的处境</th><th>首选做法</th><th>关键动作</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>日常写算法、调运控</td><td>方案 A：板载节点</td><td>SSH 上主板，注入 <code>ROS_DOMAIN_ID=178</code> / <code>ROS_LOCALHOST_ONLY=1</code> / <code>edu_session.json5</code></td></tr>
-    <tr><td>外接 GPU 工作站拉点云</td><td>方案 B：PC Zenoh RMW</td><td>安装 <code>ros-humble-rmw-zenoh-cpp</code>，导出 <code>rmw_zenoh_cpp</code> 与 Domain 178</td></tr>
-    <tr><td>怀疑总线没数据</td><td><code>aorta</code> 探针</td><td><code>aorta topic echo /imu_raw --count 1</code> 先验证源头</td></tr>
-    <tr><td>不知道话题结构或类型</td><td><code>aorta schema</code></td><td><code>aorta schema get /imu_raw --describe</code>，对照 56 行白名单</td></tr>
-  </tbody>
-</table>
-</div>
-<p class="scroll-hint">← 左右滑动查看完整表格 →</p>
-
-<div class="callout ok"><span class="t">🏆 黄金铁律</span><b>Aorta 是主动脉，ROS 2 是小支流，通信对齐 Domain 178，写代码直接上板载！</b>PC 裸 DDS 永远 echo 不到 Aorta 数据——下次再遇到“能看到话题却收不到数据”，先回到这三句话。</div>
-
-<ul class="goals">
-  <li>PC 默认 Domain 0 + FastRTPS，与主板 Domain 178 + Zenoh 之间没有默认直连通道</li>
-  <li>46 条核心话题 = 43 条遥测 + 3 条控制输入；底盘唯一合法速度入口是 <code>/vel_cmd</code></li>
-  <li>排障先跑 <code>aorta</code> 探针确认总线活着，再查 ROS 2 桥接、Domain 与 RMW</li>
-</ul>
-
-<div class="callout"><span class="t">⏭️ 下一课预告</span>通信主干已经摸清，接下来就该部署环境了：标准容器怎么搭？官方标准的五步部署法怎么跑通？下一课进入 <a href="lesson_03.html">2.3 规范化开发环境搭建与生产级 Python 骨架</a>。</div>
-
-</div>
-
-<div class="wrap" style="padding-top:0">
 <footer class="nav">
-  <a href="lesson_01.html"><span class="dir">← 上一课</span><span class="ttl">2.1 双大脑硬件架构拆解与物理边界</span></a>
-  <a class="home-link" href="index.html"><span class="dir">目录</span><span class="ttl">返回目录</span></a>
-  <a href="lesson_03.html" style="text-align:right"><span class="dir">下一课 →</span><span class="ttl">2.3 规范化开发环境搭建与生产级 Python 骨架</span></a>
+<a href="lesson_01.html"><span class="dir">← 上一课</span><span class="ttl">2.1 双脑硬件架构</span></a>
+<a class="home-link" href="index.html"><span class="dir">📚</span><span class="ttl">模块目录</span></a>
+<a href="lesson_03.html"><span class="dir">下一课 →</span><span class="ttl">2.3 开发环境与 AI Coding</span></a>
 </footer>
-</div>
 
+</div>
 </main>
 
 <script>
-document.querySelectorAll('.copy').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    var pre=btn.parentElement.querySelector('pre');
-    if(!pre)return;
-    var done=function(){btn.textContent='已复制';setTimeout(function(){btn.textContent='复制'},1500);};
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(pre.textContent).then(done).catch(function(){
-        btn.textContent='请手动复制';setTimeout(function(){btn.textContent='复制'},1500);
-      });
-    }else{
-      btn.textContent='请手动复制';setTimeout(function(){btn.textContent='复制'},1500);
-    }
-  });
+
+document.querySelectorAll('.codewrap').forEach(function(w){
+  var b=document.createElement('button');b.className='copy';b.textContent='复制';
+  b.onclick=function(){
+    var c=w.querySelector('pre code')||w.querySelector('pre');
+    navigator.clipboard.writeText(c.innerText).then(function(){
+      b.textContent='已复制';setTimeout(function(){b.textContent='复制';},1500);
+    });
+  };
+  w.appendChild(b);
 });
 
-(function(){
-  var TOPICS={
-    vel_cmd:{native:'/locomotion/velocity_command',bridge:'/vel_cmd',type:'Twist',name:'底盘速度输入'},
-    imu:{native:'/imu_raw',bridge:'/lowlevel/imu_raw',type:'Imu',name:'机身高频姿态'},
-    poses:{native:'/perception/poses',bridge:'/perception/poses',type:'Logit 置信度',name:'17 点人体骨骼'},
-    lidar:{native:'/lidar_points',bridge:'/vbot/lidar/point_cloud',type:'PointCloud2',name:'360° 激光雷达'},
-    bms:{native:'/bms_state',bridge:'/vbot/bms_state',type:'电池状态',name:'BMS 电池健康'},
-    image:{native:'/image_left_raw/h265',bridge:'',type:'H.265 编码流',name:'双目视频流'}
-  };
-  var tsel=document.getElementById('lab-topic');
-  var psel=document.getElementById('lab-place');
-  var btn=document.getElementById('lab-btn');
-  var reset=document.getElementById('lab-reset');
-  var res=document.getElementById('lab-res');
-  var trace=document.getElementById('lab-trace');
-  if(!tsel||!psel||!btn||!res||!trace)return;
-
-  function el(tag,cls,txt){
-    var n=document.createElement(tag);
-    if(cls)n.className=cls;
-    if(txt)n.textContent=txt;
-    return n;
-  }
-  function clearLab(){
-    res.className='result';
-    res.textContent='';
-    trace.hidden=true;
-    trace.textContent='';
-  }
-  function show(cls,verdict,msg,steps){
-    res.className='result '+cls;
-    res.textContent='';
-    res.appendChild(el('span','verdict',verdict));
-    res.appendChild(document.createTextNode(msg));
-    trace.textContent='';
-    steps.forEach(function(s,i){
-      if(i)trace.appendChild(el('span','tarr','→'));
-      var box=el('span','tstep'+(s.ok?' good':' bad'));
-      box.appendChild(document.createTextNode(s.t));
-      if(s.sub)box.appendChild(el('small','',s.sub));
-      trace.appendChild(box);
-    });
-    trace.hidden=false;
-  }
-
-  btn.addEventListener('click',function(){
-    var key=tsel.value;
-    var place=psel.value;
-    var t=TOPICS[key];
-    if(!t)return;
-
-    if(place==='board'){
-      var bmsg='板载节点直接挂在 Aorta 主干道上：可直接访问原生话题 '+t.native;
-      if(t.bridge){
-        bmsg+='；ROS 2 侧还能通过本地桥接访问 '+t.bridge+'（Domain 178 + LOCALHOST_ONLY）。';
-      }else{
-        bmsg+='；这条流没有 ROS 2 桥接话题，需使用 Aorta SDK 解码。';
-      }
-      bmsg+=' 数据走 POSIX 共享内存，延迟 < 0.2 ms。';
-      show('ok',t.bridge?'可达':'可达（需 SDK）',bmsg,[
-        {t:'你的节点（板载）',sub:'SSH 登录计算主板',ok:true},
-        {t:'POSIX 共享内存',sub:'延迟 < 0.2 ms',ok:true},
-        {t:'Aorta 总线（Zenoh）',sub:'46 条核心话题',ok:true},
-        {t:t.native,sub:t.type,ok:true}
-      ]);
-      return;
-    }
-
-    if(place==='pc_rmw'){
-      if(!t.bridge){
-        show('bad','不可达',t.native+' 在 ROS 2 桥接表中是“—”，官方注明需 Aorta SDK。即使 RMW_IMPLEMENTATION=rmw_zenoh_cpp 与 ROS_DOMAIN_ID=178 全部配对，PC 侧也没有可订阅的 ROS 2 话题。',[
-          {t:'你的节点（PC）',sub:'ros2 topic echo',ok:true},
-          {t:'rmw_zenoh_cpp',sub:'RMW 已切换',ok:true},
-          {t:'ROS 2 桥接表',sub:'无 '+t.native,ok:false}
-        ]);
-        return;
-      }
-      show('ok','可达（有条件）','桥接表里存在 '+t.bridge+'。前提是 PC 上三件事全部满足：RMW_IMPLEMENTATION=rmw_zenoh_cpp、ROS_DOMAIN_ID=178、Zenoh 会话与总线互通。验证：ros2 topic echo '+t.bridge+'。方案 B 仅建议外接 GPU 工作站使用。',[
-        {t:'你的节点（PC）',sub:'ros2 topic echo',ok:true},
-        {t:'rmw_zenoh_cpp',sub:'RMW 实现',ok:true},
-        {t:'Zenoh 会话',sub:'Domain 178',ok:true},
-        {t:t.bridge,sub:'ROS 2 桥接话题',ok:true}
-      ]);
-      return;
-    }
-
-    var dmsg='PC 默认 rmw_fastrtps_cpp 跑在 Domain 0，主板强制 ROS_DOMAIN_ID=178：DDS 组播报文穿不透 Zenoh Session 屏障，56 行 EDU Schema 还会对白名单外的话题静默丢弃。ros2 topic list 偶尔看到的名字只是残留组播缓存。修复：改用方案 A，或按方案 B 配好 rmw_zenoh_cpp 与 Domain 178。';
-    if(!t.bridge)dmsg+=' 另外，'+t.native+' 本身也没有 ROS 2 桥接话题。';
-    show('bad','不可达',dmsg,[
-      {t:'你的节点（PC）',sub:'默认 ROS 2 环境',ok:true},
-      {t:'rmw_fastrtps_cpp',sub:'Domain 0',ok:true},
-      {t:'× Zenoh Session 屏障',sub:'主板 Domain 178',ok:false}
-    ]);
-  });
-
-  reset.addEventListener('click',function(){
-    tsel.selectedIndex=0;
-    psel.selectedIndex=0;
-    clearLab();
-  });
-  tsel.addEventListener('change',clearLab);
-  psel.addEventListener('change',clearLab);
-})();
 </script>
-
 </body>
 </html>

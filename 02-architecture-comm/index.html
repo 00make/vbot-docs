@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>架构拓扑与通信机制 · VBOT EDU 网页版教程</title>
+<title>VBOT DEV 架构通信 · 网页版教程</title>
 <style>
+
 /* ===== 风格契约 v2 · 预设 A 清爽技术文档风（与 lesson_01~03 一致） ===== */
 :root{
   --bg:#ffffff; --fg:#1f2937; --muted:#6b7280;
@@ -63,16 +64,21 @@ footer.page{border-top:1px solid var(--border);margin-top:52px;padding:22px 0 8p
   .badge{background:#fff;color:var(--fg);border:1px solid var(--border)}
   a{color:var(--fg)}
 }
+
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header class="hero">
-  <div class="kicker">VBOT EDU · 网页版教程 · 02</div>
-  <h1>架构拓扑与通信机制</h1>
-  <p>从双脑硬件边界到 Aorta(Zenoh) 与 ROS 2 的桥接，再到生产级开发环境：理解这台机器狗为什么这样设计、代码该跑在哪、数据如何在两套协议间流动。</p>
-  <div class="badges"><span class="badge">3 课 · 约 36 分钟</span><span class="badge">固件基准 V1.6.0</span><span class="badge">Aorta(Zenoh) + ROS 2 Humble</span></div>
+  <div class="kicker">VBOT DEV · 网页版教程</div>
+  <h1>架构与通信：双脑分工、Aorta 主干道与开发环境</h1>
+  <p>三课讲透「双脑硬件边界 → Aorta (Zenoh) 48 路由与 ROS 2 本机 bridge → 开发容器、五步部署与 AI Coding 工作流」。</p>
+  <div class="badges">
+    <span class="badge">3 课</span>
+    <span class="badge">应用基准 V1.6.0-15 / -17</span>
+    <span class="badge">Aorta (Zenoh) + ROS 2 本机 bridge</span>
+  </div>
 </header>
 
 <h2>课程目录</h2>
@@ -80,43 +86,43 @@ footer.page{border-top:1px solid var(--border);margin-top:52px;padding:22px 0 8p
 <div class="cards">
   <a class="card" href="lesson_01.html">
     <span class="no">Lesson 01</span>
-    <h3>双大脑硬件架构拆解与物理边界</h3>
-    <p>计算主板与网关板的职责边界、Linux 找不到 wlan0 的真相、14 关节动力学矩阵。</p>
-    <div class="meta"><span>概念讲解</span><span>约 10 分钟</span></div>
+    <h3>2.1 双脑硬件架构</h3>
+    <p>计算板与网关板分工、为什么没有 wlan0、URDF 关节表与 Vbot Viewer 的正确定位。</p>
+    <div class="meta"><span>概念讲解</span><span>硬件边界</span></div>
     <span class="go">开始学习 →</span>
   </a>
   <a class="card" href="lesson_02.html">
     <span class="no">Lesson 02</span>
-    <h3>Aorta（Zenoh 46 话题）主干道与 ROS 2 兼容子集</h3>
-    <p>协议隔离根因、46 条话题速查、两套破壁方案与 Aorta 命令行探针。</p>
-    <div class="meta"><span>概念讲解</span><span>故障排查</span><span>约 12 分钟</span></div>
+    <h3>2.2 Aorta 与 ROS 2</h3>
+    <p>48 条开放路由 + 25 个 service + RCP action 全景、FlatBuffers/aorta_msgs 类型系统、Python/C++ SDK 标准接入与 CLI 探针。</p>
+    <div class="meta"><span>接口全景</span><span>SDK 接入</span></div>
     <span class="go">开始学习 →</span>
   </a>
   <a class="card" href="lesson_03.html">
     <span class="no">Lesson 03</span>
-    <h3>规范化开发环境搭建与生产级 Python 骨架</h3>
-    <p>DevContainer + Bazel、五步端到端部署工作流、生产级代码骨架四大原则。</p>
-    <div class="meta"><span>操作步骤</span><span>约 14 分钟</span></div>
+    <h3>2.3 开发环境与 AI Coding</h3>
+    <p>开发容器、五步 Python 部署法、离线 Bazel、vbot-lab + Claude Code/Codex Skills 工作流、Viewer/Foxglove 联调。</p>
+    <div class="meta"><span>环境搭建</span><span>AI Coding</span></div>
     <span class="go">开始学习 →</span>
   </a>
 </div>
 
-<h2>本模块要点</h2>
+<h2>开始之前</h2>
 
 <ul class="check">
-  <li>计算主板与网关板职责不可混淆：WiFi/蓝牙由网关板 RTOS 托管，Linux 里没有 wlan0</li>
-  <li>PC 裸 ROS 2 DDS 与板载 Aorta 是两套协议域，跨域开发优先板载节点模式</li>
-  <li>生产级骨架四原则：默认离线安全、有界一切、版本钉死、优雅停机</li>
+  <li>唯一官方事实源：<a href="https://github.com/VitaDynamics/vbot-lab">VitaDynamics/vbot-lab</a>（开发分支 release/V1.6.0），接口字段以其文档与 schemas/ 为准</li>
+  <li>用 Claude Code / Codex 开发时优先加载官方 Skills：vbot-dev-setup / vbot-app-dev / vbot-diagnose</li>
+  <li>准备至少 2m × 2m 平整开阔场地，运动测试必须有人监护</li>
+  <li>具身开发第一准则：<b>软件急停永远不能替代物理急停开关</b></li>
 </ul>
 
 <div class="callout">
-  <span class="t">⚠️ 中间件提示</span>
-  在 PC 上直接运行 ROS 2 节点通常看不到 Aorta 数据；请先确认协议域与 RMW，再怀疑节点代码。
+  <span class="t">🤖 AI Agent 协作规约</span>
+  先查 <a href="../catalog/capabilities.json">capabilities.json</a> 能力索引，再读 vbot-lab 接口文档与 Schema；未带 --execute 只打印运行计划，运动须 --confirm-motion，音视频采集须 --consent。详见 <a href="../AGENTS.md">AGENTS.md</a>。
 </div>
 
 <footer class="page">
   <a href="../01-getting-started/index.html">← 上一模块：01 快速开始</a>
-  <span>源文档：<code>vbot-docs/02-architecture-comm/</code> · 风格契约 v2</span>
   <a href="../03-embodied-agent/index.html">下一模块：03 具身智能体开发 →</a>
 </footer>
 

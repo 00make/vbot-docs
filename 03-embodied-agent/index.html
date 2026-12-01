@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>具身智能体开发 · VBOT EDU 网页版教程</title>
+<title>VBOT DEV 具身智能 · 网页版教程</title>
 <style>
+
 /* ===== 风格契约 v2 · 预设 A 清爽技术文档风（与 lesson_01~03 一致） ===== */
 :root{
   --bg:#ffffff; --fg:#1f2937; --muted:#6b7280;
@@ -63,16 +64,21 @@ footer.page{border-top:1px solid var(--border);margin-top:52px;padding:22px 0 8p
   .badge{background:#fff;color:var(--fg);border:1px solid var(--border)}
   a{color:var(--fg)}
 }
+
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header class="hero">
-  <div class="kicker">VBOT EDU · 网页版教程 · 03</div>
-  <h1>具身智能体开发</h1>
-  <p>从底盘速度控制进阶到 RCP 动作编排，从多传感器数据流到多模态大模型与设备端 MCP：让机器狗从「能动」走向「会理解、会执行任务」。</p>
-  <div class="badges"><span class="badge">3 课 · 约 44 分钟</span><span class="badge">固件基准 V1.6.0</span><span class="badge">RCP · 感知 · MCP</span></div>
+  <div class="kicker">VBOT DEV · 网页版教程</div>
+  <h1>具身智能：RCP 编排、感知数据流与语音 MCP</h1>
+  <p>三课覆盖「RCP DAG 编舞与声光并发 → 相机/雷达/骨骼/SLAM 感知 → ASR/TTS/本地音频与 HTTP MCP 集成」，工作坊主线全部在此。</p>
+  <div class="badges">
+    <span class="badge">3 课</span>
+    <span class="badge">应用基准 V1.6.0-15 / -17</span>
+    <span class="badge">Aorta (Zenoh) + ROS 2 本机 bridge</span>
+  </div>
 </header>
 
 <h2>课程目录</h2>
@@ -80,44 +86,44 @@ footer.page{border-top:1px solid var(--border);margin-top:52px;padding:22px 0 8p
 <div class="cards">
   <a class="card" href="lesson_01.html">
     <span class="no">Lesson 01</span>
-    <h3>运动控制进阶与 RCP DAG 动作流编排</h3>
-    <p>直接服务与 RCP 双路径、物理资源锁与生命周期、预设动作与站立/趴下状态机。</p>
-    <div class="meta"><span>代码实战</span><span>运动安全</span><span>约 14 分钟</span></div>
+    <h3>3.1 运控进阶与 RCP 编排</h3>
+    <p>DagPresetRef 与自定义 DagSpec、编舞调节奏的工程正解、四大官方资源库、表情灯效并发与摸头互动。</p>
+    <div class="meta"><span>编排实战</span><span>运动安全</span></div>
     <span class="go">开始学习 →</span>
   </a>
   <a class="card" href="lesson_02.html">
     <span class="no">Lesson 02</span>
-    <h3>激光雷达、双目视觉与骨骼姿态感知</h3>
-    <p>16 线激光雷达、H.265 双目解码、17 点骨骼与 IMU 遥测，以及 Logit 置信度陷阱。</p>
-    <div class="meta"><span>代码实战</span><span>约 14 分钟</span></div>
+    <h3>3.2 感知数据流</h3>
+    <p>H.265 相机流与 JPEG 单帧、检测与 17 点骨骼（logit→sigmoid）、电池/IMU/点云、SLAM 全流程、Web 桥接最小链路。</p>
+    <div class="meta"><span>感知数据</span><span>只读为主</span></div>
     <span class="go">开始学习 →</span>
   </a>
   <a class="card" href="lesson_03.html">
     <span class="no">Lesson 03</span>
-    <h3>多模态大模型集成与设备端 MCP 工具</h3>
-    <p>唤醒词热替换、VLM 决策流水线、18080 MCP 服务与工具调用。</p>
-    <div class="meta"><span>代码实战</span><span>智能体扩展</span><span>约 16 分钟</span></div>
+    <h3>3.3 语音·音频·MCP 集成</h3>
+    <p>ASR 文本订阅与本地离线语音控制、TTS/音量/PCM 音乐播放、HTTP MCP 端到端注册与设备 Skill/AGENTS.md 注入。</p>
+    <div class="meta"><span>核心章节</span><span>Agent 扩展</span></div>
     <span class="go">开始学习 →</span>
   </a>
 </div>
 
-<h2>本模块要点</h2>
+<h2>开始之前</h2>
 
 <ul class="check">
-  <li>直接服务与 RCP 两条控制路径必须有序切换，禁止无序并发争抢物理资源</li>
-  <li>17 点骨骼输出的置信度是 Logit 不是概率，先 sigmoid 再判决</li>
-  <li>MCP 服务把设备能力暴露给外部 Agent，但执行仍受 RCP 与安全看门狗约束</li>
+  <li>唯一官方事实源：<a href="https://github.com/VitaDynamics/vbot-lab">VitaDynamics/vbot-lab</a>（开发分支 release/V1.6.0），接口字段以其文档与 schemas/ 为准</li>
+  <li>用 Claude Code / Codex 开发时优先加载官方 Skills：vbot-dev-setup / vbot-app-dev / vbot-diagnose</li>
+  <li>准备至少 2m × 2m 平整开阔场地，运动测试必须有人监护</li>
+  <li>具身开发第一准则：<b>软件急停永远不能替代物理急停开关</b></li>
 </ul>
 
 <div class="callout">
-  <span class="t">🚨 运动安全</span>
-  含 motion_control 章节：实机测试必须开阔场地、有人监护、物理急停在手边；软件急停不能替代物理急停。
+  <span class="t">🤖 AI Agent 协作规约</span>
+  先查 <a href="../catalog/capabilities.json">capabilities.json</a> 能力索引，再读 vbot-lab 接口文档与 Schema；未带 --execute 只打印运行计划，运动须 --confirm-motion，音视频采集须 --consent。详见 <a href="../AGENTS.md">AGENTS.md</a>。
 </div>
 
 <footer class="page">
   <a href="../02-architecture-comm/index.html">← 上一模块：02 架构拓扑与通信机制</a>
-  <span>源文档：<code>vbot-docs/03-embodied-agent/</code> · 风格契约 v2</span>
-  <a href="../04-hardware-recipes/index.html">下一模块：04 硬件改装与黑客松蓝本 →</a>
+  <a href="../04-hardware-recipes/index.html">下一模块：04 硬件改装与标杆案例 →</a>
 </footer>
 
 </div>

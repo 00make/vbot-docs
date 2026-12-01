@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>硬件改装与黑客松蓝本 · VBOT EDU 网页版教程</title>
+<title>VBOT DEV 硬件与案例 · 网页版教程</title>
 <style>
+
 /* ===== 风格契约 v2 · 预设 A 清爽技术文档风（与 lesson_01~03 一致） ===== */
 :root{
   --bg:#ffffff; --fg:#1f2937; --muted:#6b7280;
@@ -63,16 +64,21 @@ footer.page{border-top:1px solid var(--border);margin-top:52px;padding:22px 0 8p
   .badge{background:#fff;color:var(--fg);border:1px solid var(--border)}
   a{color:var(--fg)}
 }
+
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header class="hero">
-  <div class="kicker">VBOT EDU · 网页版教程 · 04</div>
-  <h1>硬件改装与黑客松蓝本</h1>
-  <p>把机器狗当作可改造的移动平台：先守住负载与算力边界，再动手做 3D 打印、机械臂与算力板，最后用 6 个真实黑客松案例校准你的项目设计。</p>
-  <div class="badges"><span class="badge">3 课 · 约 42 分钟</span><span class="badge">固件基准 V1.6.0</span><span class="badge">硬件工程 · 案例复盘</span></div>
+  <div class="kicker">VBOT DEV · 网页版教程</div>
+  <h1>硬件与案例：官方图纸改装、六大黑客松项目与工作坊蓝图</h1>
+  <p>三课覆盖「规格/兼容矩阵/URDF → 官方背部孔位与机械臂转接板 → 六大黑客松案例 + health-monitor 官方样板 + DDC 2026 工作坊蓝图」。</p>
+  <div class="badges">
+    <span class="badge">3 课</span>
+    <span class="badge">应用基准 V1.6.0-15 / -17</span>
+    <span class="badge">Aorta (Zenoh) + ROS 2 本机 bridge</span>
+  </div>
 </header>
 
 <h2>课程目录</h2>
@@ -80,44 +86,44 @@ footer.page{border-top:1px solid var(--border);margin-top:52px;padding:22px 0 8p
 <div class="cards">
   <a class="card" href="lesson_01.html">
     <span class="no">Lesson 01</span>
-    <h3>硬件工程规格与核心约束</h3>
-    <p>机体物理规格、5kg/12kg 负重边界、为运控预留 2 核的算力隔离硬准则。</p>
-    <div class="meta"><span>概念讲解</span><span>硬件工程</span><span>约 10 分钟</span></div>
+    <h3>4.1 规格与核心约束</h3>
+    <p>产品口径与官方传感器规格、版本兼容矩阵、官方 URDF/STL 模型、算力隔离工程建议。</p>
+    <div class="meta"><span>规格约束</span><span>硬件工程</span></div>
     <span class="go">开始学习 →</span>
   </a>
   <a class="card" href="lesson_02.html">
     <span class="no">Lesson 02</span>
-    <h3>硬件改装、机械臂与外接算力板</h3>
-    <p>3D 打印外壳、PiPER 六轴机械臂供电与 CAN 打通、RDK/Orin 外挂方案。</p>
-    <div class="meta"><span>操作步骤</span><span>硬件工程</span><span>约 14 分钟</span></div>
+    <h3>4.2 硬件改装与转接板</h3>
+    <p>官方背部孔位 PDF 与机械臂转接板 STEP、紧固件清单、3D 打印建议、机械臂供电通信与外挂算力板路线。</p>
+    <div class="meta"><span>官方图纸</span><span>硬件工程</span></div>
     <span class="go">开始学习 →</span>
   </a>
   <a class="card" href="lesson_03.html">
     <span class="no">Lesson 03</span>
-    <h3>黑客松标杆案例复盘（6 大真实项目）</h3>
-    <p>聆灵陪诊、伽伽狗、牛来芭比等案例拆解，以及可复用的工程经验与选题评分。</p>
-    <div class="meta"><span>案例复盘</span><span>约 18 分钟</span></div>
+    <h3>4.3 案例与工作坊蓝图</h3>
+    <p>六大黑客松案例深度复盘、health-monitor 官方生产级样板、DDC 2026 一小时工作坊主线与进阶蓝图。</p>
+    <div class="meta"><span>案例复盘</span><span>工作坊蓝图</span></div>
     <span class="go">开始学习 →</span>
   </a>
 </div>
 
-<h2>本模块要点</h2>
+<h2>开始之前</h2>
 
 <ul class="check">
-  <li>额定长期负载 5kg，12kg 仅为极限结构边界，不可长期运行</li>
-  <li>高负载推理为运控预留 2 核：taskset -c 2-7</li>
-  <li>外设总功耗不得超过 24V/10A 预算，机械臂与算力板要错峰供电</li>
+  <li>唯一官方事实源：<a href="https://github.com/VitaDynamics/vbot-lab">VitaDynamics/vbot-lab</a>（开发分支 release/V1.6.0），接口字段以其文档与 schemas/ 为准</li>
+  <li>用 Claude Code / Codex 开发时优先加载官方 Skills：vbot-dev-setup / vbot-app-dev / vbot-diagnose</li>
+  <li>准备至少 2m × 2m 平整开阔场地，运动测试必须有人监护</li>
+  <li>具身开发第一准则：<b>软件急停永远不能替代物理急停开关</b></li>
 </ul>
 
 <div class="callout">
-  <span class="t">⚠️ 硬件红线</span>
-  任何改装都要先算供电与负载预算；3D 打印外壳与机械臂安装后必须重新做平衡与运动测试。
+  <span class="t">🤖 AI Agent 协作规约</span>
+  先查 <a href="../catalog/capabilities.json">capabilities.json</a> 能力索引，再读 vbot-lab 接口文档与 Schema；未带 --execute 只打印运行计划，运动须 --confirm-motion，音视频采集须 --consent。详见 <a href="../AGENTS.md">AGENTS.md</a>。
 </div>
 
 <footer class="page">
   <a href="../03-embodied-agent/index.html">← 上一模块：03 具身智能体开发</a>
-  <span>源文档：<code>vbot-docs/04-hardware-recipes/</code> · 风格契约 v2</span>
-  <a href="../05-diagnostics-faq/index.html">下一模块：05 诊断与安全 FAQ →</a>
+  <a href="../05-diagnostics-faq/index.html">下一模块：05 故障诊断与安全指南 →</a>
 </footer>
 
 </div>

@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VBOT EDU 开发者知识库 · 网页版教程</title>
+<title>VBOT 大头 DEV 开发者知识库 · 网页版教程</title>
 <style>
+
 /* ===== 风格契约 v3 · 飞书蓝知识库枢纽（首页）；课页沿用同色变量 ===== */
 :root{
   --bg:#ffffff; --fg:#1f2937; --muted:#6b7280;
@@ -116,57 +117,59 @@ footer.page{border-top:1px solid var(--border);margin-top:52px;padding:22px 0 8p
   .badge{background:#fff;color:var(--fg);border:1px solid var(--border)}
   a{color:var(--fg)}
 }
+
 </style>
 </head>
 <body>
 <div class="layout">
 
 <nav class="sidebar" aria-label="课程目录">
-  <div class="brand">VBOT EDU<span>开发者知识库 · 5 模块 14 课</span></div>
+  <div class="brand">VBOT DEV<span>开发者知识库 · 5 模块 14 课</span></div>
   <a class="home" href="#top">🏠 首页导读</a>
   <a class="home" href="#path">🧭 通关 14 步</a>
-  <a class="home" href="#specs">📊 硬件规格速查</a>
+  <a class="home" href="#specs">📊 规格速查</a>
   <a class="home" href="#cases">🏆 黑客松标杆案例</a>
   <details open>
     <summary>01 快速开始</summary>
     <a href="01-getting-started/index.html">模块首页</a>
-    <a href="01-getting-started/lesson_01.html">1.0 走进大头 EDU</a>
+    <a href="01-getting-started/lesson_01.html">1.0 走进 VBOT 大头 DEV</a>
     <a href="01-getting-started/lesson_02.html">1.1 开箱与网络接入</a>
-    <a href="01-getting-started/lesson_03.html">1.2 Hello World 运控</a>
+    <a href="01-getting-started/lesson_03.html">1.2 Hello World 运动</a>
   </details>
   <details open>
-    <summary>02 架构拓扑与通信</summary>
+    <summary>02 架构拓扑与通信机制</summary>
     <a href="02-architecture-comm/index.html">模块首页</a>
-    <a href="02-architecture-comm/lesson_01.html">2.1 双大脑硬件架构</a>
-    <a href="02-architecture-comm/lesson_02.html">2.2 Aorta 与 ROS 2 桥接</a>
-    <a href="02-architecture-comm/lesson_03.html">2.3 开发环境与骨架</a>
+    <a href="02-architecture-comm/lesson_01.html">2.1 双脑硬件架构</a>
+    <a href="02-architecture-comm/lesson_02.html">2.2 Aorta 与 ROS 2</a>
+    <a href="02-architecture-comm/lesson_03.html">2.3 开发环境与 AI Coding</a>
   </details>
   <details open>
     <summary>03 具身智能体开发</summary>
     <a href="03-embodied-agent/index.html">模块首页</a>
-    <a href="03-embodied-agent/lesson_01.html">3.1 运控进阶与 RCP</a>
-    <a href="03-embodied-agent/lesson_02.html">3.2 雷达·双目·骨骼感知</a>
-    <a href="03-embodied-agent/lesson_03.html">3.3 多模态与 MCP 工具</a>
+    <a href="03-embodied-agent/lesson_01.html">3.1 运控进阶与 RCP 编排</a>
+    <a href="03-embodied-agent/lesson_02.html">3.2 感知数据流</a>
+    <a href="03-embodied-agent/lesson_03.html">3.3 语音·音频·MCP 集成</a>
   </details>
   <details open>
-    <summary>04 硬件改装与案例</summary>
+    <summary>04 硬件改装与标杆案例</summary>
     <a href="04-hardware-recipes/index.html">模块首页</a>
     <a href="04-hardware-recipes/lesson_01.html">4.1 规格与核心约束</a>
-    <a href="04-hardware-recipes/lesson_02.html">4.2 改装·机械臂·算力板</a>
-    <a href="04-hardware-recipes/lesson_03.html">4.3 黑客松案例复盘</a>
+    <a href="04-hardware-recipes/lesson_02.html">4.2 硬件改装与转接板</a>
+    <a href="04-hardware-recipes/lesson_03.html">4.3 案例与工作坊蓝图</a>
   </details>
   <details open>
-    <summary>05 诊断与安全</summary>
+    <summary>05 故障诊断与安全指南</summary>
     <a href="05-diagnostics-faq/index.html">模块首页</a>
-    <a href="05-diagnostics-faq/lesson_01.html">5.1 四层隔离排障法</a>
-    <a href="05-diagnostics-faq/lesson_02.html">5.2 安全守规与自启动</a>
+    <a href="05-diagnostics-faq/lesson_01.html">5.1 分层只读诊断</a>
+    <a href="05-diagnostics-faq/lesson_02.html">5.2 安全规约与自启动</a>
   </details>
   <details>
     <summary>📦 资源与规约</summary>
     <a href="README.md">文档库总纲 README</a>
     <a href="AGENTS.md">AI Agent 任务路由规约</a>
-    <a href="catalog/capabilities.json">14 项能力索引 JSON</a>
-    <a href="https://00make.github.io/vbot-docs/">网页版课程（GitHub Pages）</a>
+    <a href="catalog/capabilities.json">20 项能力索引 JSON</a>
+    <a href="https://github.com/VitaDynamics/vbot-lab">官方事实源 vbot-lab</a>
+    <a href="https://forum.vbot.cn/">开发者社区 forum.vbot.cn</a>
   </details>
 </nav>
 
@@ -176,50 +179,72 @@ footer.page{border-top:1px solid var(--border);margin-top:52px;padding:22px 0 8p
 <header class="hero">
   <div class="hero-grid">
     <div>
-      <div class="kicker">VBOT EDU · 开发者知识库</div>
-      <h1>欢迎来到 VBOT EDU 具身智能开发教程</h1>
-      <p>面向具身智能极客、机器人创客、高校科研团队，以及 AI Coding Agent（Cursor / Claude Code）的全景入门与实战指南。五个模块、十四课，从开箱到整机实战，固件基准 V1.6.0。</p>
+      <div class="kicker">VBOT 大头 DEV · 开发者知识库</div>
+      <h1>欢迎来到 VBOT 大头 DEV 具身智能开发教程</h1>
+      <p>面向具身智能极客、机器人创客、高校科研团队，以及 AI Coding Agent（Claude Code / Codex / Cursor）的全景入门与实战指南。五个模块、十四课，从开箱到整机实战。唯一官方事实源：<b>VitaDynamics/vbot-lab</b>。</p>
       <div class="badges">
         <span class="badge">5 模块 · 14 课</span>
-        <span class="badge">固件基准 V1.6.0</span>
-        <span class="badge">ROS 2 Humble + Aorta(Zenoh)</span>
+        <span class="badge">应用 V1.6.0-15 / -17</span>
+        <span class="badge">SDK edu-sdk-2026.10.31</span>
+        <span class="badge">Aorta (Zenoh) 48 路由 + ROS 2 本机 bridge</span>
         <span class="badge">128 TOPS 板载算力</span>
       </div>
     </div>
     <div class="hero-video">
-      <video controls muted loop playsinline preload="metadata" poster="assets/01-brand-hardware/vbot-dog-edu.png" aria-label="维他动力大头 EDU 官方展示视频">
-        <source src="assets/videos/维他动力大头EDU发布视频.mp4" type="video/mp4">
-        你的浏览器不支持 HTML5 视频，请 <a href="assets/videos/维他动力大头EDU发布视频.mp4">下载观看</a>。
+      <video controls muted playsinline preload="none" poster="assets/videos/posters/vbot-dev-promo.jpg" aria-label="VBOT 官方家庭场景演示视频">
+        <source src="assets/videos/vbot-dev-promo.mp4" type="video/mp4">
+        你的浏览器不支持 HTML5 视频，请 <a href="assets/videos/vbot-dev-promo.mp4">下载观看</a>。
       </video>
-      <div class="cap">大头 EDU 官方展示视频 · 37 秒</div>
+      <div class="cap">官方家庭场景演示：喂猫 · 开窗帘 · 收纳玩具 · 操作洗衣机</div>
     </div>
   </div>
 </header>
 
 <div class="mission">
   <span class="t">🎓 教学范式</span>
-  案例先导 ➔ 双脑地基 ➔ Agent-Native 编排 ➔ 硬件改装 ➔ 分层排障 —— 兼具人类极客直播讲授与大模型机器自动路由的双驱动架构。
+  案例先导 ➔ 双脑地基 ➔ Agent-Native 编排 ➔ 硬件改装 ➔ 分层排障 —— 人类极客直播讲授与大模型机器自动路由双驱动。
 </div>
 
-<p class="lead">保姆级全流程覆盖：开箱接线、静态 IP 规划与 SSH 免密 → <code>/vel_cmd</code> 20Hz 安全运控 → 双大脑硬件边界与 Aorta(Zenoh) 46 核心话题、ROS 2 桥接 → DevContainer 与生产级 Python 骨架 → RCP DAG 动作流编排 → 激光点云切片、双目 H.265 硬解与 17 点骨骼姿态 → 语音唤醒词替换、VLM 视觉决策与设备端 18080 MCP 工具服务 → 5kg/12kg 负重边界、PiPER 六轴机械臂 CAN 接入、3D 打印外壳与外接算力板 → 6 大黑客松获奖案例深度复盘 → 四层隔离排障法与 flock 开机自启动守护收官。</p>
+<div class="cards">
+  <a class="card" href="https://github.com/VitaDynamics/vbot-lab">
+    <span class="no">官方</span>
+    <h3>vbot-lab 开发工作区</h3>
+    <p>唯一官方事实源：Skills / 能力索引 / Aorta Python &amp; C++ SDK / Schema / Recipes / Blueprints / URDF。开发分支 release/V1.6.0。</p>
+    <span class="go">前往 GitHub →</span>
+  </a>
+  <a class="card" href="https://forum.vbot.cn/">
+    <span class="no">社区</span>
+    <h3>Vbot 超能社区</h3>
+    <p>帮助反馈 / 技能开发与 AI Agent / 灵感与建议板块。技术支持邮箱 vbot-edu@vbot.cn（附设备 SN，勿公开发布）。</p>
+    <span class="go">进入社区 →</span>
+  </a>
+  <a class="card" href="04-hardware-recipes/lesson_03.html">
+    <span class="no">DDC 2026</span>
+    <h3>一小时实战工作坊</h3>
+    <p>主线必做：自定义舞蹈编排（调节奏 + 配音乐）+ 本地音频/离线语音控制；进阶：Web AR 金币游戏 / 语音点餐 MCP（含离线 Mock 兜底）。</p>
+    <span class="go">查看工作坊蓝图 →</span>
+  </a>
+</div>
+
+<p class="lead">保姆级全流程覆盖：开箱接线、静态 IP 与 SSH 免密 → 官方 Recipes 自检与站起/趴下 → 双脑边界与 Aorta 48 路由、ROS 2 本机 bridge → 开发容器、五步部署与 Claude Code/Codex Skills 工作流 → RCP DAG 编舞与声光并发 → 相机/雷达/17 点骨骼/SLAM 感知 → ASR/TTS/本地 PCM 与 HTTP MCP 端到端接入 → 官方背部孔位图纸与机械臂转接板 → 六大黑客松案例与 health-monitor 官方样板 → 四层只读诊断与 flock 开机自启动收官。</p>
 
 <h2 id="path">通关 14 步</h2>
-<p class="src">新手按序通关；做项目时可按需跳读——控制代码看 03，硬件改装看 04，排障看 05。</p>
+<p class="src">新手按序通关；做项目时按需跳读——控制代码看 03，硬件改装看 04，排障看 05。</p>
 <ol class="steps">
-  <li><a href="01-getting-started/lesson_01.html">走进大头 EDU：产品全景与规格</a><span class="mod">模块 01 · 快速开始</span></li>
-  <li><a href="01-getting-started/lesson_02.html">极速开箱与网络接入</a><span class="mod">模块 01 · 快速开始</span></li>
-  <li><a href="01-getting-started/lesson_03.html">Hello World：/vel_cmd 20Hz 运控</a><span class="mod">模块 01 · 快速开始</span></li>
-  <li><a href="02-architecture-comm/lesson_01.html">双大脑硬件架构与物理边界</a><span class="mod">模块 02 · 架构通信</span></li>
-  <li><a href="02-architecture-comm/lesson_02.html">Aorta(Zenoh) 主干道与 ROS 2 桥接</a><span class="mod">模块 02 · 架构通信</span></li>
-  <li><a href="02-architecture-comm/lesson_03.html">开发环境搭建与生产级骨架</a><span class="mod">模块 02 · 架构通信</span></li>
-  <li><a href="03-embodied-agent/lesson_01.html">运动控制进阶与 RCP DAG</a><span class="mod">模块 03 · 具身智能</span></li>
-  <li><a href="03-embodied-agent/lesson_02.html">激光雷达、双目视觉与骨骼感知</a><span class="mod">模块 03 · 具身智能</span></li>
-  <li><a href="03-embodied-agent/lesson_03.html">多模态大模型与设备端 MCP</a><span class="mod">模块 03 · 具身智能</span></li>
-  <li><a href="04-hardware-recipes/lesson_01.html">硬件工程规格与核心约束</a><span class="mod">模块 04 · 硬件改装</span></li>
-  <li><a href="04-hardware-recipes/lesson_02.html">硬件改装、机械臂与外接算力板</a><span class="mod">模块 04 · 硬件改装</span></li>
-  <li><a href="04-hardware-recipes/lesson_03.html">黑客松标杆案例复盘（6 大项目）</a><span class="mod">模块 04 · 硬件改装</span></li>
-  <li><a href="05-diagnostics-faq/lesson_01.html">四层隔离排障法与 15+ FAQ</a><span class="mod">模块 05 · 诊断安全</span></li>
-  <li><a href="05-diagnostics-faq/lesson_02.html">安全守法规约与自启动防死锁</a><span class="mod">模块 05 · 诊断安全</span></li>
+  <li><a href="01-getting-started/lesson_01.html">1.0 走进 VBOT 大头 DEV</a><span class="mod">模块 01 · 快速开始</span></li>
+  <li><a href="01-getting-started/lesson_02.html">1.1 开箱与网络接入</a><span class="mod">模块 01 · 快速开始</span></li>
+  <li><a href="01-getting-started/lesson_03.html">1.2 Hello World 运动</a><span class="mod">模块 01 · 快速开始</span></li>
+  <li><a href="02-architecture-comm/lesson_01.html">2.1 双脑硬件架构</a><span class="mod">模块 02 · 架构拓扑与通信机制</span></li>
+  <li><a href="02-architecture-comm/lesson_02.html">2.2 Aorta 与 ROS 2</a><span class="mod">模块 02 · 架构拓扑与通信机制</span></li>
+  <li><a href="02-architecture-comm/lesson_03.html">2.3 开发环境与 AI Coding</a><span class="mod">模块 02 · 架构拓扑与通信机制</span></li>
+  <li><a href="03-embodied-agent/lesson_01.html">3.1 运控进阶与 RCP 编排</a><span class="mod">模块 03 · 具身智能体开发</span></li>
+  <li><a href="03-embodied-agent/lesson_02.html">3.2 感知数据流</a><span class="mod">模块 03 · 具身智能体开发</span></li>
+  <li><a href="03-embodied-agent/lesson_03.html">3.3 语音·音频·MCP 集成</a><span class="mod">模块 03 · 具身智能体开发</span></li>
+  <li><a href="04-hardware-recipes/lesson_01.html">4.1 规格与核心约束</a><span class="mod">模块 04 · 硬件改装与标杆案例</span></li>
+  <li><a href="04-hardware-recipes/lesson_02.html">4.2 硬件改装与转接板</a><span class="mod">模块 04 · 硬件改装与标杆案例</span></li>
+  <li><a href="04-hardware-recipes/lesson_03.html">4.3 案例与工作坊蓝图</a><span class="mod">模块 04 · 硬件改装与标杆案例</span></li>
+  <li><a href="05-diagnostics-faq/lesson_01.html">5.1 分层只读诊断</a><span class="mod">模块 05 · 故障诊断与安全指南</span></li>
+  <li><a href="05-diagnostics-faq/lesson_02.html">5.2 安全规约与自启动</a><span class="mod">模块 05 · 故障诊断与安全指南</span></li>
 </ol>
 
 <h2>选择模块</h2>
@@ -227,98 +252,98 @@ footer.page{border-top:1px solid var(--border);margin-top:52px;padding:22px 0 8p
   <a class="card" href="01-getting-started/index.html">
     <span class="no">01</span>
     <h3>快速开始</h3>
-    <p>从认识平台、网络接入到 /vel_cmd 20Hz 运控，三课打通入门链路。</p>
-    <div class="meta"><span>3 课</span><span>入门必学</span></div>
+    <p>从认识平台、网络接入到官方 Recipes 站起/趴下，三课打通入门链路。</p>
+    <div class="meta"><span>3 课</span></div>
     <span class="go">进入模块 →</span>
   </a>
   <a class="card" href="02-architecture-comm/index.html">
     <span class="no">02</span>
     <h3>架构拓扑与通信机制</h3>
-    <p>双脑硬件边界、Aorta(Zenoh) 46 话题与 ROS 2 桥接、生产级开发环境。</p>
-    <div class="meta"><span>3 课</span><span>概念为主</span></div>
+    <p>双脑硬件边界、Aorta 48 路由与 ROS 2 本机 bridge、开发容器与 AI Coding 工作流。</p>
+    <div class="meta"><span>3 课</span></div>
     <span class="go">进入模块 →</span>
   </a>
   <a class="card" href="03-embodied-agent/index.html">
     <span class="no">03</span>
     <h3>具身智能体开发</h3>
-    <p>RCP 动作编排、多传感器数据流、多模态大模型与设备端 MCP。</p>
-    <div class="meta"><span>3 课</span><span>代码实战</span></div>
+    <p>RCP 编舞编排、多传感器感知、语音/本地音频与 HTTP MCP 工具集成。</p>
+    <div class="meta"><span>3 课</span></div>
     <span class="go">进入模块 →</span>
   </a>
   <a class="card" href="04-hardware-recipes/index.html">
     <span class="no">04</span>
-    <h3>硬件改装与黑客松蓝本</h3>
-    <p>负载与算力约束、3D 打印/机械臂/RDK 改装、6 大真实案例复盘。</p>
-    <div class="meta"><span>3 课</span><span>含硬件工程</span></div>
+    <h3>硬件改装与标杆案例</h3>
+    <p>规格与兼容矩阵、官方背部孔位与转接板 CAD、六大案例与 DDC 工作坊蓝图。</p>
+    <div class="meta"><span>3 课</span></div>
     <span class="go">进入模块 →</span>
   </a>
   <a class="card" href="05-diagnostics-faq/index.html">
     <span class="no">05</span>
-    <h3>诊断与安全 FAQ</h3>
-    <p>四层排障法与 15+ FAQ、安全守规与开机自启动防死锁。</p>
-    <div class="meta"><span>2 课</span><span>收官模块</span></div>
+    <h3>故障诊断与安全指南</h3>
+    <p>官方四层只读诊断与现场 FAQ、安全铁律与 flock 开机自启动。</p>
+    <div class="meta"><span>2 课</span></div>
     <span class="go">进入模块 →</span>
   </a>
 </div>
 
-<h2 id="specs">硬件规格速查</h2>
+<h2 id="specs">规格速查</h2>
 <div class="specs">
   <div class="spec"><div class="k">算力平台</div><div class="v">地瓜 S100P · 128 TOPS @ INT8</div></div>
-  <div class="spec"><div class="k">CPU</div><div class="v">8 核 ARM Cortex-A78AE</div></div>
+  <div class="spec"><div class="k">CPU</div><div class="v">8 核 ARM64</div></div>
   <div class="spec"><div class="k">关节电机</div><div class="v">14 × VGeer · 峰值 24.5 N·m</div></div>
-  <div class="spec"><div class="k">激光雷达</div><div class="v">360° 16 线 · 0.1 ~ 30 m</div></div>
-  <div class="spec"><div class="k">视觉</div><div class="v">SC230AI 双目 · H.265 硬解</div></div>
-  <div class="spec"><div class="k">听觉</div><div class="v">4 麦克风环形阵列 · DOA</div></div>
-  <div class="spec"><div class="k">负载能力</div><div class="v">额定 5 kg / 极限 12 kg</div></div>
-  <div class="spec"><div class="k">电池续航</div><div class="v">594 Wh · 2 ~ 4 小时</div></div>
-  <div class="spec"><div class="k">外设取电</div><div class="v">24V DC / 10A（峰值 15A）</div></div>
-  <div class="spec"><div class="k">工业总线</div><div class="v">双路隔离 CAN-FD</div></div>
-  <div class="spec"><div class="k">网络</div><div class="v">Type-C eth2 · WiFi 6 · UWB</div></div>
-  <div class="spec"><div class="k">系统栈</div><div class="v">Ubuntu 22.04 + ROS 2 Humble + Aorta</div></div>
+  <div class="spec"><div class="k">激光雷达</div><div class="v">16 线 · 0.2–40 m · 360°×40.5°</div></div>
+  <div class="spec"><div class="k">双目模组</div><div class="v">1920×1080 · 150°×80° · 基线 70 mm</div></div>
+  <div class="spec"><div class="k">红外摄像头</div><div class="v">腹部 · 1536×1160 · 88°×68°</div></div>
+  <div class="spec"><div class="k">负载能力</div><div class="v">额定 5 kg / 极限 12 kg（产品口径）</div></div>
+  <div class="spec"><div class="k">电池</div><div class="v">594 Wh 内置动力锂电池 · 固定安装 · /bms_state 读电量</div></div>
+  <div class="spec"><div class="k">通信主干</div><div class="v">Aorta (Zenoh) 48 路由 + 25 service + RCP action</div></div>
+  <div class="spec"><div class="k">ROS 2 bridge</div><div class="v">Humble · 仅设备本机 · Domain 178</div></div>
+  <div class="spec"><div class="k">网络</div><div class="v">有线 192.168.126.2 · Wi-Fi 经 App 配网 · UWB</div></div>
+  <div class="spec"><div class="k">SDK</div><div class="v">edu-sdk-2026.10.31 · Python/C++ (ABI 13)</div></div>
 </div>
-<p class="src">数据来源：<a href="https://www.vbot.cn/Detail">维他动力官方产品规格库 (vbot.cn/Detail)</a> · 完整解读见 <a href="01-getting-started/lesson_01.html">1.0 课</a>。SSH 默认入口 <code>vbot@192.168.126.2</code>（普通用户，1.6 固件未开放 root/sudo）。</p>
+<p class="src">传感器参数来源：<a href="https://github.com/VitaDynamics/vbot-lab/blob/main/docs/hardware/quadruped-common/sensors.zh-CN.md">vbot-lab 官方传感器规格</a> · 产品口径见 <a href="01-getting-started/lesson_01.html">1.0 课</a>。SSH 入口 <code>vbot@192.168.126.2</code>（普通用户，未开放 root/sudo）。</p>
 
 <h2 id="cases">黑客松标杆案例</h2>
 <div class="cases">
   <a class="case" href="04-hardware-recipes/lesson_03.html">
-    <img src="assets/04-cases-linbot/04-cover-聆灵陪诊机器狗.jpg" alt="聆灵陪诊机器狗" loading="lazy">
-    <div class="body"><h3>聆灵 LinBot · 医院陪诊</h3><p>导医陪诊 + 智能药篮 + AED 急救响应，戴护士帽的"大头"。</p></div>
+    <img src="assets/04-cases-linbot/04-cover-为什么做一只AI陪诊机器狗.jpg" alt="聆灵陪诊机器狗" loading="lazy">
+    <div class="body"><h3>聆灵 LinBot · 医院陪诊</h3><p>导医陪诊 + 智能药篮 + AED 急救响应，戴护士帽的“大头”。</p></div>
   </a>
   <a class="case" href="04-hardware-recipes/lesson_03.html">
     <img src="assets/05-cases-yogago/03-cover-为什么做一只瑜伽机器狗.jpg" alt="伽伽狗瑜伽机器狗" loading="lazy">
-    <div class="body"><h3>伽伽狗 YogaGo · 瑜伽搭子</h3><p>下犬式、直立动作演示，Sherpa 接管音频流自定义唤醒词。</p></div>
+    <div class="body"><h3>伽伽狗 YogaGo · 瑜伽搭子</h3><p>下犬式、直立动作演示，本地语音特征匹配自定义唤醒词。</p></div>
   </a>
   <a class="case" href="04-hardware-recipes/lesson_03.html">
     <img src="assets/06-cases-moobie/05-cover-当四足机器人穿上3D打印外壳.jpg" alt="牛来芭比 3D 打印外壳" loading="lazy">
     <div class="body"><h3>牛来芭比 MooBie · 潮玩机甲</h3><p>3D 打印外壳 + 大模型情绪计算五环节，路演高人气。</p></div>
   </a>
   <a class="case" href="04-hardware-recipes/lesson_03.html">
-    <img src="assets/07-cases-other/02-photo-她的视界多体协作.png" alt="她的视界多体协作" loading="lazy">
+    <img src="assets/07-cases-other/02-photo-她的视界多体协作.jpg" alt="她的视界多体协作" loading="lazy">
     <div class="body"><h3>她的视界 · 多体协作</h3><p>四足与人形机器人同台协作的现场实拍。</p></div>
   </a>
-  <a class="case more" href="04-hardware-recipes/lesson_03.html">全部 6 大案例深度复盘<br>（含 PoopSense、小安搜救）→</a>
+  <a class="case more" href="04-hardware-recipes/lesson_03.html">全部 6 大案例深度复盘<br>（含 PoopSense、小安搜救）+ DDC 工作坊蓝图 →</a>
 </div>
 
 <h2>阅读方式</h2>
 <ul class="check">
   <li>新手按 01 → 02 → 03 → 04 → 05 顺序学习；每课页脚可上一课/下一课连续阅读</li>
   <li>做项目时按需跳读：控制代码看 03，硬件改装看 04，排障看 05</li>
-  <li>配合 <code>vbot-docs/AGENTS.md</code> 把教程喂给 AI Coding Agent 效果更佳</li>
+  <li>配合 <code>AGENTS.md</code> 与 <a href="catalog/capabilities.json">capabilities.json</a> 把教程喂给 Claude Code / Codex，并加载 vbot-lab 官方 Skills</li>
 </ul>
 
 <div class="callout tip">
   <span class="t">🤖 AI Agent 协作规约</span>
-  事实第一：接口与字段以 Schema 和 <a href="catalog/capabilities.json">capabilities.json</a> 为准，严禁臆造 Topic；离线安全优先：默认离线预览，仅显式 <code>--execute</code> 与 <code>--confirm-motion</code> 才下发物理运动；算力隔离：高负载推理强制 <code>taskset -c 2-7</code>，为底盘运控保留 CPU 0/1。
+  事实第一：接口与字段以 vbot-lab 文档、schemas/ 和 <a href="catalog/capabilities.json">capabilities.json</a> 为准，严禁臆造 Topic；离线安全优先：默认预览，仅显式 <code>--execute</code> 与 <code>--confirm-motion</code> 才下发物理运动；高负载推理建议 <code>taskset -c 2-7</code> 为运控留核心。
 </div>
 
 <div class="callout">
-  <span class="t">⚠️ 版本与安全</span>
-  全部内容以固件 V1.6.0 为准；<code>/vbot/sportmode_cmd</code> 已废弃，请使用 <code>/vel_cmd</code>。运动测试请在开阔场地并保留物理急停。
+  <span class="t">⚠️ 安全红线</span>
+  运动测试在开阔场地并有人监护，物理急停随时可用；电池为内置固定安装的动力锂电池，电量经 <code>/bms_state</code> 读取，充电用官方充电器。板端 <code>vbot</code> 为普通用户，未开放 root/sudo。
 </div>
 
 <footer class="page">
-  <span>源文档：<code>vbot-docs/</code> · 风格契约 v3（飞书蓝）</span>
-  <span><a href="https://00make.github.io/vbot-docs/">网页版课程</a> · VBOT EDU 开发者教程 · 维他动力生态</span>
+  <span>源文档：<code>vbot-docs/</code> · 风格契约 v1（飞书蓝）</span>
+  <span><a href="https://github.com/VitaDynamics/vbot-lab">官方 vbot-lab</a> · <a href="https://forum.vbot.cn/">开发者社区</a> · VBOT DEV 开发者教程</span>
 </footer>
 
 </div>

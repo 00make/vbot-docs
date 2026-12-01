@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>诊断与安全 FAQ · VBOT EDU 网页版教程</title>
+<title>VBOT DEV 诊断与安全 · 网页版教程</title>
 <style>
+
 /* ===== 风格契约 v2 · 预设 A 清爽技术文档风（与 lesson_01~03 一致） ===== */
 :root{
   --bg:#ffffff; --fg:#1f2937; --muted:#6b7280;
@@ -63,16 +64,21 @@ footer.page{border-top:1px solid var(--border);margin-top:52px;padding:22px 0 8p
   .badge{background:#fff;color:var(--fg);border:1px solid var(--border)}
   a{color:var(--fg)}
 }
+
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header class="hero">
-  <div class="kicker">VBOT EDU · 网页版教程 · 05</div>
-  <h1>诊断与安全 FAQ</h1>
-  <p>开发链路最后一环：用自底向上的四层排障法定位任何「连不上、没数据、不动、报错」，再把安全守法规约与开机自启动写进工程习惯。</p>
-  <div class="badges"><span class="badge">2 课 · 约 28 分钟</span><span class="badge">固件基准 V1.6.0</span><span class="badge">排障 · 安全关键</span></div>
+  <div class="kicker">VBOT DEV · 网页版教程</div>
+  <h1>诊断与安全：分层只读排障与生产级自启动</h1>
+  <p>两课收官：「官方四层诊断（inventory/sdk/device/sample）与现场 FAQ → 物理急停、有界控制与 vbot 用户 flock 自启动」。</p>
+  <div class="badges">
+    <span class="badge">2 课</span>
+    <span class="badge">应用基准 V1.6.0-15 / -17</span>
+    <span class="badge">Aorta (Zenoh) + ROS 2 本机 bridge</span>
+  </div>
 </header>
 
 <h2>课程目录</h2>
@@ -80,37 +86,37 @@ footer.page{border-top:1px solid var(--border);margin-top:52px;padding:22px 0 8p
 <div class="cards">
   <a class="card" href="lesson_01.html">
     <span class="no">Lesson 01</span>
-    <h3>物理-网络-中间件-应用 四层隔离排障法</h3>
-    <p>自底向上的四层诊断、分层命令、15+ FAQ 与故障问诊机器人。</p>
-    <div class="meta"><span>故障排查</span><span>约 14 分钟</span></div>
+    <h3>5.1 分层只读诊断</h3>
+    <p>官方四层只读诊断（inventory/sdk/device/sample）、症状对照表、现场 FAQ 与应用错误 JSON 判读。</p>
+    <div class="meta"><span>排障方法</span><span>只读诊断</span></div>
     <span class="go">开始学习 →</span>
   </a>
   <a class="card" href="lesson_02.html">
     <span class="no">Lesson 02</span>
-    <h3>开发者安全守法规约与自启动防死锁</h3>
-    <p>硬件急停与软件取消的边界、三大交通规则、flock 防重入与自启动脚本模板。</p>
-    <div class="meta"><span>安全关键</span><span>约 14 分钟</span></div>
+    <h3>5.2 安全规约与自启动</h3>
+    <p>物理急停至上、有界控制三铁律、以 vbot 身份运行的 init.sh + flock 单实例开机自启动全流程。</p>
+    <div class="meta"><span>安全关键</span><span>生产部署</span></div>
     <span class="go">开始学习 →</span>
   </a>
 </div>
 
-<h2>本模块要点</h2>
+<h2>开始之前</h2>
 
 <ul class="check">
-  <li>排障顺序：物理 → 网络 → 中间件 → 应用，禁止跳层猜测</li>
-  <li>自启动必须加 flock 防重入、边界超时与优雅停机</li>
-  <li>物理急停是最后防线，任何软件逻辑都不能替代</li>
+  <li>唯一官方事实源：<a href="https://github.com/VitaDynamics/vbot-lab">VitaDynamics/vbot-lab</a>（开发分支 release/V1.6.0），接口字段以其文档与 schemas/ 为准</li>
+  <li>用 Claude Code / Codex 开发时优先加载官方 Skills：vbot-dev-setup / vbot-app-dev / vbot-diagnose</li>
+  <li>准备至少 2m × 2m 平整开阔场地，运动测试必须有人监护</li>
+  <li>具身开发第一准则：<b>软件急停永远不能替代物理急停开关</b></li>
 </ul>
 
 <div class="callout">
-  <span class="t">🛑 安全关键</span>
-  本模块含 safety_critical 内容：修改自启动脚本前先在测试环境验证，避免上电即运动。
+  <span class="t">🤖 AI Agent 协作规约</span>
+  先查 <a href="../catalog/capabilities.json">capabilities.json</a> 能力索引，再读 vbot-lab 接口文档与 Schema；未带 --execute 只打印运行计划，运动须 --confirm-motion，音视频采集须 --consent。详见 <a href="../AGENTS.md">AGENTS.md</a>。
 </div>
 
 <footer class="page">
-  <a href="../04-hardware-recipes/index.html">← 上一模块：04 硬件改装与黑客松蓝本</a>
-  <span>源文档：<code>vbot-docs/05-diagnostics-faq/</code> · 风格契约 v2</span>
-  <a href="../01-getting-started/index.html">回到起点：01 快速开始 →</a>
+  <a href="../04-hardware-recipes/index.html">← 上一模块：04 硬件改装与标杆案例</a>
+  <a href="../index.html">🎓 返回课程首页 →</a>
 </footer>
 
 </div>

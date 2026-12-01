@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VBOT EDU 快速开始 · 网页版教程</title>
+<title>VBOT DEV 快速开始 · 网页版教程</title>
 <style>
+
 /* ===== 风格契约 v2 · 预设 A 清爽技术文档风（与 lesson_01~03 一致） ===== */
 :root{
   --bg:#ffffff; --fg:#1f2937; --muted:#6b7280;
@@ -63,19 +64,20 @@ footer.page{border-top:1px solid var(--border);margin-top:52px;padding:22px 0 8p
   .badge{background:#fff;color:var(--fg);border:1px solid var(--border)}
   a{color:var(--fg)}
 }
+
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header class="hero">
-  <div class="kicker">VBOT EDU · 网页版教程</div>
-  <h1>快速开始：从开箱到让机器狗迈出第一步</h1>
-  <p>三课打通「认识平台 → 网络接入 → /vel_cmd 20Hz 运控」的完整开发链路。面向人类开发者与 AI Coding Agent 双读者，所有示例均按固件 V1.6.0 实测口径编写。</p>
+  <div class="kicker">VBOT DEV · 网页版教程</div>
+  <h1>快速开始：从开箱到让机器狗安全迈出第一步</h1>
+  <p>三课打通「认识平台 → 网络接入 → 官方 Recipes 站起/趴下」的完整入门链路。面向人类开发者与 AI Coding Agent 双读者，全部接口锚定官方 vbot-lab 事实源。</p>
   <div class="badges">
-    <span class="badge">3 课 · 约 35 分钟</span>
-    <span class="badge">固件基准 V1.6.0</span>
-    <span class="badge">ROS 2 Humble + Aorta(Zenoh)</span>
+    <span class="badge">3 课</span>
+    <span class="badge">应用基准 V1.6.0-15 / -17</span>
+    <span class="badge">Aorta (Zenoh) + ROS 2 本机 bridge</span>
   </div>
 </header>
 
@@ -84,55 +86,43 @@ footer.page{border-top:1px solid var(--border);margin-top:52px;padding:22px 0 8p
 <div class="cards">
   <a class="card" href="lesson_01.html">
     <span class="no">Lesson 01</span>
-    <h3>走进 VBOT 大头 EDU</h3>
-    <p>产品全景、发布视频四幕拆解、核心规格总览，以及市面消费级 / 大头消费版 / 大头 EDU 的三方六维对比。</p>
-    <div class="meta"><span>概念讲解</span><span>对比选型</span><span>约 8 分钟</span></div>
+    <h3>1.0 走进 VBOT 大头 DEV</h3>
+    <p>产品全景、官方家庭场景演示、产品口径与官方传感器规格、消费版 vs DEV 的开发者入口差异、vbot-lab 开发资产地图。</p>
+    <div class="meta"><span>概念讲解</span><span>对比选型</span></div>
     <span class="go">开始学习 →</span>
   </a>
   <a class="card" href="lesson_02.html">
     <span class="no">Lesson 02</span>
-    <h3>极速开箱与网络接入</h3>
-    <p>Type-C 有线直连与 1.6 板载 WiFi 直连两套方案、静态 IP 避坑、SSH 免密秒连与 Host Key 排错。</p>
-    <div class="meta"><span>操作步骤</span><span>故障排查</span><span>约 12 分钟</span></div>
+    <h3>1.1 开箱与网络接入</h3>
+    <p>官方有线直连示意与静态 IP 规划、Vbot App Wi-Fi 配网、SSH 首登/改密/免密、设备 shell 环境与首次只读收数。</p>
+    <div class="meta"><span>操作步骤</span><span>故障排查</span></div>
     <span class="go">开始学习 →</span>
   </a>
   <a class="card" href="lesson_03.html">
     <span class="no">Lesson 03</span>
-    <h3>Hello World：/vel_cmd 20Hz 运控</h3>
-    <p>官方唯一底盘速度接口、500ms 看门狗原理，以及带 --confirm-motion 安全授权与急停兜底的完整脚本。</p>
-    <div class="meta"><span>代码实战</span><span>运动安全</span><span>约 15 分钟</span></div>
+    <h3>1.2 Hello World 运动</h3>
+    <p>官方 recipes 三步走：device-info 自检 → subscribe-state 只读状态 → locomotion 站起/趴下安全流程与速度接口边界。</p>
+    <div class="meta"><span>代码实战</span><span>运动安全</span></div>
     <span class="go">开始学习 →</span>
   </a>
 </div>
 
-<h2>学习路径建议</h2>
-
-<table>
-  <thead>
-    <tr><th>你的目标</th><th>推荐路线</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>第一次接触 VBOT EDU</td><td>Lesson 01 → 02 → 03，顺序学完约 35 分钟</td></tr>
-    <tr><td>只想尽快让狗动起来</td><td>直接跳到 Lesson 02（网络）→ Lesson 03（Hello World）</td></tr>
-    <tr><td>用 Cursor / Claude Code 等 AI Agent 开发</td><td>把本教程页面直接喂给 Agent，配合 <code>vbot-docs/AGENTS.md</code> 路由规约使用</td></tr>
-  </tbody>
-</table>
-
 <h2>开始之前</h2>
 
 <ul class="check">
-  <li>机器狗已充能，开发机准备双头 Type-C 数据线或 Type-C 转 RJ45 网线</li>
-  <li>准备一块至少 2m × 2m 的平整开阔场地，运动测试时必须有人在旁监护</li>
-  <li>记住具身开发第一准则：<b>软件急停永远不能替代物理急停开关</b></li>
+  <li>唯一官方事实源：<a href="https://github.com/VitaDynamics/vbot-lab">VitaDynamics/vbot-lab</a>（开发分支 release/V1.6.0），接口字段以其文档与 schemas/ 为准</li>
+  <li>用 Claude Code / Codex 开发时优先加载官方 Skills：vbot-dev-setup / vbot-app-dev / vbot-diagnose</li>
+  <li>准备至少 2m × 2m 平整开阔场地，运动测试必须有人监护</li>
+  <li>具身开发第一准则：<b>软件急停永远不能替代物理急停开关</b></li>
 </ul>
 
 <div class="callout">
-  <span class="t">⚠️ 接口版本警示</span>
-  本教程以固件 V1.6.0 为准。网络流传的 <code>/vbot/sportmode_cmd</code> 话题已彻底废弃，官方现行底盘速度接口为 <code>/vel_cmd</code>（<code>geometry_msgs/msg/Twist</code>，Domain ID 178）。
+  <span class="t">🤖 AI Agent 协作规约</span>
+  先查 <a href="../catalog/capabilities.json">capabilities.json</a> 能力索引，再读 vbot-lab 接口文档与 Schema；未带 --execute 只打印运行计划，运动须 --confirm-motion，音视频采集须 --consent。详见 <a href="../AGENTS.md">AGENTS.md</a>。
 </div>
 
 <footer class="page">
-  <span>源文档：<code>vbot-docs/01-getting-started/</code> · 风格契约 v2</span>
+  <a href="../index.html">← 返回课程首页</a>
   <a href="../02-architecture-comm/index.html">下一模块：02 架构拓扑与通信机制 →</a>
 </footer>
 

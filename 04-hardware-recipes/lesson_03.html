@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>黑客松标杆案例复盘（6 大真实项目） | VBOT EDU 硬件改装</title>
+<title>4.3 黑客松标杆案例复盘（6 大真实项目深度拆解） | VBOT DEV 硬件与案例</title>
 <style>
 /* ===== 风格契约 v1 · 预设 A 清爽技术文档风（全教程统一，勿改） ===== */
 :root{
@@ -20,6 +20,7 @@
   --font-mono:"Cascadia Code",Consolas,"JetBrains Mono","Courier New",monospace;
 }
 /* ===== 风格契约结束 ===== */
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.8;font-size:16px}
@@ -88,6 +89,16 @@ ol.steps>li{counter-increment:st;position:relative;padding:0 0 18px 48px}
 ol.steps>li::before{content:counter(st);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:32px;font-size:15px}
 ol.steps>li>b:first-child{display:block;margin-bottom:4px}
 
+/* CSS 拓扑图 */
+.topo{display:flex;align-items:stretch;justify-content:center;gap:0;margin:24px 0;flex-wrap:wrap}
+.topo .node{background:var(--card);border:2px solid var(--accent);border-radius:var(--radius);padding:12px 16px;min-width:170px;text-align:center;font-size:13.5px}
+.topo .node b{display:block;color:var(--accent-dark);font-size:14.5px;margin-bottom:2px}
+.topo .node code{font-size:12px}
+.topo .node.dev{border-color:var(--muted)}
+.topo .node.gw{border-style:dashed}
+.topo .link{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 10px;color:var(--muted);font-size:12px;min-width:96px}
+.topo .link .arrow{font-size:20px;color:var(--accent);line-height:1.2}
+
 /* 代码块 + 复制按钮 + Tabs */
 .codewrap{position:relative;margin:14px 0}
 .codewrap .lang{position:absolute;top:0;right:88px;font-size:11px;color:var(--muted);background:var(--bg);border:1px solid var(--code-border);border-bottom:none;border-radius:6px 6px 0 0;padding:1px 8px}
@@ -121,10 +132,23 @@ footer.nav a.home-link{flex:0 0 auto;text-align:center}
 .gantt .axis{display:flex;margin-left:190px;font-size:11.5px;color:var(--muted)}
 .gantt .axis span{flex:1;text-align:left}
 
+/* 决策流程图 */
+.flow{display:flex;flex-direction:column;align-items:center;margin:24px 0}
+.fnode{border:2px solid var(--accent);background:var(--accent-light);border-radius:var(--radius);padding:10px 18px;font-size:14px;text-align:center;max-width:460px}
+.fnode b{color:var(--accent-dark)}
+.fnode.start{border-radius:99px;background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.fnode.decision{background:var(--warn-bg);border-color:var(--warn-bd)}
+.fnode.end{border-radius:99px;background:var(--ok-bg);border-color:var(--ok-bd);color:#15803d;font-weight:600}
+.fdown{color:var(--accent);font-size:18px;line-height:1.5;text-align:center}
+.fdown small{display:block;font-size:12px;color:var(--muted)}
+.fbranch{display:flex;gap:28px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin:4px 0}
+.fcol{display:flex;flex-direction:column;align-items:center}
+.fcol .tag-y{font-size:12px;font-weight:700;color:#15803d;background:var(--ok-bg);border:1px solid var(--ok-bd);border-radius:99px;padding:1px 10px;margin-bottom:4px}
+.fcol .tag-n{font-size:12px;font-weight:700;color:#92400e;background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:99px;padding:1px 10px;margin-bottom:4px}
+
 /* 交互小实验 */
 .lab{background:var(--card);border:1px solid var(--accent);border-radius:var(--radius);padding:18px 20px;margin:26px 0}
 .lab h4{margin:0 0 6px;color:var(--accent-dark);font-size:16px}
-.lab h3.labtitle{margin:0 0 6px;padding:0;border:none;color:var(--accent-dark);font-size:16px}
 .lab p{margin:4px 0;font-size:14px;color:var(--muted)}
 .labrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
 .lab input{padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:var(--font-mono);font-size:14px;width:220px;background:var(--bg);color:var(--fg)}
@@ -143,8 +167,12 @@ footer.nav a.home-link{flex:0 0 auto;text-align:center}
   main{margin-left:0}
   .wrap{padding:24px 18px 12px}
   h1{font-size:24px}
+  .topo{flex-direction:column;align-items:center}
+  .topo .link{min-width:auto;padding:6px 0}
+  .topo .link .arrow{transform:rotate(90deg)}
   .gantt .lbl{width:110px;font-size:12px}
   .gantt .axis{margin-left:110px}
+  .fbranch{flex-direction:column;align-items:center;gap:8px}
 }
 /* 打印 */
 @media print{
@@ -155,109 +183,44 @@ footer.nav a.home-link{flex:0 0 auto;text-align:center}
   a{color:var(--fg);text-decoration:none}
 }
 
-/* ===== 本课专属样式（仅追加，不改配色 / 字体 / 间距体系） ===== */
-.toc .home::before{content:none}
-.photo{width:auto;max-height:520px}
-.tscroll{overflow-x:auto}
-/* 6 案例矩阵 */
-.casematrix{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:20px 0;font-size:13.5px;line-height:1.65}
-.cm-row{display:grid;grid-template-columns:38px 1.15fr .85fr 1.2fr 1.5fr;gap:10px;padding:10px 12px;border-top:1px solid var(--border);align-items:start}
-.cm-row.head{background:var(--accent-light);color:var(--accent-dark);font-weight:700;font-size:13px;border-top:none}
-.cm-row:nth-child(even){background:var(--card)}
-.cm-row .num{color:var(--accent);font-weight:700}
-.cm-row b{color:var(--accent-dark)}
-.cm-row small{display:block;color:var(--muted);font-size:12px}
 
-/* 速览卡片 */
-.casecards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
-.casecard{border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:var(--radius);background:var(--card);padding:14px 16px;font-size:13.5px;line-height:1.7}
-.casecard h3{margin:0 0 3px;font-size:16px;color:var(--accent-dark)}
-.casecard .role{font-size:12px;color:var(--muted);margin:0 0 8px}
-.casecard ul{margin:6px 0 0;padding-left:18px}
-.casecard li{margin:3px 0}
-.casecard .reuse{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);color:var(--accent-dark);font-weight:600;font-size:13px}
-.casecard figure{margin:8px 0}
-.casecard figure img{width:100%;max-height:150px;object-fit:cover}
-.casecard figcaption{font-size:11.5px;margin-top:4px}
+img{max-width:100%;border-radius:var(--radius)}
+p>img{border:1px solid var(--border);display:block;margin:18px auto 6px}
+p>img+em,figure+em{display:block;text-align:center;font-size:13px;color:var(--muted)}
+blockquote{border-left:4px solid var(--tip-bd);background:var(--tip-bg);border-radius:0 var(--radius) var(--radius) 0;padding:10px 18px;margin:20px 0;font-size:15px}
+blockquote p{margin:6px 0}
+video{border-radius:var(--radius);border:1px solid var(--border);background:#000}
+pre.mermaid{background:var(--card);border:1px dashed var(--accent);color:var(--muted);font-size:12.5px}
+pre.mermaid::before{content:"流程图源码（mermaid）";display:block;font-size:11px;color:var(--accent);margin-bottom:6px;font-family:var(--font-body)}
+hr{border:none;border-top:1px solid var(--border);margin:32px 0}
+mjx-container{overflow-x:auto;max-width:100%}
 
-/* 功能链路 */
-.pipe{display:flex;align-items:stretch;margin:20px 0;flex-wrap:nowrap}
-.pnode{flex:1 1 0;border:2px solid var(--accent);background:var(--card);border-radius:var(--radius);padding:9px 10px;font-size:12.5px;line-height:1.55;text-align:center;min-width:0}
-.pnode b{display:block;color:var(--accent-dark);font-size:13.5px;margin-bottom:2px}
-.parrow{display:flex;align-items:center;padding:0 5px;color:var(--accent);font-size:17px;flex:0 0 auto}
-.pnode.side{border-style:dashed;border-color:var(--muted);color:var(--muted);background:var(--bg)}
-.pnode.alert{border-color:var(--danger-bd);background:var(--danger-bg);color:#b91c1c}
-.pnode.alert b{color:#b91c1c}
-.pipe.side-row{margin-top:-8px}
-
-/* 状态机 */
-.states{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:18px 0}
-.st{border:2px solid var(--accent);border-radius:var(--radius);background:var(--bg);padding:7px 11px;font-size:12.5px;text-align:center;line-height:1.55}
-.st b{display:block;color:var(--accent-dark);font-size:13.5px}
-.st.wait{border-color:var(--warn-bd);background:var(--warn-bg)}
-.sarrow{color:var(--accent);font-size:16px}
-
-/* 甘特补充 */
-.gantt .note{font-size:12px;color:var(--muted);margin-top:8px;padding-left:190px}
-.gantt .bar.soft{background:var(--accent-dark)}
-
-/* 评分器 */
-.scorings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:14px 0}
-.ctl{font-size:13.5px}
-.ctl .lab-l{display:block;font-weight:600;margin-bottom:4px;color:var(--accent-dark)}
-.ctl select{width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:14px}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg label{border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;background:var(--bg);display:flex;align-items:center;gap:5px}
-.seg label:hover{border-color:var(--accent)}
-.seg input{width:auto;padding:0;border:0;background:none;accent-color:var(--accent);margin:0}
-.scorepanel{border-top:1px dashed var(--border);margin-top:14px;padding-top:12px}
-.scoreline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.scorenum{font-size:36px;font-weight:700;color:var(--accent-dark);line-height:1.1;font-family:var(--font-mono)}
-.scorelabel{font-size:13px;color:var(--muted)}
-.levelpill{font-size:12px;font-weight:700;border-radius:99px;padding:2px 12px;border:1px solid var(--border)}
-.levelpill.high{background:var(--ok-bg);color:#15803d;border-color:var(--ok-bd)}
-.levelpill.mid{background:var(--warn-bg);color:#92400e;border-color:var(--warn-bd)}
-.levelpill.low{background:var(--danger-bg);color:#b91c1c;border-color:var(--danger-bd)}
-.meter{height:12px;background:var(--bg);border:1px solid var(--border);border-radius:99px;overflow:hidden;margin:8px 0 12px}
-.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
-.riskbox{font-size:13.5px}
-.riskbox strong{display:block;margin:8px 0 4px;color:var(--accent-dark);font-size:13.5px}
-.riskbox ul{margin:0;padding-left:20px}
-.riskbox li{margin:3px 0}
-.advice{margin-top:10px;padding:9px 12px;border-left:3px solid var(--accent);background:var(--accent-light);border-radius:0 8px 8px 0;font-size:13.5px}
-.advice.mid{border-color:var(--warn-bd);background:var(--warn-bg)}
-.advice.low{border-color:var(--danger-bd);background:var(--danger-bg)}
-.est{font-size:12px;color:var(--muted);margin-top:6px}
-
-@media (max-width:900px){
-  .casecards{grid-template-columns:1fr}
-}
-@media (max-width:768px){
-  .casematrix .cm-row{grid-template-columns:30px 1fr;gap:6px 10px}
-  .casematrix .cm-row.head{display:none}
-  .casematrix .cm-row span:nth-child(n+3){grid-column:2}
-  .casematrix .cm-row span[data-l]::before{content:attr(data-l) "：";color:var(--muted);font-weight:400}
-  .pipe{flex-direction:column}
-  .parrow{justify-content:center;padding:2px 0;transform:rotate(90deg)}
-  .gantt .note{padding-left:110px}
-  .scorings{grid-template-columns:1fr}
-}
 </style>
+
+<script>
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
 </head>
 <body>
 
 <nav class="toc" id="nav">
-  <div class="brand">VBOT EDU 硬件改装</div>
+  <div class="brand">VBOT DEV 硬件与案例</div>
   <div class="sub">模块 04 · Lesson 03</div>
   <ol>
-    <li><a href="#s0">赛事全景与 6 大速览</a></li>
-    <li><a href="#s1">深案例 01 · 聆灵</a></li>
-    <li><a href="#s2">深案例 02 · 伽伽狗</a></li>
-    <li><a href="#s3">深案例 03 · 牛来芭比</a></li>
-    <li><a href="#s4">其余三案例速览</a></li>
-    <li><a href="#s5">可复用工程经验</a></li>
-    <li><a href="#s6">小实验：选题评分器</a></li>
-    <li><a href="#s7">本课小结</a></li>
+    <li><a href="#s1">赛事全景与 6 大项目速览</a></li>
+    <li><a href="#s2">CASE-01 聆灵 (Linbot)：医院陪诊机器狗（维他动力创造奖）</a></li>
+    <li><a href="#s3">CASE-02 伽伽狗 (YogaGo)：具身智能瑜伽搭子</a></li>
+    <li><a href="#s4">CASE-03 牛来芭比 (MooBie)：让牛来走出荧幕</a></li>
+    <li><a href="#s5">CASE-04 PoopSense：家庭健康的无感感知入口</a></li>
+    <li><a href="#s6">CASE-05 她的视界：视障女性的智能伙伴</a></li>
+    <li><a href="#s7">CASE-06 小安 (Life Rescue)：360° 智能搜救机器狗</a></li>
+    <li><a href="#s8">现场技术幕后：6 个项目共同踩过的坑</a></li>
+    <li><a href="#s9">六案例技术能力对照矩阵</a></li>
+    <li><a href="#s10">黑客松快速夺奖的极客经验</a></li>
+    <li><a href="#s11">官方生产级样板：health-monitor Blueprint</a></li>
+    <li><a href="#s12">DDC 2026 一小时实战工作坊蓝图</a></li>
   </ol>
   <a class="home" href="index.html">← 返回目录</a>
 </nav>
@@ -268,485 +231,975 @@ footer.nav a.home-link{flex:0 0 auto;text-align:center}
 <header class="lesson">
   <div class="badges">
     <span class="badge no">Lesson 03</span>
-    <span class="badge safe">安全级别：信息型（informational）</span>
-    <span class="badge ver">固件基准 V1.6.0</span>
+    <span class="badge safe">安全级别：信息型</span>
+    <span class="badge ver">应用基准 V1.6.0-15 / -17</span>
   </div>
-  <h1>黑客松标杆案例复盘：6 大真实项目</h1>
-  <p class="meta">预计阅读 18 分钟 · 案例来源：SheNicest 2026 烈变黑客松 · 前置课程：<a href="lesson_02.html">硬件改装、机械臂与外接算力板</a></p>
+  <h1>4.3 黑客松标杆案例复盘（6 大真实项目深度拆解）</h1>
+  <p class="meta">唯一官方事实源：<a href="https://github.com/VitaDynamics/vbot-lab">VitaDynamics/vbot-lab</a>（release/V1.6.0）· 源文档 <a href="4.3-hackathon-blueprints.md">4.3-hackathon-blueprints.md</a></p>
+  <img class="hero-img" src="../assets/04-cases-linbot/02-photo-聆灵陪诊现场.jpg" alt="" loading="lazy">
 </header>
 
 <details class="talk">
-  <summary>🎙️ 展开直播口播导语（讲师版）</summary>
-  <div class="body">
-    <p>“最好的学习方式不是看枯燥的 API 手册，而是看同行在真实高压场景下做出了什么！2026 年 8 月 26 日至 30 日，北京国家会议中心二期，SheNicest 千人黑客松。维他动力第一次把开发版机器狗交给一群素未谋面的陌生开发者：3 台 EDU 开发版 + 5 台普通版，没有命题作文，只有赛前培训里反复说的一句话——<b>‘先让它动起来，再谈创意。’</b>”</p>
-    <p>“96 小时之后，6 个项目诞生：医院陪诊的聆灵、让人愿意从沙发上爬起来的伽伽狗、穿东北大花袄的牛来芭比、用 VLM + MCP 做健康感知的 PoopSense、服务视障女性的她的视界，还有闯进废墟找人的小安。今天这一讲，我们把每个项目拆成：痛点 → 架构 → 难点 → 可复用配方。”</p>
-  </div>
+<summary>🎙️ 展开直播口播导语</summary>
+<div class="body">
+<p><em>“最好的学习方式不是看枯燥的 API 手册，而是看同行在真实高压场景下做出了什么！</em>
+<em>2026 年 8 月 26 日至 30 日，北京国家会议中心二期，SheNicest 千人黑客松。维他动力第一次把开发版机器狗交给了一群素未谋面的陌生开发者：3 台 DEV 开发版 + 5 台普通版，没有命题作文，只有赛前培训里反复说的一句话——<strong>‘先让它动起来，再谈创意。’</strong></em>
+<em>96 小时之后，6 个项目诞生：有在医院里陪患者走完全流程的聆灵，有让人愿意从沙发上爬起来的伽伽狗，有穿东北大花袄、戴大金链子的牛来芭比，有用 VLM + MCP 做健康感知的 PoopSense，有服务视障女性的她的视界，还有闯进废墟找人的小安。</em>
+<em>今天这一讲，我们把每个项目拆成：<strong>痛点 → 架构 → 难点 → 可复用配方</strong>，看完你就知道自己的创意该从哪里下手！”</em></p>
+</div>
 </details>
 
-<h2 id="goals" style="margin-top:24px;border-bottom:none;padding-bottom:0;font-size:17.5px">本课学习目标</h2>
-<ul class="goals">
-  <li>复述赛事规模与 6 个项目的赛道、硬件改造与软件亮点</li>
-  <li>拆解聆灵的需求洞察、48 小时分工、五大功能链路与防跟丢状态机</li>
-  <li>解释伽伽狗的“搭子定位”与功能冲突的优先级取舍</li>
-  <li>说明牛来芭比的 3D 打印分体结构与情绪计算五环节</li>
-  <li>用评分器给自己的选题打分，并列出可执行的收敛动作</li>
-</ul>
-
-<h2 id="s0">赛事全景：96 小时，6 个项目</h2>
-
-<p>2026 年 8 月 26 日至 30 日，SheNicest 2026 烈变黑客松在北京·国家会议中心二期举行。维他动力提供 <b>3 台 Vbot EDU 开发版 + 5 台普通版</b>，报名约 1000 人、到场约 500 人；没有命题作文，只有赛前培训反复强调的一句话：<b>“先让它动起来，再谈创意。”</b></p>
-
-<div class="callout"><span class="t">📋 赛事档案</span><b>活动</b>：SheNicest 2026 烈变黑客松（北京·国家会议中心二期），2026.08.26 — 08.30，约 96 小时，实际写代码窗口 48~72 小时。<br><b>设备</b>：3 台 Vbot EDU 开发版 + 5 台普通版。<br><b>产出</b>：6 个完整二开项目；找零零队“聆灵”获维他动力创造奖。<br><b>开箱 SOP</b>：逐台 SSH 连入 → 逐台 <code>/vel_cmd</code> 点动测试 → 确认“听得懂话”才交付选手。</div>
-
-<figure>
-  <img class="photo" src="../assets/04-cases-linbot/02-photo-聆灵陪诊现场.jpg" alt="聆灵陪诊机器狗在黑客松现场与选手同框" loading="lazy">
-  <figcaption>SheNicest 黑客松现场：头戴护士帽的聆灵与选手同框，陪诊是它唯一的主线任务</figcaption>
-</figure>
-
-<h3>六个项目，一张矩阵看清差异</h3>
-
-<div class="casematrix" role="table" aria-label="六个黑客松项目的领域、硬件改造与软件亮点矩阵">
-  <div class="cm-row head" role="row"><span>#</span><span>项目 / 团队</span><span>领域</span><span>硬件改造</span><span>软件亮点</span></div>
-  <div class="cm-row" role="row">
-    <span class="num">01</span>
-    <span><b>聆灵 Linbot</b><small>找零零队 · 创造奖</small></span>
-    <span data-l="领域">医疗陪诊</span>
-    <span data-l="硬件改造">药篮 + AED + 高位摄像头支架</span>
-    <span data-l="软件亮点">云端大模型 + 端侧视觉 + 防跟丢状态机</span>
-  </div>
-  <div class="cm-row" role="row">
-    <span class="num">02</span>
-    <span><b>伽伽狗 YogaGo</b><small>汪汪队</small></span>
-    <span data-l="领域">居家运动</span>
-    <span data-l="硬件改造">毛绒耳朵与尾巴</span>
-    <span data-l="软件亮点">YOLO-Pose 姿态判定 + Sherpa 唤醒词</span>
-  </div>
-  <div class="cm-row" role="row">
-    <span class="num">03</span>
-    <span><b>牛来芭比 MooBie</b><small>抢地牛来队</small></span>
-    <span data-l="领域">IP 实体化</span>
-    <span data-l="硬件改造">3D 打印牛头外壳 + 服装</span>
-    <span data-l="软件亮点">情绪计算五环节 + 微动作垫场</span>
-  </div>
-  <div class="cm-row" role="row">
-    <span class="num">04</span>
-    <span><b>PoopSense</b><small>PoopSense 队</small></span>
-    <span data-l="领域">智能家居 / 健康</span>
-    <span data-l="硬件改造">自研感知模块</span>
-    <span data-l="软件亮点">AI Agent 分层：感知 → 理解 → 执行</span>
-  </div>
-  <div class="cm-row" role="row">
-    <span class="num">05</span>
-    <span><b>她的视界</b><small>软硬兼施队</small></span>
-    <span data-l="领域">无障碍辅助</span>
-    <span data-l="硬件改造">机器狗 + 人形机器人 + 全局摄像头</span>
-    <span data-l="软件亮点">多体分工与共享视觉</span>
-  </div>
-  <div class="cm-row" role="row">
-    <span class="num">06</span>
-    <span><b>小安 Life Rescue</b><small>应急救援</small></span>
-    <span data-l="领域">应急救援</span>
-    <span data-l="硬件改造">Insta360 X4 + RDK</span>
-    <span data-l="软件亮点">多模态 AI + 指挥界面优先级</span>
-  </div>
-</div>
-
-<div class="callout"><span class="t">📌 技术趋同信号</span>6 个项目里有 <b>5 支队伍</b>不约而同选择“语音大模型 + 双目视觉”。具身开发范式正在收敛：<b>大模型做理解决策、视觉做感知、机器狗做执行</b>。你的选题未必要追新，先把这条主链路跑通。</div>
-
-<h2 id="s1">深案例 01 · 聆灵：陪诊不只是“带路”</h2>
-
-<p><b>找零零队</b>由 5 位赛前互不相识的选手在群里“拼车”组队：队长佳一，核心二开萝卜·韩宛吟，硬件改装美诗，涂装与视觉 Eason、不凡。团队把前 48 小时花在一个越推越像“伪需求”的方案上，最后 <b>48 小时推倒重来</b>，做出医院陪诊机器狗，并拿到维他动力创造奖。</p>
-
-<p>它的一句话定位是：<i>“她解决的不只是‘科室在哪里’，而是：当一个人走进医院，谁来陪她完成整个就医流程？”</i></p>
-
-<h3>1. 需求洞察：母亲的一句话，推翻 48 小时的伪需求</h3>
-
-<p>第二天下午，萝卜转述了妈妈去大医院看病的真实痛点：医院像迷宫，挂号在 A 区、抽血在 B 区、CT 在负一层；固定导诊屏“看完转两个弯就忘”。全队判断原方案“自己都说服不了”，决定哪怕只剩 48 小时也推翻重来。决定后的第一分钟，队长就去向组委会申请 EDU 真机——<b>“不接真机调试，所有设计都只是纸上谈兵。”</b></p>
-
-<div class="callout warn"><span class="t">🧠 复盘心法</span>黑客松里最怕“既要讲宏大故事，手里又没有能跑的 Demo”。<b>先拿真机，再做设计。</b></div>
-
-<h3>2. 48 小时分工：三线并行</h3>
-
-<p><b>软件</b>（萝卜 + 不凡：信令、建图、导航规划）、<b>硬件</b>（美诗：支架、AED 承托、摄像头走线）、<b>交互与涂装</b>（佳一 + Eason：视觉识别、交互逻辑、护士帽 / 披风 / 腿部花纹）三线同时推进。</p>
-
-<div class="gantt" role="img" aria-label="聆灵 48 小时并行节奏示意：软件、硬件、交互三条线从需求重写并行推进到路演">
-  <div class="row"><span class="lbl">软件：萝卜 + 不凡</span><div class="track">
-    <div class="bar" style="left:0%;width:30%">信令 / SDK</div>
-    <div class="bar" style="left:30%;width:28%">建图 / 导航</div>
-    <div class="bar" style="left:58%;width:27%">防跟丢联调</div>
-    <div class="bar" style="left:85%;width:15%">演示锁定</div>
-  </div></div>
-  <div class="row"><span class="lbl">硬件：美诗</span><div class="track">
-    <div class="bar soft" style="left:0%;width:26%">支架 / AED</div>
-    <div class="bar soft" style="left:26%;width:24%">摄像头走线</div>
-    <div class="bar soft" style="left:50%;width:25%">质心复核</div>
-    <div class="bar soft" style="left:75%;width:25%">现场修补</div>
-  </div></div>
-  <div class="row"><span class="lbl">交互：佳一 + Eason</span><div class="track">
-    <div class="bar" style="left:0%;width:25%">交互脚本</div>
-    <div class="bar" style="left:25%;width:25%">视觉识别</div>
-    <div class="bar" style="left:50%;width:30%">涂装</div>
-    <div class="bar" style="left:80%;width:20%">路演物料</div>
-  </div></div>
-  <div class="axis"><span>0</span><span>12</span><span>24</span><span>36</span><span>48 h</span></div>
-  <div class="note">关键节点：第 1 分钟申请真机 · 最后一天凌晨“蓝盒子睡眠区”急救演练。排期为编辑重构的并行节奏示意，非官方打卡记录。</div>
-</div>
-
-<h3>3. 五大功能链路：把陪诊收敛成技术闭环</h3>
-
-<p>团队先把患者行为拆成两类：<b>确定性刚性任务</b>（挂号、就诊、化验、取药）与<b>突发性弹性需求</b>（上洗手间、走累想坐下、突发急救），据此收敛成五个功能：</p>
-
-<ul>
-  <li><b>① 线上预约与远程迎宾</b>：到达前对齐挂号信息，大厅指定点位迎宾并确认身份。</li>
-  <li><b>② 全流程路径规划导航</b>：按就医 SOP 把科室串成最优路线，主动领路。</li>
-  <li><b>③ 动态任务中插</b>：主路径中随时插播“去洗手间 / 打印化验单”，完成后无缝回归主线。</li>
-  <li><b>④ 紧急医疗响应（AED 联动）</b>：背负真实 AED，一键切入紧急向导 / 报警。</li>
-  <li><b>⑤ 任务完成自动归位</b>：陪诊结束引导离院，自主回桩充电待命。</li>
-</ul>
-
-<div class="pipe" role="img" aria-label="聆灵功能链路：语音识别到云端大模型，再到规划、导航、播报，端侧视觉并行，突发切入 AED">
-  <div class="pnode"><b>① 语音识别</b>“我肚子疼该去哪？”</div>
-  <span class="parrow">→</span>
-  <div class="pnode"><b>② 云端中文大模型</b>需求拆分 / 科室匹配 / 多轮对话</div>
-  <span class="parrow">→</span>
-  <div class="pnode"><b>③ 规划 + 任务队列</b>全局路径 / 任务中插</div>
-  <span class="parrow">→</span>
-  <div class="pnode"><b>④ 领路 + 防跟丢</b>导航器 + 状态机</div>
-  <span class="parrow">→</span>
-  <div class="pnode"><b>⑤ 语音播报 / 屏幕表情</b>面向患者输出</div>
-</div>
-<div class="pipe side-row">
-  <div class="pnode side"><b>端侧视觉（128 TOPS）</b>避障 / 人体检测，图像不出设备</div>
-  <span class="parrow">→</span>
-  <div class="pnode side"><b>并行输入</b>低延迟避障，守住医疗隐私</div>
-  <span class="parrow">→</span>
-  <div class="pnode alert"><b>突发 → AED 应急模式</b>一键紧急向导 / 报警</div>
-</div>
-
-<h3>4. 防跟丢状态机：“主人，你在哪？”</h3>
-
-<blockquote style="margin:14px 0;padding:8px 16px;border-left:3px solid var(--accent);color:var(--muted)">在真实医院里，<b>跟丢不是异常，而是必然</b>。技术必须适应人，而不是强求虚弱的患者追赶机器。</blockquote>
-
-<div class="states" role="img" aria-label="防跟丢状态机：引路、警戒、驻足、恢复四个状态，驻足超时后原地等待并发声">
-  <div class="st"><b>引路 GUIDE</b>距离 ≤ 2.5 m<br>0.4 · 稳定步态</div>
-  <span class="sarrow">→</span>
-  <div class="st"><b>警戒 WARN</b>2.5 m &lt; 距离 ≤ 3 m<br>0.2 · 降速回望</div>
-  <span class="sarrow">→</span>
-  <div class="st wait"><b>驻足 WAIT</b>距离 &gt; 3 m 且持续 &gt; 2 s<br>0.0 · 原地等待，转向并语音“主人，你在哪？”</div>
-  <span class="sarrow">→</span>
-  <div class="st"><b>恢复 GUIDE</b>回到 ≤ 2.5 m 且持续 &gt; 1 s<br>恢复带路巡航</div>
-</div>
-
-<h3>5. 背上的两套系统：AED 急救箱 + 智能药篮</h3>
-
-<figure>
-  <img class="photo" src="../assets/04-cases-linbot/04-photo-聆灵加装AED侧视实拍.jpg" alt="聆灵后背加装橙色 AED 急救箱与高位延伸视觉支架" loading="lazy">
-  <figcaption>后背挂载的橙色 AED 应急医疗箱与高位延伸视觉支架；药篮、AED、摄像头支架的总重必须落在 5 kg 额定负载内</figcaption>
-</figure>
-
-<p>软件只能告诉你“AED 在 200 米外的柱子后面”；而在黄金 4 分钟里，<b>背着 AED 走在走廊里的机器狗本身就是移动急救单元</b>。</p>
-
-<p>药篮按五色分区：🟢 肾上腺素自动注射器（急性严重过敏）、🟡 口服葡萄糖片（低血糖昏厥）、🔴 阿司匹林咀嚼片（心绞痛 / 心梗）、⚪ 沙丁胺醇吸入剂（哮喘急性发作）、🔵 纳洛酮鼻喷雾（阿片类急性中毒）。</p>
-
-<p><b>视觉哨兵 <code>basket-sentry</code></b> 的判定规则极简而鲁棒：高位延伸杆上的俯视广角摄像头 + 本地轻量目标检测，<b>“整幅画面即篮子，离屏 1 秒即视为拿出”</b>。终端播报“刚拿：口服葡萄糖片，累计拿取 4 次”，自动完成用药审计。端侧 <b>128 TOPS</b> 负责视觉、图像不出设备；云端大模型负责流程推理与全局规划。</p>
-
-<h2 id="s2">深案例 02 · 伽伽狗：不是教练，是搭子</h2>
-
-<p><b>汪汪队</b>只有两个人：艾奕芊（港大法律与媒体方向博士退学转 AI）与王晨宇（港中文数学系 PhD，本科飞行器设计）。两人此前都没做过具身智能项目，用<b>三天</b>在大头 EDU 版上做出瑜伽搭子，给机器狗戴上毛绒耳朵与尾巴。</p>
-
-<figure>
-  <img class="photo" src="../assets/05-cases-yogago/02-photo-伽伽狗现场.jpg" alt="伽伽狗在黑客松现场，戴毛绒耳朵与尾巴" loading="lazy">
-  <figcaption>现场戴上毛绒耳朵与尾巴的伽伽狗：硬件形态直接参与“搭子”人设</figcaption>
-</figure>
-
-<h3>1. 为什么是“搭子”，不是“教练”</h3>
-
-<p>真小狗有陪伴感，但没法提醒、也没法模仿你；机器狗刚好把“陪伴感 + 功能性”连起来。团队判断，痛点不是“不知道怎么练”，而是<b>“人知道，但不想开始”</b>——它先解决的是“让你愿意起来”。手机提醒会被顺手划掉，闹钟会被按掉；但<b>一个会走到你身边的实体，你伸手摸它一下，就脱离“继续躺着”的惯性</b>。</p>
-
-<h3>2. 功能冲突：A 单独好，B 单独好，A+B 全是 bug</h3>
-
-<p>视觉识别、运动控制、语音唤醒、大模型对话、物理安全并发——这是一个<b>多模块并发的活体系统</b>。真实踩坑是：云端大模型接入对话后，<b>本地控制指令与大模型触发机制产生死锁，机器狗直接不动</b>。三天里团队砍掉大量想法，优先保证核心动作识别、基本避障、专属名字。</p>
-
-<div class="callout danger"><span class="t">🧰 配方对照</span>并发冲突请回到 3.1 的“<b>直接速度控制 vs RCP 二选一</b>”铁律，并为动作加上<b>打断与超时保护</b>。优先级：<b>安全停机 &gt; 用户打断 &gt; 动作响应 &gt; 闲时随机“活力动作”</b>。</div>
-
-<h3>3. 技术拆解：17 点骨骼 + 视觉补盲</h3>
-
-<ul>
-  <li><b>姿态判定</b>：YOLO-Pose 提取肩 / 胯 / 头 / 四肢关键点，按相对距离与角度判断下犬式 / 类俯卧撑；官方输出为 Logit，须做 Sigmoid 还原为 [0,1] 概率。</li>
-  <li><b>动作模仿</b>：动作库片段不一定刚好合适，团队截取并重新编排，让肢体语言“像在模仿你”；现场小朋友多，划定活动范围，近人立即避让减速。</li>
-  <li><b>雷达看不见平铺的瑜伽垫</b>：交给视觉，从俯视角度做边缘检测与透视变换（OpenCV，由 Agent 起草基础版再按实机调参）。</li>
-  <li><b>低视角盲区</b>：人趴在垫子上会从视野里“消失”；解法是后退、低头、前倾，融合不同距离的识别结果，不因某一帧没看清就判定人不见。</li>
-</ul>
-
-<figure>
-  <img class="photo" src="../assets/05-cases-yogago/03-action-伽伽狗现场下犬式动作演示.jpg" alt="伽伽狗在黑客松现场演示下犬式动作" loading="lazy">
-  <figcaption>现场下犬式演示：补盲时“后退、低头、前倾”的姿态，意外很像一只狗凑过来看你在干嘛</figcaption>
-</figure>
-
-<p>补盲动作带来意外收获：工程约束反而变成了拟人化交互。唤醒词也被改成“<b>伽伽</b>”——“给宠物起名字，它和你的关系就变了。”底层唤醒代码无权限修改，团队绕开写死链路，在外部接管音频流，用 <b>Sherpa</b> 本地提取“伽伽”的语音特征并匹配后触发；局限是更认主人的声音，换人偶尔不灵敏。</p>
-
-<h2 id="s3">深案例 03 · 牛来芭比：让牛来走出荧幕</h2>
-
-<p><b>抢地牛来队</b>共 5 人（队长兼硬件结构辛瑞莉，另有负责大模型 / 提示词、全栈集成、产品与视觉 UI 的成员），96 小时封闭开发。定位是：<i>“芭比的内核是 You can be anything——那‘牛来’为什么不能是一只四足机器狗？”</i>团队做“一魂多身”矩阵：四足狗负责漫游、跟随、迎宾与肢体互动，桌宠与声音盲盒机分担轻量交互；现场最先被看见的，是那层 3D 打印的“皮囊”。</p>
-
-<figure>
-  <img class="photo" src="../assets/06-cases-moobie/05-photo-牛来芭比真机与MooBie展台.jpg" alt="牛来芭比真机与粉色 MooBie 展台" loading="lazy">
-  <figcaption>粉色 Barbie 风格展台与静卧待命的牛来芭比：3D 打印牛头、金发双马尾与东北大花袄共同完成 IP 识别</figcaption>
-</figure>
-
-<h3>1. 3D 打印：从“装不下”到“前脸 + 后脑”</h3>
-
-<p>牛头必须完整包裹原装头部模块与屏幕，同时留出散热、传感器视场与颈部自由度。切片软件直接报警——<b>成型仓尺寸不够</b>；整头一体打印耗时超 24 小时，且一旦翘边断料全盘报废。</p>
-
-<p>解法是在 CAD 中拆成<b>“前脸面具 + 后脑头盔”</b>：接缝处设计定位凸台与卡扣槽，物理卡扣 + 热熔胶合体。代价是前脸约 10 小时、后脑约 8 小时，两天两夜每半小时盯一次首层附着力。</p>
-
-<div class="callout danger"><span class="t">⚖️ 重量红线</span>头部外壳<b>超过约 400 g，快走 / 抬腿时前侧关节会过载抖动</b>，必须掏空与网格减重。这与 4.1 的 5 kg 额定负载、质心居中约束是同一条红线。</div>
-
-<h3>2. 情绪计算：五环节闭环</h3>
-
-<figure>
-  <img src="../assets/06-cases-moobie/05-diagram-大模型情绪计算与动作执行五大环节技术架构.png" alt="MooBie 大模型情绪计算与动作执行五大环节技术架构图" loading="lazy">
-  <figcaption>多模态大模型情绪计算与四足动作协同的五大环节：从多模态输入到声光屏并发执行</figcaption>
-</figure>
-
-<p>闭环可以概括为：<b>多模态输入 → 情绪与语义理解 → 拟人化动作生成 → 物理执行</b>。落到 EDU 上，就是下面五个环节：</p>
-
-<div class="pipe" role="img" aria-label="MooBie 情绪计算五环节：语音识别、意图推理、情绪标签降解、动作编排、声光屏执行">
-  <div class="pnode"><b>① 语音识别</b>多模态输入</div>
-  <span class="parrow">→</span>
-  <div class="pnode"><b>② 意图 / 剧本推理</b>理解语义与情境</div>
-  <span class="parrow">→</span>
-  <div class="pnode"><b>③ 情绪标签降解</b>把情绪转成可执行参数</div>
-  <span class="parrow">→</span>
-  <div class="pnode"><b>④ 动作基语 / RCP DAG</b>编排动作序列</div>
-  <span class="parrow">→</span>
-  <div class="pnode"><b>⑤ 声光屏并发执行</b>动作 + 表情 + 声音</div>
-</div>
-
-<h3>3. 化解 3~5 秒大模型延迟：“微动作垫场”</h3>
-
-<p>现场 Wi-Fi 拥堵时，语音 → 文本 + 动作指令往返需 <b>3~5 秒</b>；机器狗僵住 5 秒，人会立刻觉得“坏了”。垫场机制是：检测到语音结束，<b>不等云端返回</b>，立刻触发随机“倾听状态”——头部微扬、重心轻后倾、屏幕眼睛快速眨动、一声“嗯？”——云端回来后再接傲娇方言 + 点头踏步，卡顿变成“蠢萌反射弧”。等待还要设上限：示意实现最多等 8 秒，超时播放“摊手道歉”并放弃本次执行，<b>绝不无限卡死</b>。</p>
-
-<h3>4. IP 具身化三层模型</h3>
-
-<p>这套改造也沉淀出 IP 具身化三层模型：<b>L1 皮囊</b>（外壳 / 卡扣公差 / 面料 / 质心）、<b>L2 灵魂</b>（人设 / 语料 / 情绪基准）、<b>L3 具身</b>（动作基语 / 屏幕联动 / 防死锁调度）。三层都指向同一条：先让物理约束成立，再谈人设。</p>
-
-<h2 id="s4">其余三案例速览</h2>
-
-<div class="casecards">
-  <div class="casecard">
-    <h3>她的视界</h3>
-    <p class="role">软硬兼施队 · 队长张玄昱 · 无障碍辅助</p>
-    <figure>
-      <img src="../assets/07-cases-other/02-photo-她的视界多体协作.png" alt="她的视界：机器狗、人形机器人与全局摄像头多体协作" loading="lazy">
-      <figcaption>机器狗 + 人形机器人 + 全局摄像头的多体协作场景</figcaption>
-    </figure>
-    <ul>
-      <li><b>机器狗</b>：移动探索与环境感知</li>
-      <li><b>人形机器人</b>：交互、操作与任务执行</li>
-      <li><b>全局摄像头</b>：“第三只眼”，共享视觉与空间理解</li>
-    </ul>
-    <p>四大场景：动作同步挑战 → 引导训练 → 协作寻找物品 → 日常出行陪伴；开发者日志称它最接近“为什么我们要做机器狗”的答案。</p>
-    <span class="reuse">可复用：多体分工，不让一只狗包办移动、操作与全局感知</span>
-  </div>
-
-  <div class="casecard">
-    <h3>PoopSense</h3>
-    <p class="role">PoopSense 队 · 队长庞雅心 · 智能家居 / 健康</p>
-    <p><i>“最私密的信号，交给最不打扰的执行者。”</i></p>
-    <ul>
-      <li><b>感知</b>：自研模块采集形态 / 颜色 / 气味，形成身体状态信号</li>
-      <li><b>理解</b>：AI Agent 对照个人长期基线，识别值得关注的变化，再转成高层行为指令</li>
-      <li><b>执行</b>：大头机械狗主动靠近 + 语音 + 动作（如“近期偏干 → 提醒补水”）</li>
-    </ul>
-    <p>机器狗是智能家居的“人体状态感知入口”之执行端，而不是什么都自己做。</p>
-    <span class="reuse">可复用：感知 → Agent → 执行分层；健康隐私优先端侧 / 本地处理</span>
-  </div>
-
-  <div class="casecard">
-    <h3>小安 Life Rescue</h3>
-    <p class="role">应急救援 · Vbot + Insta360 X4 + RDK + 多模态 AI</p>
-    <p><i>“指挥界面亮出救援优先级的那一刻，评委席安静了。”</i></p>
-    <ul>
-      <li>高风险区域进不去 → <b>Vbot 机器狗</b>进入废墟</li>
-      <li>普通摄像头有盲区 → <b>Insta360 X4</b> 回传 360° 画面</li>
-      <li>视频零散难判断 → <b>多模态 AI</b> 理解现场 + <b>指挥界面</b>输出优先级</li>
-      <li>音视频处理与设备控制 → <b>RDK</b> 算力板</li>
-    </ul>
-    <p>界面给出受困者位置与外貌特征、意识 / 活动能力 / 受压情况、环境风险、救援优先级与下一步任务。边界很克制：只分析视频与音频中可观察到的生命迹象，不替代专业医疗检测。</p>
-    <span class="reuse">可复用：把“先救谁”做成可解释的优先级界面；外挂相机 + RDK 守住 5 kg 与 CPU 预留 2 核</span>
-  </div>
-</div>
-
-<figure>
-  <img class="photo" src="../assets/07-cases-other/01-photo-vbot-atom人形机器人.jpeg" alt="Vbot ATOM 人形机器人" loading="lazy">
-  <figcaption>维他动力 ATOM 人形机器人——多体协作的同族形态，也是“机器狗 + 人形”分工的物质基础</figcaption>
-</figure>
-
-<h2 id="s5">可复用工程经验：把案例缩成 EDU 动作清单</h2>
-
-<div class="tscroll">
+<h2 id="s1">📊 赛事全景与 6 大项目速览</h2>
 <table>
-  <thead>
-    <tr><th style="width:150px">经验</th><th style="width:110px">出处</th><th>落到 EDU 上的做法</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><b>先拿真机，再做设计</b></td><td>聆灵</td><td>决定方向后的第一分钟申请 EDU 真机；“不接真机调试，所有设计都只是纸上谈兵”</td></tr>
-    <tr><td><b>先做闭环，再做复杂</b></td><td>6 队共性</td><td>先跑通“语音识别 → 走两步 → 屏幕表情”最小闭环，再叠加大模型与视觉</td></tr>
-    <tr><td><b>功能冲突先排优先级</b></td><td>伽伽狗</td><td>安全停机 &gt; 用户打断 &gt; 动作响应 &gt; 闲时游荡；直接速度控制与 RCP 二选一</td></tr>
-    <tr><td><b>用工程约束做设计</b></td><td>伽伽狗 / 牛来</td><td>视觉盲区变成“低头看你”；3~5 秒网络延迟变成“蠢萌反射弧”</td></tr>
-    <tr><td><b>算力隔离防摔机</b></td><td>聆灵</td><td>大模型 / 视觉高负载时用 <code>taskset -c 2-7</code> 限定 AI 进程，给 <code>locomotion_exec</code> 保留 0–1 核，杜绝看门狗超时</td></tr>
-    <tr><td><b>统一固件 + 开箱自检</b></td><td>现场幕后</td><td>赛前逐台 SSH + <code>/vel_cmd</code> 点动；确认“听得懂话”再交付，别把 OTA 留到开场</td></tr>
-    <tr><td><b>负载与安全兜底</b></td><td>聆灵 / 小安</td><td>外设总重 ≤ 5 kg、质心居中；上台路演指派一名组员手持急停待命</td></tr>
-  </tbody>
+<thead>
+<tr>
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">活动</td>
+<td style="text-align: left;">SheNicest 2026 烈变黑客松（北京·国家会议中心二期）</td>
+</tr>
+<tr>
+<td style="text-align: left;">时间</td>
+<td style="text-align: left;">2026.08.26 — 08.30（约 96 小时，实际写代码窗口 48~72 小时）</td>
+</tr>
+<tr>
+<td style="text-align: left;">规模</td>
+<td style="text-align: left;">报名约 1000 人，到场约 500 人</td>
+</tr>
+<tr>
+<td style="text-align: left;">设备</td>
+<td style="text-align: left;">3 台 Vbot DEV 开发版 + 5 台普通版</td>
+</tr>
+<tr>
+<td style="text-align: left;">产出</td>
+<td style="text-align: left;">6 个完整二开项目；找零零队“聆灵”获<strong>维他动力创造奖</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">开箱 SOP</td>
+<td style="text-align: left;">逐台 SSH 连入 → 逐台速度点动测试（Aorta <code>/locomotion/velocity_command</code> ↔ ROS <code>/vel_cmd</code>）→ 确认“听得懂话”才交付选手</td>
+</tr>
+</tbody>
 </table>
-</div>
-
-<div class="callout danger"><span class="t">🚨 赛前夜的真实事故</span>赛前夜 3 台 EDU 逐台升级 4GB OTA，凌晨 0:23 才完成；困扰链路的 <b>8787 端口</b>（Agent HTTP API <code>192.168.127.10:8787</code>）问题随新固件解决。Day 1 还出现“绑定风暴”：大量机器开机无法站立、无二维码、无法连 App，后台改绑 SN 码逐台解决。<b>比赛 / 工作坊前务必统一固件版本，开箱后先自检再分发。</b></div>
-
-<h2 id="s6">🧪 小实验：黑客松选题可行性评分器</h2>
-
-<p>把你想做的题目填进来，改动任一选项都会<b>即时重算</b>。评分不是评审预测，而是把 6 个案例的踩坑经验变成一张“先砍哪里”的行动清单。</p>
-
-<div class="lab">
-  <h3 class="labtitle">你的选题能在这届黑客松活下来吗？</h3>
-  <p>默认值是一道中等难度的题：4 人、48 小时、不改硬件、用大模型、不做多机。</p>
-
-  <div class="scorings">
-    <div class="ctl">
-      <label class="lab-l" for="team">团队人数</label>
-      <select id="team">
-        <option value="1">1 人</option>
-        <option value="2">2 人</option>
-        <option value="3">3 人</option>
-        <option value="4" selected>4 人</option>
-        <option value="5">5 人</option>
-        <option value="6">6 人</option>
-      </select>
-    </div>
-
-    <div class="ctl">
-      <span class="lab-l">可用时长</span>
-      <div class="seg">
-        <label><input type="radio" name="hours" value="24"> 24h</label>
-        <label><input type="radio" name="hours" value="48" checked> 48h</label>
-        <label><input type="radio" name="hours" value="72"> 72h</label>
-      </div>
-    </div>
-
-    <div class="ctl">
-      <span class="lab-l">是否需硬件改装</span>
-      <div class="seg">
-        <label><input type="radio" name="hw" value="yes"> 是</label>
-        <label><input type="radio" name="hw" value="no" checked> 否</label>
-      </div>
-    </div>
-
-    <div class="ctl">
-      <span class="lab-l">是否依赖大模型</span>
-      <div class="seg">
-        <label><input type="radio" name="llm" value="yes" checked> 是</label>
-        <label><input type="radio" name="llm" value="no"> 否</label>
-      </div>
-    </div>
-
-    <div class="ctl">
-      <span class="lab-l">是否需要多机协作</span>
-      <div class="seg">
-        <label><input type="radio" name="multi" value="yes"> 是</label>
-        <label><input type="radio" name="multi" value="no" checked> 否</label>
-      </div>
-    </div>
-  </div>
-
-  <div class="scorepanel">
-    <div class="scoreline">
-      <span id="score" class="scorenum">--</span>
-      <span class="scorelabel">/ 100 可行性分</span>
-      <span id="level" class="levelpill mid">计算中</span>
-    </div>
-    <div class="meter" aria-hidden="true"><i id="fill"></i></div>
-    <div class="riskbox">
-      <strong>风险清单</strong>
-      <ul id="risks"><li>正在计算…</li></ul>
-    </div>
-    <div id="advice" class="advice">改动上方选项查看收敛建议。</div>
-    <p class="est">评分与风险为基于 6 个案例经验的<b>启发式估算</b>，仅用于选题收敛，不代表评审结果。</p>
-  </div>
-</div>
-
-<h2 id="s7">本课小结</h2>
-
-<p><i>“六个项目，六种温度：陪诊、陪练、陪笑、陪伴、陪行、陪救。技术路线惊人一致——大模型理解、视觉感知、机器狗执行。下一个故事，等你来写！”</i></p>
-
-<ul class="goals">
-  <li>6 个项目覆盖医疗、运动、IP、健康、无障碍、救援；5 支队伍选择了“语音大模型 + 双目视觉”</li>
-  <li>聆灵赢在需求洞察与工程收敛：真机先行、三线并行、防跟丢状态机、AED + 药篮的物理价值</li>
-  <li>伽伽狗与牛来证明：功能冲突要用优先级解决，工程约束可以反过来做人设与交互</li>
-  <li>上台前统一固件、开箱自检、守住 5 kg 负载，并指定专人手持急停</li>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">项目</th>
+<th style="text-align: left;">团队</th>
+<th style="text-align: left;">赛道</th>
+<th style="text-align: left;">核心技术栈</th>
+<th style="text-align: left;">一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;"><strong>聆灵 Linbot</strong> 🏆</td>
+<td style="text-align: left;">找零零队</td>
+<td style="text-align: left;">医疗陪诊</td>
+<td style="text-align: left;">语音理解 + 导航 + 防跟丢 + AED 药篮 + 视觉哨兵</td>
+<td style="text-align: left;">谁来陪她走完整个就医流程？</td>
+</tr>
+<tr>
+<td style="text-align: left;">02</td>
+<td style="text-align: left;"><strong>伽伽狗 YogaGo</strong></td>
+<td style="text-align: left;">汪汪队</td>
+<td style="text-align: left;">居家运动</td>
+<td style="text-align: left;">YOLO-Pose + Sherpa 自定义唤醒词 + 动作编排</td>
+<td style="text-align: left;">不是教练，是愿意陪你开始的搭子</td>
+</tr>
+<tr>
+<td style="text-align: left;">03</td>
+<td style="text-align: left;"><strong>牛来芭比 MooBie</strong></td>
+<td style="text-align: left;">抢地牛来队</td>
+<td style="text-align: left;">IP 实体化</td>
+<td style="text-align: left;">3D 打印 + 大模型情绪计算 + 动作基语</td>
+<td style="text-align: left;">让牛来走出荧幕</td>
+</tr>
+<tr>
+<td style="text-align: left;">04</td>
+<td style="text-align: left;"><strong>PoopSense</strong></td>
+<td style="text-align: left;">PoopSense 队</td>
+<td style="text-align: left;">智能家居/健康</td>
+<td style="text-align: left;">自研感知模块 + AI Agent + 机器狗执行终端</td>
+<td style="text-align: left;">无感健康感知的实体执行终端</td>
+</tr>
+<tr>
+<td style="text-align: left;">05</td>
+<td style="text-align: left;"><strong>她的视界</strong></td>
+<td style="text-align: left;">软硬兼施队</td>
+<td style="text-align: left;">无障碍辅助</td>
+<td style="text-align: left;">机器狗 + 人形机器人 + 全局摄像头</td>
+<td style="text-align: left;">多体协作服务视障女性</td>
+</tr>
+<tr>
+<td style="text-align: left;">06</td>
+<td style="text-align: left;"><strong>小安 Life Rescue</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">应急救援</td>
+<td style="text-align: left;">Insta360 X4 + RDK + 多模态 AI + 指挥界面</td>
+<td style="text-align: left;">360° 搜救，回传“先救谁”</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    Idea[&quot;真实痛点&quot;] --&gt; MVP[&quot;最小闭环: 听→走→屏幕/动作&quot;]
+    MVP --&gt; Embodied[&quot;具身价值: 它会走到你身边&quot;]
+    Embodied --&gt; Safety[&quot;安全兜底: 防跟丢/避让/急停&quot;]
+    Safety --&gt; Demo[&quot;现场 Demo + 故事&quot;]
+</code></pre>
+<p><img loading="lazy" alt="SheNicest 现场：聆灵陪诊现场" src="../assets/04-cases-linbot/02-photo-聆灵陪诊现场.jpg" />
+<em>图 4-1：SheNicest 黑客松现场，聆灵与选手同框</em></p>
+<div class="callout"><p>💡 <strong>【学员互动】</strong> 弹幕提问：你觉得评委为什么把创造奖给了一个“没有炫技”的陪诊项目？（答案在 CASE-01）</p></div>
+<h2 id="s2">🏆 CASE-01 聆灵 (Linbot)：医院陪诊机器狗（维他动力创造奖）</h2>
+<ul>
+<li><strong>团队</strong>：找零零队（队长佳一；核心二开萝卜·韩宛吟；硬件改装美诗；涂装与视觉 Eason、不凡）——赛前互不相识，在选手群“拼车”组队；</li>
+<li><strong>开发时间</strong>：<strong>48 小时</strong>（前 48 小时推翻了一个“伪需求”方案）；</li>
+<li><strong>一句话定位</strong>：<em>“她解决的不只是‘科室在哪里’，而是：当一个人走进医院，谁来陪她完成整个就医流程？”</em></li>
+<li><strong>外部链接</strong>：<a href="https://linbot-iota.vercel.app/">Linbot 官网</a></li>
 </ul>
+<p><img loading="lazy" alt="推文封面：为什么做一只 AI 陪诊机器狗" src="../assets/04-cases-linbot/04-cover-为什么做一只AI陪诊机器狗.jpg" />
+<em>图 4-2：聆灵推文封面海报</em></p>
+<p><img loading="lazy" alt="去医院找聆灵大头特写" src="../assets/04-cases-linbot/04-demo-去医院找聆灵大头特写.jpg" />
+<em>图 4-3：头戴红十字护士帽、脸颊贴红色爱心的聆灵 —— “去医院，找聆灵～”</em></p>
+<h3>🎬 实机演示视频</h3>
+<video src="../assets/videos/linbot-demo-0f0f.mp4" controls preload="none" poster="../assets/videos/posters/linbot-demo-0f0f.jpg" width="640"></video>
+<p>👉 <a href="../assets/videos/linbot-demo-0f0f.mp4">点击观看：聆灵陪诊实机演示（mp4）</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">时间轴</th>
+<th style="text-align: left;">看点</th>
+<th style="text-align: left;">对应小节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1:20 – 1:55</td>
+<td style="text-align: left;">顶置摄像头运行 <code>basket-sentry</code>，盘点药篮与拿取记录</td>
+<td style="text-align: left;">药篮与视觉哨兵</td>
+</tr>
+<tr>
+<td style="text-align: left;">2:00 – 2:15</td>
+<td style="text-align: left;">深夜“蓝盒子睡眠区”模拟突发胸痛，呼叫聆灵四足疾驰赶到</td>
+<td style="text-align: left;">应急演练</td>
+</tr>
+<tr>
+<td style="text-align: left;">2:15 – 2:25</td>
+<td style="text-align: left;">施救者取下 AED，现场贴除颤电极贴片</td>
+<td style="text-align: left;">应急演练</td>
+</tr>
+</tbody>
+</table>
+<h3>1️⃣ 需求从哪来：母亲的一句话，推翻 48 小时的伪需求</h3>
+<ul>
+<li>团队前 48 小时一直在做美诗带来的产品构想，越推越觉得是“为了比赛硬凑的伪需求”，<strong>自己都说服不了</strong>；</li>
+<li>第二天下午，萝卜转述了妈妈去大医院看病的真实痛点：医院像迷宫，挂号在 A 区、抽血在 B 区、CT 在负一层；固定导诊屏“看完转两个弯就忘”；</li>
+<li>全队一致决定：<strong>哪怕只剩 48 小时，也推翻重来</strong>；决定后的第一分钟，队长就去向组委会申请 DEV 真机——<em>“不接真机调试，所有设计都只是纸上谈兵。”</em></li>
+</ul>
+<div class="callout"><p>🧠 <strong>复盘心法</strong>：黑客松里最怕“既要讲宏大故事，手里又没有能跑的 Demo”。<strong>先拿真机，再做设计。</strong></p></div>
+<h3>2️⃣ 48 小时分工：多线程并行</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">角色</th>
+<th style="text-align: left;">职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">萝卜 + 不凡</td>
+<td style="text-align: left;">底层 SDK 与软件二开：信令、建图、导航规划</td>
+</tr>
+<tr>
+<td style="text-align: left;">美诗</td>
+<td style="text-align: left;">硬件改造：支架、AED 急救模块承托、摄像头走线</td>
+</tr>
+<tr>
+<td style="text-align: left;">佳一 + Eason</td>
+<td style="text-align: left;">视觉识别、产品交互逻辑、全套物理涂装（护士帽、披风、腿部几何花纹）</td>
+</tr>
+</tbody>
+</table>
+<h3>3️⃣ 五大功能链路：把陪诊收敛成一个技术闭环</h3>
+<p>团队先把患者行为拆成两类：<strong>确定性刚性任务</strong>（挂号、就诊、化验、取药）与<strong>突发性弹性需求</strong>（上洗手间、走累想坐下、突发急救），据此收敛成五大功能：</p>
+<ol>
+<li><strong>线上预约与远程迎宾</strong>：到达前对齐挂号信息，大厅指定点位迎宾并确认身份；</li>
+<li><strong>全流程路径规划导航</strong>：按就医 SOP 把科室串成最优路线，主动领路；</li>
+<li><strong>动态任务中插</strong>：主路径中允许患者随时插播“去洗手间 / 打印化验单”等支线，完成后无缝回归主线；</li>
+<li><strong>紧急医疗响应（AED 联动）</strong>：背负真实 AED 应急装置，一键切入紧急向导/报警；</li>
+<li><strong>任务完成自动归位</strong>：陪诊结束引导离院，自主回桩充电待命。</li>
+</ol>
+<pre class="mermaid"><code>flowchart LR
+    P[&quot;患者: 我肚子疼该去哪?&quot;] --&gt; ASR[&quot;语音识别&quot;]
+    ASR --&gt; LLM[&quot;云端中文大模型: 需求拆分/科室匹配/多轮对话&quot;]
+    LLM --&gt; Plan[&quot;全局路径规划 + 任务中插队列&quot;]
+    Plan --&gt; Nav[&quot;机器狗领路 + 防跟丢状态机&quot;]
+    Nav --&gt; TTS[&quot;语音播报/屏幕表情&quot;]
+    Cam[&quot;端侧视觉: 避障/人体检测 (隐私不出设备)&quot;] --&gt; Nav
+    Nav --&gt;|突发| AED[&quot;AED 应急模式&quot;]
+</code></pre>
+<h3>4️⃣ 防跟丢状态机：“主人，你在哪？”</h3>
+<div class="callout"><p>在真实医院里，<strong>跟丢不是异常，而是必然</strong>。技术必须适应人，而不是强求虚弱的患者追赶机器。</p></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">状态</th>
+<th style="text-align: left;">触发条件</th>
+<th style="text-align: left;">机器狗行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>引路</strong></td>
+<td style="text-align: left;">患者距离 ≤ 2.5 m</td>
+<td style="text-align: left;">匀速在前引路，保持稳定步态</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>警戒</strong></td>
+<td style="text-align: left;">2.5 m &lt; 距离 ≤ 3 m</td>
+<td style="text-align: left;">降速、频繁回望</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>驻足</strong></td>
+<td style="text-align: left;">距离 &gt; 3 m 且持续 &gt; 2 s</td>
+<td style="text-align: left;"><strong>立刻停步原地等待</strong>，转向并语音：“主人，你在哪？”</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>恢复</strong></td>
+<td style="text-align: left;">距离回到 ≤ 2.5 m 且持续 &gt; 1 s</td>
+<td style="text-align: left;">恢复带路巡航</td>
+</tr>
+</tbody>
+</table>
+<div class="codewrap"><span class="lang">python</span><pre><code class="language-python"># 防跟丢状态机参考实现（示意，速度下发复用 1.2 / 2.2 的有界速度安全骨架：
+# /locomotion/velocity_command ↔ ROS /vel_cmd，退出前发全零速度并确认状态）
+from enum import Enum, auto
 
-<div class="callout"><span class="t">⏭️ 下一课预告</span>案例看完了，设备真出问题时怎么办？下一课进入 <a href="../05-diagnostics-faq/lesson_01.html">05 故障诊断与安全指南</a>，把“现场救火”变成可复用的四层排查流程。</div>
 
-</div>
+class State(Enum):
+    GUIDE = auto()
+    WARN = auto()
+    WAIT = auto()
 
-<div class="wrap" style="padding-top:0">
+
+class FollowGuard:
+    SAFE, LOST, LOST_HOLD, BACK_HOLD = 2.5, 3.0, 2.0, 1.0
+
+    def __init__(self) -&gt; None:
+        self.state = State.GUIDE
+        self._lost_since: float | None = None
+        self._back_since: float | None = None
+
+    def update(self, dist: float, now: float) -&gt; State:
+        if self.state != State.WAIT:
+            if dist &gt; self.LOST:
+                self._lost_since = self._lost_since or now
+                if now - self._lost_since &gt;= self.LOST_HOLD:
+                    self.state = State.WAIT
+                    self._back_since = None
+            else:
+                self._lost_since = None
+                self.state = State.WARN if dist &gt; self.SAFE else State.GUIDE
+        else:
+            if dist &lt;= self.SAFE:
+                self._back_since = self._back_since or now
+                if now - self._back_since &gt;= self.BACK_HOLD:
+                    self.state, self._lost_since = State.GUIDE, None
+            else:
+                self._back_since = None
+        return self.state
+
+    def speed(self) -&gt; float:
+        &quot;&quot;&quot;WAIT 状态必须下发零速度，其余状态由导航器决定。&quot;&quot;&quot;
+        return {State.GUIDE: 0.4, State.WARN: 0.2, State.WAIT: 0.0}[self.state]
+</code></pre></div>
+<h3>5️⃣ 背上的两套系统：AED 急救箱 + 智能药篮 / 视觉哨兵</h3>
+<p><img loading="lazy" alt="聆灵后背加装 AED 实拍" src="../assets/04-cases-linbot/04-photo-聆灵加装AED侧视实拍.jpg" />
+<em>图 4-4：后背挂载的橙色 AED 应急医疗箱与高位延伸视觉支架</em></p>
+<ul>
+<li><strong>具身的物理价值</strong>：软件只能告诉你“AED 在 200 米外的柱子后面”；而在黄金 4 分钟里，<strong>背着 AED 走在走廊里的机器狗本身就是移动急救单元</strong>；</li>
+<li><strong>智能药篮（五色分区）</strong>：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">颜色</th>
+<th style="text-align: left;">药品</th>
+<th style="text-align: left;">应对场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">🟢 绿</td>
+<td style="text-align: left;">肾上腺素自动注射器</td>
+<td style="text-align: left;">急性严重过敏</td>
+</tr>
+<tr>
+<td style="text-align: left;">🟡 黄</td>
+<td style="text-align: left;">口服葡萄糖片</td>
+<td style="text-align: left;">突发低血糖昏厥</td>
+</tr>
+<tr>
+<td style="text-align: left;">🔴 红</td>
+<td style="text-align: left;">阿司匹林咀嚼片</td>
+<td style="text-align: left;">急性心绞痛/心梗</td>
+</tr>
+<tr>
+<td style="text-align: left;">⚪ 白</td>
+<td style="text-align: left;">沙丁胺醇吸入剂</td>
+<td style="text-align: left;">哮喘急性发作</td>
+</tr>
+<tr>
+<td style="text-align: left;">🔵 蓝</td>
+<td style="text-align: left;">纳洛酮鼻喷雾</td>
+<td style="text-align: left;">阿片类药物急性中毒</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>视觉哨兵 <code>basket-sentry</code></strong>：高位延伸杆上的俯视广角摄像头 + 本地轻量目标检测。判定规则极简而鲁棒：<strong>“整幅画面即篮子，离屏 1 秒即视为拿出”</strong>，终端播报“刚拿：口服葡萄糖片，累计拿取 4 次”，自动完成用药审计。</li>
+</ul>
+<p><img loading="lazy" alt="智能药篮与视觉哨兵系统实机检测" src="../assets/04-cases-linbot/04-demo-智能药篮与视觉哨兵系统.jpg" />
+<em>图 4-5：顶置摄像头运行 basket-sentry，实时盘点药篮与拿取记录</em></p>
+<p><img loading="lazy" alt="聆灵涂装特写与发光大眼" src="../assets/04-cases-linbot/04-photo-聆灵俯视涂装与发光大眼.jpg" />
+<em>图 4-6：机身 Vbot 标识、定制十字徽章与前脸表情交互屏</em></p>
+<div class="callout warn"><p>⚠️ <strong>工程约束对照</strong>：药篮 + AED + 摄像头支架的总重必须落在 <a href="lesson_01.html">4.1</a> 的 <strong>5 kg 额定负载</strong>内，并保证质心居中。</p></div>
+<h3>6️⃣ 深夜 2 点的“急救实战演练”</h3>
+<p>最后一天凌晨两点，团队在“蓝盒子睡眠区”自导自演：同伴“突发胸痛倒地”，队友喊出——<em>“有 T 恤吗？没有！有聆灵！呼叫聆灵！”</em> 聆灵四足小跑疾驰而至，施救者从后座取下 AED、撕开电极贴片贴胸除颤，并从药篮取出阿司匹林/葡萄糖。</p>
+<p><img loading="lazy" alt="黑客松现场急救演练：呼叫聆灵" src="../assets/04-cases-linbot/04-demo-现场急救演练与AED响应.jpg" />
+<em>图 4-7：视频 2:00–2:15，聆灵四足疾驰赶赴现场</em></p>
+<p><img loading="lazy" alt="施救者从聆灵后座取下 AED 并贴上除颤电极贴片" src="../assets/04-cases-linbot/04-demo-现场AED除颤贴片施救.jpg" />
+<em>图 4-8：视频 2:15–2:25，现场实施除颤贴片施救</em></p>
+<div class="callout"><p>这段演示证明：它不只是“带路狗”，而是<strong>兼备感知、物资运送与应急干预的移动生命保障底盘</strong>。</p></div>
+<h3>7️⃣ 嘈杂医院的现实：语音不够，要“被拍拍头”</h3>
+<ul>
+<li>医院大厅叫号声、家属交谈、推车滚轮混杂，<strong>远场麦克风唤醒误触/漏识率高</strong>；</li>
+<li>改进思路：① 手机小程序 + 耳机近场语音输入，机器狗只做物理执行；② <strong>触觉/手势交互</strong>——轻拍头部或背部传感器即“坐下/确认”；</li>
+<li><strong>端云分工</strong>：DEV 端侧 <strong>128 TOPS</strong> 跑视觉感知（低延迟避障、人脸/人体检测 + <strong>医疗隐私合规</strong>，图像不外传）；云端中文大模型负责就医流程推理、科室问答、多轮对话与全局规划。<strong>端侧保隐私与响应，云端保认知与决策。</strong></li>
+</ul>
+<h3>8️⃣ 城乡规划学的“空间补集”视角</h3>
+<ul>
+<li>萝卜（同济大学城乡规划学）先用 <strong>2.5 维方式预录了楼层与电梯结构</strong>；</li>
+<li>洞察：多数语义建图在拼命识别“实体”（墙、柱、柜），但<strong>空间真正为人所用的，是被实体“空出来”的补集——通道与开敞负空间</strong>；</li>
+<li>在高动态医院里，要理解“推车从哪过、人流常态流向、哪片留白适合避让”，对空间补集建立概率描述，通行效率与优雅度会质变。</li>
+</ul>
+<h3>9️⃣ 可复用工程经验（结合 DEV 约束）</h3>
+<ol>
+<li><strong>算力隔离防断流（工程实践建议）</strong>：大模型/视觉高负载时用 <code>taskset -c 2-7</code> 把 AI 进程限定在 CPU 2–7，为运控与通信进程保留 0–1 核，避免控制断流（见 <a href="lesson_01.html">4.1</a> / <a href="../05-diagnostics-faq/lesson_02.html">5.2</a>）；</li>
+<li><strong>定位退化自愈（参考方案）</strong>：高抛光地砖镜面反射会让激光点云噪点增多、Nav2 定位粒子发散；可在定位方差超标时触发“原地小角度慢速旋转”以捕捉墙面特征并重定位；</li>
+<li><strong>外设扩展</strong>：背部药篮/AED 走机械接口，面部大头屏切换导诊二维码与护士表情；</li>
+<li><strong>长期主义</strong>：团队赛后未解散，目标是在杭州/深圳争取一家医院的真实试点——<em>哪怕只开放服务台到检查室几百米动线。</em></li>
+</ol>
+<p><img loading="lazy" alt="找零零团队与聆灵展台实拍" src="../assets/04-cases-linbot/04-photo-找零零团队与聆灵展台实拍.jpg" />
+<em>图 4-9：找零零团队与聆灵展台——聆听每一次需求，守护每一份健康</em></p>
+<h2 id="s3">🧘 CASE-02 伽伽狗 (YogaGo)：具身智能瑜伽搭子</h2>
+<ul>
+<li><strong>团队</strong>：汪汪队（艾奕芊：港大法律与媒体方向博士退学转 AI；王晨宇：港中文数学系 PhD，本科飞行器设计）——<strong>两人此前都没做过具身智能项目，三天完成</strong>；</li>
+<li><strong>平台</strong>：大头 DEV 版，戴毛绒耳朵与尾巴；</li>
+<li><strong>一句话定位</strong>：<em>“我们想做的不是冷冰冰的瑜伽教练，而是一个具身的瑜伽搭子。”</em></li>
+</ul>
+<p><img loading="lazy" alt="推文封面：为什么做一只瑜伽机器狗" src="../assets/05-cases-yogago/03-cover-为什么做一只瑜伽机器狗.jpg" />
+<em>图 4-10：YogaGo 设计理念——成为有温度的居家运动陪伴搭子</em></p>
+<p><img loading="lazy" alt="伽伽狗现场" src="../assets/05-cases-yogago/02-photo-伽伽狗现场.jpg" />
+<em>图 4-11：现场的伽伽狗，毛绒耳朵与尾巴让观众和小朋友主动靠近</em></p>
+<h3>1️⃣ 为什么是“搭子”，不是“教练”</h3>
+<ul>
+<li>真小狗有陪伴感但没法提醒/模仿你；机器狗刚好把“陪伴感 + 功能性”连起来；</li>
+<li>痛点不是“不知道怎么练”，而是<strong>“人知道，但不想开始”</strong>——它先解决的是“让你愿意起来”；</li>
+<li>手机健康提醒会被顺手划掉，闹钟会被按掉，但<strong>一个会走到你身边的实体，你伸手摸它一下，就脱离“继续躺着”的惯性</strong>。</li>
+</ul>
+<h3>2️⃣ 三天最难的一课：功能会互相冲突</h3>
+<ul>
+<li>视觉识别、运动控制、语音唤醒、大模型对话、物理安全并发——这是<strong>多模块并发的活体系统</strong>；</li>
+<li>真实踩坑：云端大模型接入对话后，<strong>本地控制指令与大模型触发机制产生死锁，机器狗直接不动</strong>。“A 单独好，B 单独好，A+B 全是 bug”；</li>
+<li>取舍：三天内砍掉大量想法，优先保证 <strong>核心动作识别、基本避障、专属名字</strong>。</li>
+</ul>
+<div class="callout"><p>🧰 <strong>配方对照</strong>：并发冲突请回到 <a href="../03-embodied-agent/lesson_01.html">3.1</a> 的“直接速度控制 vs RCP 二选一”铁律，并为动作加上<strong>打断与超时保护</strong>，优先级：安全停机 &gt; 用户打断 &gt; 动作响应 &gt; 闲时随机“活力动作”。</p></div>
+<h3>3️⃣ 技术拆解</h3>
+<pre class="mermaid"><code>flowchart LR
+    Cam[&quot;相机画面&quot;] --&gt; Pose[&quot;YOLO-Pose 17 点骨骼&quot;]
+    Pose --&gt; Judge[&quot;关键点相对距离/角度 → 是否下犬式&quot;]
+    Judge --&gt; Act[&quot;截取并重编排动作片段 → 模仿&quot;]
+    Mic[&quot;Sherpa 本地唤醒词: 伽伽&quot;] --&gt; Dialog[&quot;对话/邀请运动&quot;]
+    Lidar[&quot;雷达避障&quot;] --&gt; Safe[&quot;活动范围 + 近人减速避让&quot;]
+    Cam --&gt; Mat[&quot;OpenCV 瑜伽垫识别: 边缘检测 + 透视变换&quot;]
+</code></pre>
+<ol>
+<li><strong>姿态判定</strong>：YOLO-Pose 提取肩/胯/头/四肢关键点，依据相对距离与角度判断下犬式/类俯卧撑姿态；</li>
+<li><strong>骨骼置信度</strong>：板载 <code>/perception/poses</code> 的 <code>confidence</code> 是 Logit，须做<strong>数值稳定 Sigmoid</strong> 还原为 $[0,1]$ 概率（见 <a href="../03-embodied-agent/lesson_02.html">3.2</a>；外接自跑 YOLO-Pose 时同理按所用模型输出定义处理）；</li>
+<li><strong>关节夹角</strong>（以膝关节为例，B 为顶点）：</li>
+</ol>
+<p>$$\theta = \arccos\left(\frac{\vec{BA}\cdot\vec{BC}}{|\vec{BA}||\vec{BC}|}\right)\times\frac{180^\circ}{\pi}$$</p>
+<div class="codewrap"><span class="lang">python</span><pre><code class="language-python">import math
+
+
+def sigmoid(logit: float) -&gt; float:
+    &quot;&quot;&quot;数值稳定版：正负 logit 都不会溢出（与官方 recipes/perception 一致）。&quot;&quot;&quot;
+    if logit &gt;= 0:
+        return 1.0 / (1.0 + math.exp(-logit))
+    v = math.exp(logit)
+    return v / (1.0 + v)
+
+
+def joint_angle(a: tuple[float, float], b: tuple[float, float], c: tuple[float, float]) -&gt; float:
+    &quot;&quot;&quot;b 为顶点，返回 ∠ABC（度）。&quot;&quot;&quot;
+    bax, bay = a[0] - b[0], a[1] - b[1]
+    bcx, bcy = c[0] - b[0], c[1] - b[1]
+    denom = math.hypot(bax, bay) * math.hypot(bcx, bcy)
+    if denom == 0:
+        raise ValueError(&quot;退化关键点：向量长度为 0&quot;)
+    cos_t = max(-1.0, min(1.0, (bax * bcx + bay * bcy) / denom))
+    return math.degrees(math.acos(cos_t))
+</code></pre></div>
+<ol start="4">
+<li><strong>动作模仿</strong>：动作库里的现成动作不一定刚好合适（有的连续、有的只有静态姿势），团队<strong>截取片段重新编排</strong>，让肢体语言“像在模仿你”；</li>
+<li><strong>安全第一</strong>：现场有很多小朋友——划定明确活动范围，识别到人距离过近<strong>立即避让减速</strong>；</li>
+<li><strong>雷达看不见平铺的瑜伽垫 → 交给视觉</strong>：从俯视角度做边缘检测与透视变换（OpenCV，由 Agent 起草基础版再按实机调参）。</li>
+</ol>
+<h3>4️⃣ “看得见远处，看不见脚下”的硬件盲区</h3>
+<p><img loading="lazy" alt="下犬式动作演示" src="../assets/05-cases-yogago/03-action-伽伽狗现场下犬式动作演示.jpg" />
+<em>图 4-12：现场动作演示（下犬式）</em></p>
+<ul>
+<li>机器狗视角低，人趴在垫子上后会<strong>从视野里“消失”</strong>；</li>
+<li>解法：让它<strong>后退、低头、身体前倾</strong>，从不同视角观察地面，并<strong>融合不同距离的识别结果</strong>，不因某一帧没看清就判定人不见；</li>
+<li>意外收获：这个补盲动作看起来<strong>很像一只狗低头凑过来看你在干嘛</strong>——工程约束反而变成了拟人化交互。</li>
+</ul>
+<h3>5️⃣ “伽伽”：唤醒词是关系的开始</h3>
+<ul>
+<li>团队把唤醒词改成“伽伽”：<em>给宠物起名字，它和你的关系就变了</em>；</li>
+<li>底层唤醒代码无权限直接修改，于是<strong>绕开写死的唤醒链路，在外部重新接管音频流</strong>，用 <strong>Sherpa</strong> 在本地电脑提取“伽伽”的语音特征并匹配后触发响应；</li>
+<li>局限：训练与测试主要用自己的声音，换人偶尔不灵敏——“更认主人”；</li>
+<li>当前契约下更省事的路径：直接订阅 <code>/speech/asr_result</code> 最终识别文本，本地命令词白名单匹配“伽伽”后触发响应（音频帧订阅与本地离线控制见 <a href="../03-embodied-agent/lesson_03.html">3.3</a>）。</li>
+</ul>
+<p><img loading="lazy" alt="直立动作演示" src="../assets/05-cases-yogago/03-action-伽伽狗现场直立动作演示.jpg" />
+<em>图 4-13：现场动作演示（直立站姿）</em></p>
+<h3>6️⃣ Agent 时代，开发者的价值在哪</h3>
+<ul>
+<li>大量使用 Agent 生成图像处理管道、测试脚本与接口骨架；</li>
+<li>但<strong>先自己摸清机器边界</strong>：相机视角多宽、动作响应延迟多少、哪些接口能调——再给 Agent 恰当上下文；</li>
+<li>王晨宇的结论：<em>“它比想象的更像一个系统问题——感知、动作、安全、延迟在物理约束下怎么互相妥协。”</em></li>
+</ul>
+<p><img loading="lazy" alt="三人沙发访谈现场" src="../assets/05-cases-yogago/03-interview-三人沙发访谈现场.jpg" />
+<em>图 4-14：赛后访谈现场（王晨宇、张振尧、艾奕芊）</em></p>
+<div class="callout"><p>💡 <strong>【学员互动】</strong> 你的创意里，哪两个功能最可能互相“打架”？现在就写下它们的优先级表。</p></div>
+<h2 id="s4">🎨 CASE-03 牛来芭比 (MooBie)：让牛来走出荧幕</h2>
+<ul>
+<li><strong>团队</strong>：抢地牛来队（队长兼硬件结构辛瑞莉；大模型/提示词、全栈集成、产品、视觉 UI，共 5 人），96 小时封闭开发；</li>
+<li><strong>一句话定位</strong>：<em>“芭比的内核是 You can be anything——那‘牛来’为什么不能是一只四足机器狗？”</em></li>
+<li><strong>在线体验</strong>：<a href="https://mpos-robot-studio.pages.dev/">小牛来桌宠</a></li>
+</ul>
+<p><img loading="lazy" alt="推文封面：当四足机器人穿上 3D 打印外壳" src="../assets/06-cases-moobie/05-cover-当四足机器人穿上3D打印外壳.jpg" />
+<em>图 4-15：牛来芭比核心视觉封面</em></p>
+<p><img loading="lazy" alt="牛来芭比真机与 MooBie 展台" src="../assets/06-cases-moobie/05-photo-牛来芭比真机与MooBie展台.jpg" />
+<em>图 4-16：粉色 Barbie 风格展台与静卧待命的牛来芭比</em></p>
+<h3>🎬 路演演示视频</h3>
+<video src="../assets/videos/moobie-demo-show.mp4" controls preload="none" poster="../assets/videos/posters/moobie-demo-show.jpg" width="640"></video>
+<p>👉 <a href="../assets/videos/moobie-demo-show.mp4">点击观看：牛来芭比展示视频（mp4）</a></p>
+<h3>1️⃣ “一魂多身”产品矩阵</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模块</th>
+<th style="text-align: left;">形态</th>
+<th style="text-align: left;">能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">牛来芭比四足机器狗</td>
+<td style="text-align: left;">3D 打印外壳 + 服装</td>
+<td style="text-align: left;">大空间漫游、跟随、迎宾、肢体互动</td>
+</tr>
+<tr>
+<td style="text-align: left;">小牛来桌宠</td>
+<td style="text-align: left;">桌面轻量机器人</td>
+<td style="text-align: left;">网页输入自然语言（“跳个开心的舞”）→ 大模型生成姿态代码 → 驱动舵机，支持多轮对话</td>
+</tr>
+<tr>
+<td style="text-align: left;">牛牛来了·声音盲盒机</td>
+<td style="text-align: left;">麦克风 + 投屏</td>
+<td style="text-align: left;">说一句话 → 语义/情绪识别 → 生成“名画风/电影风/幸运色”牛牛画作，扫码分享</td>
+</tr>
+</tbody>
+</table>
+<h3>2️⃣ 结构工程通宵救火：当 3D 打印撞上物理极限</h3>
+<p><img loading="lazy" alt="现场 3D 打印分体结构成型" src="../assets/06-cases-moobie/05-demo-现场3D打印拆分结构成型.jpg" />
+<em>图 4-17：从打印机热床取出的分体姜黄色牛脸外壳结构件</em></p>
+<ol>
+<li><strong>问题</strong>：牛头必须完整包裹原装头部模块与屏幕，同时留出散热、传感器视场与颈部自由度；切片软件直接报警——<strong>成型仓尺寸不够</strong>；整头一体打印耗时超 24 小时且一旦翘边断料全盘报废；</li>
+<li><strong>解法</strong>：CAD 中拆成<strong>“前脸面具 + 后脑头盔”</strong>，接缝处设计定位凸台与卡扣槽，物理卡扣 + 热熔胶合体；</li>
+<li><strong>代价</strong>：前脸约 10 小时，后脑约 8 小时，两天两夜每半小时盯一次首层附着力；</li>
+<li><strong>重量红线</strong>：头部外壳<strong>超过约 400 g，快走/抬腿时前侧关节会过载抖动</strong>，必须掏空与网格减重（对应 <a href="lesson_01.html">4.1 负重与质心约束</a>）。</li>
+</ol>
+<p><img loading="lazy" alt="牛头点钻与面部装饰" src="../assets/06-cases-moobie/05-demo-牛头点钻与面部装饰过程.jpg" />
+<em>图 4-18：凌晨工位，手工粘贴闪钻泪痕、鼻环与睫毛</em></p>
+<div class="callout"><p><strong>后处理清单</strong>：凌晨四点砂纸打磨 PLA 层纹 → 丙烯勾眼线眼影嘴角 → 粉色闪钻“泪痕”、额头小皇冠、粉色锆石“牛鼻环” → 金发双马尾假发用扎带+热熔胶固定后脑壳 → 东北大红大绿花布按背部接口与四肢运动包络线现场剪裁缝制。</p></div>
+<h3>3️⃣ 软硬件融合：五环节情绪计算链路</h3>
+<p><img loading="lazy" alt="芭比牛来站立姿态全貌" src="../assets/06-cases-moobie/05-demo-芭比牛来站立姿态全貌.jpg" />
+<em>图 4-19：完成装配与服装穿戴的牛来芭比挺胸站立</em></p>
+<p><img loading="lazy" alt="大模型情绪计算与动作执行五大环节技术架构" src="../assets/06-cases-moobie/05-diagram-大模型情绪计算与动作执行五大环节技术架构.jpg" />
+<em>图 4-20：多模态大模型情绪计算与四足动作协同五大环节技术架构</em></p>
+<p>闭环：<strong>多模态输入 → 情绪与语义理解 → 拟人化动作生成 → 物理执行</strong>。对应 DEV 实现：<code>/speech/asr_result</code> 语音识别 → 意图/剧本推理 → 情绪标签降解 → 动作基语/RCP DAG 编排 → 声光屏表情并发执行（见 <a href="../03-embodied-agent/lesson_01.html">3.1</a> / <a href="../03-embodied-agent/lesson_03.html">3.3</a>）。</p>
+<h3>4️⃣ 化解 3~5 秒大模型延迟：“微动作垫场”</h3>
+<ul>
+<li>现场 Wi-Fi 拥堵时，语音 → 文本+动作指令往返需 <strong>3~5 秒</strong>；机器狗僵住 5 秒，人会立刻觉得“坏了”；</li>
+<li><strong>垫场机制</strong>：检测到语音结束，<strong>不等云端返回</strong>，立刻触发随机“倾听状态”——头部微扬、重心轻后倾、屏幕眼睛快速眨动、一声“嗯？”——云端回来后再接傲娇方言 + 点头踏步；</li>
+<li>卡顿因此变成“蠢萌反射弧”。</li>
+</ul>
+<div class="codewrap"><span class="lang">python</span><pre><code class="language-python">import random
+import threading
+from typing import Callable
+
+
+def respond_with_filler(
+    play_filler: Callable[[str], None],
+    ask_cloud: Callable[[], dict],
+    execute: Callable[[dict], None],
+    timeout_s: float = 8.0,
+) -&gt; None:
+    &quot;&quot;&quot;语音结束后立即垫场，云端结果到达后再执行；超时则保持倾听姿态并放弃。&quot;&quot;&quot;
+    result: dict = {}
+    done = threading.Event()
+
+    def _worker() -&gt; None:
+        result.update(ask_cloud())
+        done.set()
+
+    threading.Thread(target=_worker, daemon=True).start()
+    play_filler(random.choice([&quot;listen_tilt&quot;, &quot;blink_fast&quot;, &quot;hmm_sound&quot;]))
+    if done.wait(timeout_s):
+        execute(result)
+    else:
+        play_filler(&quot;apologize_shrug&quot;)  # 有界等待：绝不无限卡死
+</code></pre></div>
+<h3>5️⃣ 为什么大人抢着戴牛头面具</h3>
+<p><img loading="lazy" alt="黑客松现场路演高人气围观九宫格" src="../assets/06-cases-moobie/05-photo-黑客松现场路演高人气围观九宫格.jpg" />
+<em>图 4-21：投资人、工程师、评委争相试戴 3D 打印牛脸面具合影</em></p>
+<ul>
+<li>套上金发、牛头、金链、花袄的一刻，<strong>技术的神圣感与距离感被消解</strong>；</li>
+<li>戴面具自拍是一种<strong>“自我解放”</strong>——短暂逃离成年人的专业面具；</li>
+<li>结论：<strong>情绪价值不是副产物，而是消费级硬件敲开大众心门的通行证。</strong></li>
+</ul>
+<p><img loading="lazy" alt="团队与牛来芭比展位合影" src="../assets/06-cases-moobie/05-demo-团队与牛来芭比展位合影.jpg" />
+<em>图 4-22：团队成员手持小牛来原型与展板合影</em></p>
+<p><img loading="lazy" alt="黄色牛头真机特写与大花袄细节" src="../assets/06-cases-moobie/05-photo-黄色牛头真机特写与大花袄细节.jpg" />
+<em>图 4-23：金色卷发双马尾、粉红缎带、金链与花袄面料细节</em></p>
+<h3>6️⃣ IP 具身化三层解构模型（可直接套用）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层级</th>
+<th style="text-align: left;">核心任务</th>
+<th style="text-align: left;">工程落脚点</th>
+<th style="text-align: left;">踩坑与建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>L1 皮囊层</strong></td>
+<td style="text-align: left;">视觉辨识度与机械适配</td>
+<td style="text-align: left;">3D 打印外壳、卡扣公差、面料、质心</td>
+<td style="text-align: left;">头部外壳 &gt;400 g 前舵机过载；必须掏空减重；避开雷达/双目光锥并预留散热风道</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>L2 灵魂层</strong></td>
+<td style="text-align: left;">人设、语料、情绪基准</td>
+<td style="text-align: left;">System Prompt、少样本、情绪标签</td>
+<td style="text-align: left;">别做百科问答；赋予“嘴硬心软、幽默自嘲”的脾气</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>L3 具身层</strong></td>
+<td style="text-align: left;">声动合一、空间感知、微表情</td>
+<td style="text-align: left;">动作基语字典、屏幕联动、防死锁调度</td>
+<td style="text-align: left;">建立打断与超时保护；优先级：安全停机 &gt; 用户打断 &gt; 动作响应 &gt; 闲时游荡</td>
+</tr>
+</tbody>
+</table>
+<div class="callout"><p>🗣️ <strong>给本体厂商的建议</strong>：把机身外部机械扩展接口与外壳挂载点<strong>标准化</strong>（螺孔、滑轨、低压供电），让创作者像“换手机壳”一样给机器狗换皮卡丘头、高达外甲、牛来芭比。</p></div>
+<h2 id="s5">🏠 CASE-04 PoopSense：家庭健康的无感感知入口</h2>
+<ul>
+<li><strong>团队</strong>：PoopSense（队长庞雅心）｜<strong>赛道</strong>：智能家居 / 无感健康监测</li>
+<li><strong>使用产品</strong>：Vbot 大头机械狗 + 自研感知模块 + AI Agent</li>
+<li><strong>现场一句话</strong>：<em>“最私密的信号，交给最不打扰的执行者。”</em></li>
+</ul>
+<div class="callout"><p>📼 <strong>演示视频</strong>：原片约 74 MB（<code>03-黑客松与合作/SheNicest/PoopSense/微信视频2026-09-03_212844_325.mp4</code>），为控制 <code>vbot-docs</code> 仓库体积<strong>未随文档库打包</strong>；独立分支需要时请自行放入 <code>assets/videos/poopsense-demo.mp4</code> 并在此处补链接。</p></div>
+<h3>架构：感知 → 理解 → 执行 三段式</h3>
+<pre class="mermaid"><code>flowchart LR
+    S[&quot;自研感知模块&lt;br&gt;形态/颜色/气味&quot;] --&gt; B[&quot;个人长期基线&lt;br&gt;识别值得关注的变化&quot;]
+    B --&gt; A[&quot;AI Agent&lt;br&gt;结果 → 高层行为指令&quot;]
+    A --&gt; D[&quot;大头机械狗 (实体执行终端)&lt;br&gt;主动靠近 + 语音 + 动作&quot;]
+    D --&gt; F[&quot;生活辅助 (未来: 递水/陪伴/家人关怀)&quot;]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">职责</th>
+<th style="text-align: left;">对应 DEV 能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">感知</td>
+<td style="text-align: left;">采集分析，形成身体状态信号</td>
+<td style="text-align: left;">外部模块，经网络接入（Aorta SDK / 设备 Agent）</td>
+</tr>
+<tr>
+<td style="text-align: left;">理解</td>
+<td style="text-align: left;">Agent 把检测结果转成高层指令</td>
+<td style="text-align: left;">对接 <a href="../03-embodied-agent/lesson_03.html">3.3 HTTP MCP</a> 暴露的工具</td>
+</tr>
+<tr>
+<td style="text-align: left;">执行</td>
+<td style="text-align: left;">靠近用户、语音与动作提醒（如“近期偏干 → 提醒补水”）</td>
+<td style="text-align: left;"><code>/locomotion/velocity_command</code> 受限移动 + <a href="../03-embodied-agent/lesson_01.html">RCP 动作编排</a> + <code>/speech/set_speak</code> 播报</td>
+</tr>
+</tbody>
+</table>
+<div class="callout warn"><p>🧠 <strong>复盘心法</strong>：<em>感知交给传感器，理解交给 Agent，温度交给机器狗。</em> 把机器狗定位为智能家居的<strong>“人体状态感知入口”之执行端</strong>，而不是什么都自己做。</p>
+<p>⚠️ 涉及健康隐私的数据应优先<strong>端侧/本地处理</strong>，参考聆灵的“端侧保隐私、云端保认知”分工。</p></div>
+<h2 id="s6">👁️ CASE-05 她的视界：视障女性的智能伙伴</h2>
+<ul>
+<li><strong>团队</strong>：软硬兼施队（队长张玄昱）｜<strong>赛道</strong>：无障碍辅助</li>
+<li><strong>使用产品</strong>：Vbot 机器狗 + 人形机器人 + 全局视觉摄像头（双目视觉）</li>
+<li><strong>演示视频</strong>：<a href="https://www.bilibili.com/video/BV1aJ4Q6vEhc/">B 站 BV1aJ4Q6vEhc</a></li>
+</ul>
+<p><img loading="lazy" alt="她的视界：多体协作" src="../assets/07-cases-other/02-photo-她的视界多体协作.jpg" />
+<em>图 4-24：机器狗 + 人形机器人 + 全局摄像头的多体协作场景</em></p>
+<ul>
+<li><strong>问题</strong>：视障人士需要的不是“被安排好的生活”，而是<strong>一个能一起探索世界的伙伴</strong>；</li>
+<li><strong>三方分工</strong>：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">角色</th>
+<th style="text-align: left;">职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">机器狗</td>
+<td style="text-align: left;">移动探索与环境感知</td>
+</tr>
+<tr>
+<td style="text-align: left;">人形机器人</td>
+<td style="text-align: left;">交互、操作与任务执行</td>
+</tr>
+<tr>
+<td style="text-align: left;">全局摄像头</td>
+<td style="text-align: left;">“第三只眼”——共享视觉与空间理解</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>四大场景</strong>：动作同步挑战 → 引导训练 → 协作寻找物品 → 日常出行陪伴；</li>
+<li><strong>立意</strong>：<em>技术不是替视障女性做决定，而是帮助她获得更多独立探索、选择和生活的自由。</em>——开发者日志称其为六个项目里<strong>最接近“为什么我们要做机器狗”答案的一个</strong>。</li>
+</ul>
+<p><img loading="lazy" alt="Vbot ATOM 人形机器人" src="../assets/07-cases-other/01-cover-vbot-atom人形机器人.jpg" />
+<em>图 4-25：维他动力 ATOM 人形机器人（多体协作的同族形态）</em></p>
+<h2 id="s7">🚨 CASE-06 小安 (Life Rescue)：360° 智能搜救机器狗</h2>
+<ul>
+<li><strong>使用产品</strong>：Vbot + Insta360 X4 + RDK + 多模态 AI｜<strong>赛道</strong>：应急救援</li>
+<li><strong>指挥界面 Demo</strong>：<a href="https://1ivy403.github.io/rescue-xiaoan/demo/rescue-command-center/">rescue-command-center</a></li>
+<li><strong>现场一句话</strong>：<em>“指挥界面亮出救援优先级的那一刻，评委席安静了。”</em></li>
+</ul>
+<h3>🎬 作品演示视频</h3>
+<video src="../assets/videos/xiaoan-rescue-demo.mp4" controls preload="none" poster="../assets/videos/posters/xiaoan-rescue-demo.jpg" width="640"></video>
+<p>👉 <a href="../assets/videos/xiaoan-rescue-demo.mp4">点击观看：小安搜救演示（mp4）</a></p>
+<h3>三类现场难题 → 四件设备拼成系统</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">难题</th>
+<th style="text-align: left;">解法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">救援人员无法安全快速进入高风险区域</td>
+<td style="text-align: left;"><strong>Vbot 机器狗</strong>进入难以抵达的废墟</td>
+</tr>
+<tr>
+<td style="text-align: left;">普通摄像头有盲区，受困者易被遮挡</td>
+<td style="text-align: left;"><strong>Insta360 X4</strong> 采集回传 360° 画面</td>
+</tr>
+<tr>
+<td style="text-align: left;">视频零散，难判断“谁最危险、先救谁、如何救”</td>
+<td style="text-align: left;"><strong>多模态 AI</strong> 持续理解现场 + <strong>救援指挥界面</strong>输出优先级</td>
+</tr>
+<tr>
+<td style="text-align: left;">音视频处理与设备控制</td>
+<td style="text-align: left;"><strong>RDK</strong> 算力板</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    Dog[&quot;Vbot 进入废墟&quot;] --&gt; Cam[&quot;Insta360 X4 360° 画面&quot;]
+    Cam --&gt; RDK[&quot;RDK: 音视频/设备控制&quot;]
+    RDK --&gt; AI[&quot;多模态 AI: 发现受困者/评估风险&quot;]
+    AI --&gt; UI[&quot;指挥界面: 位置·体貌·意识与活动·环境风险·优先级·下一步任务&quot;]
+</code></pre>
+<ul>
+<li><strong>输出内容</strong>：受困者位置与明显外貌特征；意识回应、活动能力、受压情况；松动构件、道路遮挡、积水等环境风险；救援优先级；救援组与机器狗下一步任务；对意识清醒者的应急补给建议；</li>
+<li><strong>边界克制</strong>：<strong>只分析视频与音频中可观察到的生命迹象，不替代专业医疗检测</strong>；</li>
+<li><strong>硬件对照</strong>：外挂相机与 RDK 属 <a href="lesson_02.html">4.2 外挂算力板</a> 方案，务必遵守 5 kg 额定载荷（产品口径），并按工程实践为运控预留 CPU 核心。</li>
+</ul>
+<h2 id="s8">🛠️ 现场技术幕后：6 个项目共同踩过的坑</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">事件</th>
+<th style="text-align: left;">经过</th>
+<th style="text-align: left;">给你的启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>深夜 4GB OTA</strong></td>
+<td style="text-align: left;">赛前夜 3 台 DEV 逐台升级，凌晨 0:23 完成；困扰链路的 <strong>8787 端口（Agent HTTP API <code>192.168.127.10:8787</code>）问题</strong>随新固件解决</td>
+<td style="text-align: left;">比赛/工作坊前<strong>务必统一固件版本</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>绑定风暴</strong></td>
+<td style="text-align: left;">Day 1 大量机器开机无法站立、无二维码、无法连 App，后台改绑 SN 码逐台解决</td>
+<td style="text-align: left;">开箱后先自检再分发</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>社区教程力量</strong></td>
+<td style="text-align: left;">一份“网线转 Type-C + 固定 IP <code>192.168.126.100/24</code> + <code>ssh vbot@192.168.126.2</code> + Python 示例”的教程在选手间传开：“根据教程，我们 1、2 成功了”</td>
+<td style="text-align: left;">对应 <a href="../01-getting-started/lesson_02.html">1.1</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API 接力</strong></td>
+<td style="text-align: left;">官方在群里提供通过 HTTP API 控制移动的 Python 示例，被多支队伍复用</td>
+<td style="text-align: left;">先复用，再创新</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>闪送补给线</strong></td>
+<td style="text-align: left;">狗绳、背板、狗框多轮闪送</td>
+<td style="text-align: left;">配件备足冗余，预留后勤预算</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>技术趋同</strong></td>
+<td style="text-align: left;"><strong>5 支队伍不约而同选择“语音大模型 + 双目视觉”</strong></td>
+<td style="text-align: left;">大模型做理解决策、视觉做感知、机器狗做执行——具身开发范式在收敛</td>
+</tr>
+</tbody>
+</table>
+<h3>📅 96 小时时间线</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">时间</th>
+<th style="text-align: left;">事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Day 0 · 08-26</td>
+<td style="text-align: left;">硬件运抵场馆</td>
+</tr>
+<tr>
+<td style="text-align: left;">Day 1 · 08-27</td>
+<td style="text-align: left;">8 台开箱点检（SSH + 速度点动）、开幕式、赛前 15 分钟开发培训、通宵开发启动</td>
+</tr>
+<tr>
+<td style="text-align: left;">Day 2 · 08-28</td>
+<td style="text-align: left;">绑定/连接问题集中爆发，社区互助，配件闪送</td>
+</tr>
+<tr>
+<td style="text-align: left;">Day 3 · 08-29</td>
+<td style="text-align: left;">联调期，深夜 4GB OTA，创造奖评选口径同步</td>
+</tr>
+<tr>
+<td style="text-align: left;">Day 4 · 08-30</td>
+<td style="text-align: left;">路演评审，创造奖揭晓，逐台回收</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s9">🔬 六案例技术能力对照矩阵</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">能力</th>
+<th style="text-align: center;">聆灵</th>
+<th style="text-align: center;">伽伽狗</th>
+<th style="text-align: center;">牛来芭比</th>
+<th style="text-align: center;">PoopSense</th>
+<th style="text-align: center;">她的视界</th>
+<th style="text-align: center;">小安</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">语音交互 / 大模型</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅(Agent)</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✅(多模态)</td>
+</tr>
+<tr>
+<td style="text-align: left;">视觉感知</td>
+<td style="text-align: center;">✅ 端侧</td>
+<td style="text-align: center;">✅ YOLO-Pose</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✅ 双目+全局</td>
+<td style="text-align: center;">✅ 360°</td>
+</tr>
+<tr>
+<td style="text-align: left;">导航 / 避障</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅ 近人避让</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td style="text-align: left;">硬件改装</td>
+<td style="text-align: center;">药篮+AED+摄像头支架</td>
+<td style="text-align: center;">耳朵尾巴</td>
+<td style="text-align: center;">3D 外壳+服装</td>
+<td style="text-align: center;">感知模块</td>
+<td style="text-align: center;">多机体协作</td>
+<td style="text-align: center;">全景相机+RDK</td>
+</tr>
+<tr>
+<td style="text-align: left;">自定义唤醒/人设</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✅ “伽伽”</td>
+<td style="text-align: center;">✅ 牛来人设</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">本章最值得抄的配方</td>
+<td style="text-align: center;">防跟丢状态机</td>
+<td style="text-align: center;">姿态角度判定</td>
+<td style="text-align: center;">微动作垫场</td>
+<td style="text-align: center;">感知→Agent→执行分层</td>
+<td style="text-align: center;">多体分工</td>
+<td style="text-align: center;">指挥界面优先级输出</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s10">💡 黑客松快速夺奖的极客经验</h2>
+<ol>
+<li><strong>先拿真机，再做设计</strong>：聆灵第一分钟就去申请 DEV 真机；</li>
+<li><strong>先做闭环，再做复杂</strong>：先跑通“语音识别 → 走两步 → 屏幕表情”最小闭环，再叠加大模型；</li>
+<li><strong>从真实痛点出发</strong>：宁可推翻伪需求，也不为用技术而造场景；</li>
+<li><strong>用工程约束做设计</strong>：伽伽狗的视觉盲区变成“低头看你”，牛来的网络延迟变成“蠢萌反射弧”；</li>
+<li><strong>功能冲突要提前排优先级</strong>：安全停机 &gt; 用户打断 &gt; 动作响应 &gt; 闲时游荡；</li>
+<li><strong>善用官方资源</strong>：动作库、NPU 内置感知模型、官方 Python 示例，切忌重头造轮子；</li>
+<li><strong>安全急停随身带</strong>：上台路演务必指派一名组员手持急停待命，确保评委与观众绝对安全。</li>
+</ol>
+<h2 id="s11">🏭 官方生产级样板：health-monitor Blueprint</h2>
+<p>看民间案例之前先看官方“标准答案”：vbot-lab <a href="https://github.com/VitaDynamics/vbot-lab/blob/main/blueprints/health-monitor/README.zh-CN.md">blueprints/health-monitor</a> 是<strong>完整可部署的 Python / C++ 双语只读应用</strong>（能力 ID <code>robot.health.monitor</code>），值得当作你自己应用的地基：</p>
+<ul>
+<li><strong>做什么</strong>：组合 <code>/locomotion/status</code> + <code>/bms_state</code> + 系统状态三路只读流，输出数据新鲜度与可配置低电量提示的 JSON Lines；不发运动/service/RCP 指令、不采集音视频；</li>
+<li><strong>生产级细节</strong>：有界队列（溢出/丢包显式停止）、回调内单调时钟记录新鲜度、FlatBuffers 结构校验（坏包计 invalid 不刷新有效样本）、失败输出脱敏 JSON（stage / error_code / next_step）；</li>
+<li><strong>配置</strong>：<code>stale_after_seconds ∈ (0,120]</code>、<code>low_battery_percent ∈ [0,100]</code>；<code>--duration</code> 有界运行，Ctrl+C 即停，无守护/自恢复；</li>
+<li><strong>变成你的应用</strong>：容器内 <code>python3 tools/create_app.py --name my-monitor --output &lt;目录&gt;</code>（C++ 加 <code>--language cpp</code>）——生成的独立工作区含源码/测试/Bazel/APP.json/固定依赖，不依赖参考仓库即可构建，打包部署走 2.3 课流程。</li>
+</ul>
+<p><strong>给 Coding Agent 的最佳起点</strong>：让 Claude Code / Codex 加载 <code>vbot-app-dev</code> Skill，从 create_app 生成的骨架开始改业务逻辑，而不是从空白文件凭空写接口。</p>
+<h2 id="s12">🎪 DDC 2026 一小时实战工作坊蓝图</h2>
+<div class="callout"><p>面向 DDC 2026 开发者大会的 1 小时工作坊设计：<strong>主线必做</strong>保证每台狗都能出效果，<strong>进阶分支</strong>给学有余力的队伍。全部构建在 vbot-lab 官方接口之上，事实源见各步骤链接。</p></div>
+<h3>主线必做 ①：自定义舞蹈编排（调节奏 + 配音乐）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">步骤</th>
+<th style="text-align: left;">做法</th>
+<th style="text-align: left;">事实源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1. 选舞段</td>
+<td style="text-align: left;"><code>DagPresetRef</code> 调 <code>actions/ROCKYOU.json</code>、<code>actions/RHYTHM.json</code>、<code>actions/RHYTHMIC_SWING.json</code>、<code>actions/TWIST_BUTT.json</code></td>
+<td style="text-align: left;"><a href="../03-embodied-agent/lesson_01.html">3.1</a> / rcp-presets</td>
+</tr>
+<tr>
+<td style="text-align: left;">2. 排节奏</td>
+<td style="text-align: left;">按音乐 BPM 计算段间间隔，<strong>逐个提交预设并等成功终态</strong>，段间 <code>SleepCommand</code>/等待垫拍</td>
+<td style="text-align: left;"><a href="../03-embodied-agent/lesson_01.html">3.1 节奏控制表</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">3. 叠声光</td>
+<td style="text-align: left;">每段配表情+耳灯 DAG（DAEMON + Sleep + BARRIER），<code>LightCommand.speed</code>/渐变调灯效速度</td>
+<td style="text-align: left;">rcp-dag / lights / expressions</td>
+</tr>
+<tr>
+<td style="text-align: left;">4. 配音乐</td>
+<td style="text-align: left;">自备曲目 ffmpeg 转 16kHz/16bit/单声道 PCM，<code>/audio/play_pcm</code> 按 20ms 帧节拍发布；或 <code>SpeakCommand</code> 用设备已有音效</td>
+<td style="text-align: left;"><a href="../03-embodied-agent/lesson_03.html">3.3 PCM 播放</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">5. 安全</td>
+<td style="text-align: left;">站起→表演→协调趴下收尾；唯一控制方、有人监护、停止路径明确</td>
+<td style="text-align: left;">recipes/locomotion</td>
+</tr>
+</tbody>
+</table>
+<h3>主线必做 ②：本地音频 + 离线语音控制</h3>
+<ol>
+<li>触发脚本与命令词表部署到 <code>/userdata/vbot</code>（U 盘拷入亦可），设备 venv 离线安装 wheel；</li>
+<li>订阅 <code>/speech/asr_result</code>（provider=BODY），白名单命中“跳个舞/挥挥手/趴下”→ 提交对应预设；</li>
+<li><code>/speech_control</code> 确认本地识别模式（mode=1），<code>/volume_control</code> 调音量；</li>
+<li><a href="../05-diagnostics-faq/lesson_02.html">5.2 自启动</a> 开机拉起——<strong>断外网整套照常运行</strong>（见 <a href="../03-embodied-agent/lesson_03.html">3.3 离线实战</a>）。</li>
+</ol>
+<h3>进阶 A：Web AR 金币游戏</h3>
+<p>相机 <code>quarter</code> 流 → PyAV 解码 → MJPEG/WebSocket 推网页 → canvas 叠金币；<code>/perception/detections2d</code>/<code>poses</code>（logit→sigmoid）做触碰判定；控狗走 <code>atom/move_param.json</code>。最小链路见 <a href="../03-embodied-agent/lesson_02.html">3.2 Web 桥接</a>。</p>
+<h3>进阶 B：语音点餐 HTTP MCP（含离线 Mock 兜底）</h3>
+<ol>
+<li>自建点餐 MCP（Streamable HTTP，协议 <code>2025-06-18</code>）：<code>menu_query</code> / <code>place_order</code> 两个工具，<code>inputSchema</code> 严格校验 + 下单幂等键；</li>
+<li>经配置 API 注册（在设备 <code>vbot</code> shell）：</li>
+</ol>
+<div class="codewrap"><span class="lang">bash</span><pre><code class="language-bash">VBOT_MCP_API_URL=&quot;http://192.168.127.10:8787/api/admin/extensions/vbot-mcp/http&quot;
+curl --noproxy '*' -fsS -X POST &quot;$VBOT_MCP_API_URL/servers?workingDir=/app/vbot-agent-harness&quot; \
+  -H 'Content-Type: application/json' \
+  --data-binary '{&quot;name&quot;:&quot;ddc-ordering&quot;,&quot;type&quot;:&quot;http&quot;,&quot;url&quot;:&quot;http://192.168.127.2:18081/mcp&quot;,&quot;headers&quot;:{}}'
+curl --noproxy '*' -fsS -X POST &quot;$VBOT_MCP_API_URL/servers/refresh?workingDir=/app/vbot-agent-harness&quot;
+</code></pre></div>
+<ol start="3">
+<li><strong>会场断外网兜底</strong>：本地起一个同契约 Mock MCP（固定菜单假数据、<code>place_order</code> 返回模拟订单号），把注册 URL 指向它——对狗说话的链路完全不变；</li>
+<li>全量端口/鉴权/字段规则见 <a href="../03-embodied-agent/lesson_03.html">3.3 MCP 集成</a>（mcp-config / http-mcp 事实源）。</li>
+</ol>
+<div class="callout"><p>🎙️ <strong>【直播收尾】</strong> <em>“六个项目，六种温度：陪诊、陪练、陪笑、陪伴、陪行、陪救。技术路线惊人一致——大模型理解、视觉感知、机器狗执行。下一个故事，等你来写！”</em></p></div>
+<p>遇到设备突发状况时，请翻阅 <a href="../05-diagnostics-faq/lesson_01.html">05 故障诊断与安全指南</a>。</p>
+
 <footer class="nav">
-  <a href="lesson_02.html"><span class="dir">← 上一课</span><span class="ttl">硬件改装、机械臂与外接算力板</span></a>
-  <a class="home-link" href="index.html"><span class="dir">目录</span><span class="ttl">返回目录</span></a>
-  <a href="../05-diagnostics-faq/lesson_01.html" style="text-align:right"><span class="dir">下一课 →</span><span class="ttl">05 故障诊断与安全指南</span></a>
+<a href="lesson_02.html"><span class="dir">← 上一课</span><span class="ttl">4.2 硬件改装与转接板</span></a>
+<a class="home-link" href="index.html"><span class="dir">📚</span><span class="ttl">模块目录</span></a>
+<a href="../05-diagnostics-faq/lesson_01.html"><span class="dir">下一模块 →</span><span class="ttl">5.1 分层只读诊断</span></a>
 </footer>
-</div>
 
+</div>
 </main>
 
 <script>
-(function(){
-  var $=function(id){return document.getElementById(id);};
-  var team=$('team');
-  var scoreEl=$('score'),levelEl=$('level'),fill=$('fill'),risksEl=$('risks'),adviceEl=$('advice');
-  function pick(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'no';}
-  function calc(){
-    var t=parseInt(team.value,10),h=parseInt(pick('hours'),10);
-    var hws=pick('hw')==='yes',llms=pick('llm')==='yes',ms=pick('multi')==='yes';
-    var adj={1:-25,2:-12,3:-4,4:0,5:3,6:0};
-    var s=85+(adj[t]||0)+(h===24?-20:h===72?8:0)+(hws?-12:0)+(llms?-6:0)+(ms?-14:0);
-    if(hws&&h===24)s-=8;
-    if(llms&&h===24)s-=6;
-    if(ms&&t<=2)s-=10;
-    if(hws&&t<=2)s-=6;
-    s=Math.max(0,Math.min(100,Math.round(s)));
-    var lv,cl,ad;
-    if(s>=75){lv='绿灯 · 可行';cl='high';ad='绿灯：48–72 小时可冲完整 Demo。先锁“语音识别 → 走两步 → 屏幕表情”最小闭环，再叠功能；最后 4 小时只做彩排与急停演练。';}
-    else if(s>=55){lv='黄灯 · 需收敛';cl='mid';ad='黄灯：保留 1 个主场景 + 2 个支撑功能，砍掉附加交互；硬件改装与多机联调放在第一天，别留到最后。';}
-    else{lv='红灯 · 高风险';cl='low';ad='红灯：先砍功能——用预设动作库跑通最小闭环，砍掉非必要硬件改装或多机协作；或延长到 72 小时、补齐 3 人以上分工。';}
-    var r=[];
-    if(t===1)r.push('单人没有软硬件分工：建议只做无改装、无多机的软件型选题。');
-    else if(t===2)r.push('2 人团队：参考汪汪队，只保留动作识别、基本避障、专属名字 3 个核心功能。');
-    else if(t>=5)r.push('5–6 人沟通开销上升：按“软件 / 硬件 / 交互涂装”三线拆开，每天固定对齐一次。');
-    if(h===24)r.push('24 小时只够一条最小闭环：需要打印、固化、走线的新结构很可能做不完。');
-    if(h===72)r.push('72 小时要预留最后 4–6 小时做路演彩排与急停演练。');
-    if(hws)r.push('硬件改装：3D 打印按前脸约 10 小时 + 后脑约 8 小时计；头部外壳超过约 400 g 会让前侧关节过载抖动，总重守住 5 kg。');
-    if(llms)r.push('大模型延迟：现场 Wi-Fi 拥堵时语音往返需 3~5 秒，需“微动作垫场”并给等待设上限。');
-    if(llms&&hws)r.push('并发冲突：云端大模型与本地控制可能死锁；直接速度控制与 RCP 二选一，并加打断与超时保护。');
-    if(ms)r.push('多机协作：需要全局摄像头、时间同步与任务分工，联调窗口至少翻倍。');
-    if(hws&&t<=2)r.push('没有结构专人：卡扣公差、走线与返工很容易吃掉全部调试时间。');
-    if(hws&&llms&&ms)r.push('三条高风险同时叠加：建议至少砍掉一条（硬件改装 / 大模型 / 多机协作）。');
-    if(!r.length)r.push('暂未触发高风险项：仍要预留急停、避障与现场彩排时间。');
-    scoreEl.textContent=s;
-    levelEl.textContent=lv;
-    levelEl.className='levelpill '+cl;
-    fill.style.width=s+'%';
-    fill.style.background=cl==='high'?'var(--ok-bd)':cl==='mid'?'var(--warn-bd)':'var(--danger-bd)';
-    var html='';
-    for(var i=0;i<r.length;i++)html+='<li>'+r[i]+'</li>';
-    risksEl.innerHTML=html;
-    adviceEl.textContent=ad;
-    adviceEl.className='advice '+cl;
-  }
-  document.querySelectorAll('.lab select,.lab input').forEach(function(e){e.addEventListener('change',calc);});
-  calc();
-})();
+
+document.querySelectorAll('.codewrap').forEach(function(w){
+  var b=document.createElement('button');b.className='copy';b.textContent='复制';
+  b.onclick=function(){
+    var c=w.querySelector('pre code')||w.querySelector('pre');
+    navigator.clipboard.writeText(c.innerText).then(function(){
+      b.textContent='已复制';setTimeout(function(){b.textContent='复制';},1500);
+    });
+  };
+  w.appendChild(b);
+});
+
 </script>
 </body>
 </html>

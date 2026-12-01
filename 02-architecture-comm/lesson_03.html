@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2.3 规范化开发环境搭建与生产级 Python 骨架 | VBOT EDU 架构与通信</title>
+<title>2.3 开发环境搭建、部署与 AI Coding 工作流 | VBOT DEV 架构通信</title>
 <style>
 /* ===== 风格契约 v1 · 预设 A 清爽技术文档风（全教程统一，勿改） ===== */
 :root{
@@ -20,6 +20,7 @@
   --font-mono:"Cascadia Code",Consolas,"JetBrains Mono","Courier New",monospace;
 }
 /* ===== 风格契约结束 ===== */
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.8;font-size:16px}
@@ -182,86 +183,32 @@ footer.nav a.home-link{flex:0 0 auto;text-align:center}
   a{color:var(--fg);text-decoration:none}
 }
 
-/* ===== Lesson 03 专属组件（仅追加，不改配色 / 字体 / 间距体系） ===== */
-.figcap{font-size:13px;color:var(--muted);text-align:center;margin:-6px 0 22px}
 
-/* DevContainer 架构图 */
-.arch{display:flex;align-items:stretch;justify-content:center;gap:0;margin:24px 0 10px;flex-wrap:wrap}
-.arch .box{width:200px;background:var(--card);border:2px solid var(--accent);border-radius:var(--radius);padding:14px 16px;font-size:13px;line-height:1.7}
-.arch .box.host{border-color:var(--muted)}
-.arch .box.robot{border-color:var(--ok-bd);background:var(--ok-bg)}
-.arch .role{display:inline-block;font-size:11px;font-weight:700;color:var(--accent-dark);background:var(--accent-light);border:1px solid var(--border);border-radius:99px;padding:1px 9px;margin-bottom:8px}
-.arch .box.host .role{color:var(--muted);background:var(--bg)}
-.arch .box.robot .role{color:#15803d;background:var(--bg);border-color:var(--ok-bd)}
-.arch .box>b{display:block;color:var(--accent-dark);font-size:14px;line-height:1.5;margin-bottom:6px}
-.arch .box ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.75}
-.arch .box li{margin:2px 0}
-.arch .box code{font-size:11px}
-.arch .pipe{display:flex;flex-direction:column;justify-content:center;align-items:center;width:86px;padding:0 6px;text-align:center;color:var(--muted);font-size:12px}
-.arch .pipe b{color:var(--accent-dark);font-size:12.5px}
-.arch .pipe .arrow{font-size:20px;color:var(--accent);line-height:1.3}
-.arch .pipe small{font-family:var(--font-mono);font-size:10.5px}
+img{max-width:100%;border-radius:var(--radius)}
+p>img{border:1px solid var(--border);display:block;margin:18px auto 6px}
+p>img+em,figure+em{display:block;text-align:center;font-size:13px;color:var(--muted)}
+blockquote{border-left:4px solid var(--tip-bd);background:var(--tip-bg);border-radius:0 var(--radius) var(--radius) 0;padding:10px 18px;margin:20px 0;font-size:15px}
+blockquote p{margin:6px 0}
+video{border-radius:var(--radius);border:1px solid var(--border);background:#000}
+pre.mermaid{background:var(--card);border:1px dashed var(--accent);color:var(--muted);font-size:12.5px}
+pre.mermaid::before{content:"流程图源码（mermaid）";display:block;font-size:11px;color:var(--accent);margin-bottom:6px;font-family:var(--font-body)}
+hr{border:none;border-top:1px solid var(--border);margin:32px 0}
+mjx-container{overflow-x:auto;max-width:100%}
 
-/* 五步部署流程图 */
-.flow5{display:flex;flex-direction:column;margin:22px 0 10px}
-.f5{display:flex;gap:14px;position:relative;padding-bottom:14px}
-.f5:last-child{padding-bottom:0}
-.f5:not(:last-child)::after{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:var(--accent-light)}
-.f5 .n{position:relative;z-index:1;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.f5 .c{flex:1;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:9px 14px}
-.f5 .c b{display:block;color:var(--accent-dark);font-size:14.5px;line-height:1.5}
-.f5 .c span{display:block;color:var(--muted);font-size:13px;line-height:1.65}
-.f5 .c code{font-size:12px}
-.f5.end .n{background:var(--ok-bd)}
-.f5.end .c{border-color:var(--ok-bd);background:var(--ok-bg)}
-
-/* 四大防御原则卡片 */
-.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
-.pcard{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radius);padding:14px 16px}
-.pcard h3{margin:0 0 8px;font-size:15.5px;color:var(--accent-dark);display:flex;align-items:baseline;gap:8px}
-.pcard h3 .idx{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-light);border-radius:6px;padding:0 7px;flex-shrink:0}
-.pcard ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.75}
-.pcard li{margin:4px 0}
-
-/* 目录树 */
-.tree .cm{color:var(--muted)}
-.tree .key{color:var(--accent-dark);font-weight:600}
-
-/* 安全边界检查器 */
-.lab .ctl{margin:14px 0 16px}
-.lab .ctl-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;font-weight:600;color:var(--fg)}
-.lab .ctl-head output{font-family:var(--font-mono);font-size:13px;font-weight:400;color:var(--accent-dark);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:1px 9px;white-space:nowrap}
-.lab input[type="range"]{width:100%;height:26px;margin:6px 0 2px;padding:0;border:none;background:transparent;accent-color:var(--accent);cursor:pointer}
-.lab .ctl-hint{font-size:12px;color:var(--muted);line-height:1.6}
-.lab .btnrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 4px}
-.lab .btnrow .hint{font-size:12px;color:var(--muted)}
-.lab .result ul{margin:8px 0 0;padding-left:20px}
-.lab .result li{margin:5px 0;line-height:1.65}
-.lab .copy{background:var(--bg);color:var(--muted);border:1px solid var(--border);padding:3px 10px;font-size:12px}
-.lab .copy:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-
-@media (max-width:768px){
-  .arch{flex-direction:column;align-items:center}
-  .arch .box{width:100%;max-width:420px}
-  .arch .pipe{width:auto;padding:8px 0}
-  .arch .pipe .arrow{transform:rotate(90deg)}
-  .principles{grid-template-columns:1fr}
-  th,td{overflow-wrap:anywhere}
-}
 </style>
+
 </head>
 <body>
 
 <nav class="toc" id="nav">
-  <div class="brand">VBOT EDU 架构与通信</div>
+  <div class="brand">VBOT DEV 架构通信</div>
   <div class="sub">模块 02 · Lesson 03</div>
   <ol>
-    <li><a href="#s1">DevContainer 与 Bazel</a></li>
-    <li><a href="#s2">端到端五步部署</a></li>
-    <li><a href="#s3">生产级骨架四大原则</a></li>
-    <li><a href="#s4">极简标准工程模板</a></li>
-    <li><a href="#s5">小实验：安全边界检查器</a></li>
-    <li><a href="#s6">本课小结</a></li>
+    <li><a href="#s1">执行位置铁律</a></li>
+    <li><a href="#s2">开发容器（docker / DevContainer）</a></li>
+    <li><a href="#s3">构建、预览与 Python 部署五步法</a></li>
+    <li><a href="#s4">核心新增：vbot-lab + Claude Code / Codex 的 AI Coding 工作流</a></li>
+    <li><a href="#s5">可视化联调：Vbot Viewer 与 Foxglove</a></li>
   </ol>
   <a class="home" href="index.html">← 返回目录</a>
 </nav>
@@ -272,445 +219,194 @@ footer.nav a.home-link{flex:0 0 auto;text-align:center}
 <header class="lesson">
   <div class="badges">
     <span class="badge no">Lesson 03</span>
-    <span class="badge safe">安全级别：只读（read_only）</span>
-    <span class="badge ver">固件基准 V1.6.0</span>
+    <span class="badge safe">安全级别：只读</span>
+    <span class="badge ver">应用基准 V1.6.0-15 / -17</span>
   </div>
-  <h1>规范化开发环境搭建与生产级 Python 骨架</h1>
-  <p class="meta">预计阅读 14 分钟 · 前置课程：<a href="lesson_02.html">2.2 Aorta 主干道与 ROS 2 兼容子集</a> · 工具准备：Docker、VS Code Dev Containers、SSH 客户端</p>
+  <h1>2.3 开发环境搭建、部署与 AI Coding 工作流</h1>
+  <p class="meta">唯一官方事实源：<a href="https://github.com/VitaDynamics/vbot-lab">VitaDynamics/vbot-lab</a>（release/V1.6.0）· 源文档 <a href="2.3-dev-environment-setup.md">2.3-dev-environment-setup.md</a></p>
+  <img class="hero-img" src="../assets/02-simulation/vbot-viewer-editor.jpg" alt="" loading="lazy">
 </header>
 
 <details class="talk">
-  <summary>🎙️ 展开直播口播导语（讲师版）</summary>
-  <div class="body">
-    <p>“很多初学者的代码往往‘在自己电脑上跑得好好的，一到机器人实机上就发疯死锁、内存暴涨或引发看门狗摔机’。还有人一拿到机器狗，脑袋一热就直接在实机上改生产配置，结果系统直接崩溃变砖！本章将带你了解官方推荐的 <b>DevContainer 容器化开发工具链</b>，掌握贯穿实战的<b>‘端到端五步部署法’</b>，并深入解析 <code>vbot-lab</code> 中被誉为工程典范的 <code>recipes/common.py</code> 生产级防御性代码骨架！”</p>
-  </div>
+<summary>🎙️ 展开直播口播导语</summary>
+<div class="body">
+<p><em>“环境搭建别再自己踩坑了——官方 <a href="https://github.com/VitaDynamics/vbot-lab">vbot-lab</a> 把开发容器、Bazel 构建、Python 打包部署、离线编译全部铺好了路，还内置了三个 Coding Agent Skill。今天走一遍<strong>容器 → 构建预览 → 打包 → 设备 venv → 只读收数</strong>的完整链路！”</em></p>
+</div>
 </details>
 
-<h2 id="goals" style="margin-top:24px;border-bottom:none;padding-bottom:0;font-size:17.5px">本课学习目标</h2>
-<ul class="goals">
-  <li>用 DevContainer 与 Bazel 在本地完成离线构建与类型校验，避开主机 GCC 差异和 aarch64 交叉编译地狱</li>
-  <li>按官方五步部署法从 <code>check_environment</code> 走到实机物理响应，每一步都有验收标准</li>
-  <li>说清 <code>recipes/common.py</code> 的四大防御原则：默认离线安全、有界一切、版本硬性钉死、优雅停机归零</li>
-  <li>用极简工程模板搭出自己的二开项目，让关键文件各司其职</li>
-  <li>在安全边界检查器里找出超限参数，理解 vx、持续时间与发布频率的约束</li>
+<h2 id="s1">🧭 一、执行位置铁律</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">操作</th>
+<th style="text-align: left;">执行位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">纯仓库检查（<code>tools/run_checks.py --scope repository</code>）</td>
+<td style="text-align: left;">宿主机或 CI</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bazel 构建/测试、Recipe 预览、SDK 检查、依赖准备、打包</td>
+<td style="text-align: left;"><strong>配套开发容器内</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">部署包传输</td>
+<td style="text-align: left;">宿主机（scp）</td>
+</tr>
+<tr>
+<td style="text-align: left;">应用运行、设备 CLI、自启动</td>
+<td style="text-align: left;">机器人 <code>vbot</code> shell</td>
+</tr>
+</tbody>
+</table>
+<p>构建成功 ≠ 实机成功；不要在宿主机或机器人上跑 Bazel，也不要把开发机 venv 直接拷上设备。</p>
+<h2 id="s2">🐳 二、开发容器（docker / DevContainer）</h2>
+<div class="codewrap"><span class="lang">bash</span><pre><code class="language-bash">git clone https://github.com/VitaDynamics/vbot-lab.git &amp;&amp;
+cd vbot-lab &amp;&amp;
+git checkout release/V1.6.0
+</code></pre></div>
+<ul>
+<li>Compose 配置：<code>docker/compose.yaml</code>，镜像 <code>dev-v0.0.1</code> 固定 digest（见 <code>catalog/release.json</code>），linux/amd64，匿名可拉取；</li>
+<li>宿主机先只读检查：<code>docker version</code>、<code>docker compose version</code>、<code>docker compose -f docker/compose.yaml config --quiet</code>；</li>
+<li><strong>优先复用已有容器</strong>（<code>docker ps -a</code> 核对镜像与挂载），已运行直接进入，不拉取不重建；</li>
+<li>VS Code / Claude Code 用户可用 <code>.devcontainer/</code> 配置直接打开，复用同一 dev 服务；</li>
+<li>容器内验证上下文：<code>python3 tools/container_context.py</code>（<code>context_status=eligible</code>）。</li>
 </ul>
-
-<div class="callout"><span class="t">📌 本课安全边界</span>本课以只读方式学习：容器构建、Bazel 编译与参数检查都不会向机器狗下发运动报文。五步部署中的实机执行只做讲解，不要求在本课完成。</div>
-
-<p>上一课我们把 Aorta 的 46 个话题与 ROS 2 桥接理清了：知道消息往哪里发。但“能发消息”不等于“能安全上线”。同一段 Python 代码，在笔记本上跑得好好的，换一台主机就可能因为 GCC 版本、aarch64 交叉编译或依赖错位而崩掉；更危险的是，一次没有边界的实机调试就可能触发看门狗甚至摔机。</p>
-<p>这一课解决三个问题：<b>环境怎么统一、代码怎么部署、骨架怎么防御。</b></p>
-
-<h2 id="s1">一、DevContainer + Bazel：把开发环境装进容器</h2>
-
-<p>为了杜绝因主机系统差异导致的 GCC 版本不匹配与 aarch64 交叉编译地狱，官方提供了标准开发容器。它把 Ubuntu 22.04、Bazel 7.6.1 与整套构建依赖固化在镜像里，开发者电脑只负责编辑代码。代码从哪里进入容器、产物从哪里出去，先看下面这张链路图：</p>
-
-<h3>1. 开发链路：宿主机 → 容器 → 机器狗</h3>
-
-<div class="arch" role="img" aria-label="DevContainer 开发链路图：开发者电脑通过代码挂载进入运行 Ubuntu 22.04 与 Bazel 7.6.1 的容器，容器经 SCP 部署出口把产物推送到机器狗计算主板 /userdata/vbot/apps/">
-  <div class="box host">
-    <span class="role">宿主机</span>
-    <b>开发者电脑</b>
-    <ul>
-      <li>x86_64 / macOS</li>
-      <li>VS Code + Dev Containers</li>
-      <li>源码工作区</li>
-    </ul>
-  </div>
-  <div class="pipe"><b>代码挂载</b><span class="arrow">⇄</span><small>bind mount</small></div>
-  <div class="box">
-    <span class="role">开发容器</span>
-    <b>Ubuntu 22.04 容器</b>
-    <ul>
-      <li><b>Bazel 7.6.1</b>：离线构建与校验</li>
-      <li>产物：编译产物 / Python Wheelhouse</li>
-      <li>不依赖宿主机 GCC</li>
-    </ul>
-  </div>
-  <div class="pipe"><b>部署出口</b><span class="arrow">⇢</span><small>SCP</small></div>
-  <div class="box robot">
-    <span class="role">目标实机</span>
-    <b>机器狗计算主板</b>
-    <ul>
-      <li>aarch64 运行环境</li>
-      <li><code>/userdata/vbot/apps/</code></li>
-      <li>实机安全执行</li>
-    </ul>
-  </div>
-</div>
-<div class="figcap">图 1：代码只在一处编辑，构建在容器内完成，产物经 SCP 从部署出口推送到实机</div>
-
-<h3>2. 容器一键启动</h3>
-
-<p>在 VS Code 中安装 <code>Dev Containers</code> 插件，打开工作区后选择 <b>“Reopen in Container”</b>；也可以直接在命令行执行：</p>
-
-<div class="codewrap"><span class="lang">bash</span><button class="copy">复制</button>
-<pre><code>docker compose -f docker/compose.yaml run --rm dev</code></pre>
-</div>
-
-<div class="callout"><span class="t">💡 为什么不再手工配环境</span>容器已经把 <b>Ubuntu 22.04 + Bazel 7.6.1</b> 固定下来。不要在宿主机上手工拼一套 GCC 再祈祷它能和实机一致——环境差异正是“本地能跑、实机发疯”的第一大来源。</div>
-
-<h3>3. Bazel 离线语法检查与构建</h3>
-
-<p>官方项目全面采用 Google Bazel 构建系统。下面两条命令覆盖了本课最常见的离线验证场景：</p>
-
-<div class="codewrap"><span class="lang">bash</span><button class="copy">复制</button>
-<pre><code># 本地快速类型检查与离线逻辑预览（无需物理连接机器狗）
-bazel run //recipes/subscribe-state:main
-
-# 编译 C++ 生产级节点
-bazel build //recipes/locomotion:main_cpp</code></pre>
-</div>
-
-<p>第一条命令运行状态订阅配方，做本地快速类型检查与离线逻辑预览，不需要物理连接机器狗；第二条命令编译 C++ 生产级节点，验证整条构建链路。这两步都发生在容器内，失败也不会碰到实机。</p>
-
-<h3>4. 环境基线速查</h3>
-
+<h2 id="s3">🏗️ 三、构建、预览与 Python 部署五步法</h2>
+<p>以只读的 <code>subscribe-state</code> 为例（<a href="https://github.com/VitaDynamics/vbot-lab/blob/main/docs/development/python-deployment.zh-CN.md">官方部署指南</a>）：</p>
+<p><strong>① 容器内暂存 SDK + 构建 + 预览 + 打包</strong>：</p>
+<div class="codewrap"><span class="lang">bash</span><pre><code class="language-bash">RECIPE=subscribe-state &amp;&amp;
+python3 tools/fetch_sdk.py --output artifacts/edu-sdk-2026.10.31 &amp;&amp;
+bazel build &quot;//recipes/$RECIPE:main&quot; &amp;&amp;
+bazel run &quot;//recipes/$RECIPE:main&quot; &amp;&amp;
+python3 tools/package_python.py --recipe &quot;$RECIPE&quot; \
+  --assets-dir artifacts/edu-sdk-2026.10.31 --output &quot;artifacts/python-$RECIPE&quot; &amp;&amp;
+python3 tools/package_python.py --verify &quot;artifacts/python-$RECIPE&quot;
+</code></pre></div>
+<p>打包产物含精简源码（<code>recipes/common.py</code> + 所选入口）、四个 ARM64 wheel、<code>requirements.txt</code>、<code>SHA256SUMS</code> 与 <code>PACKAGE_MANIFEST.json</code>——不含 venv、不含整个仓库。</p>
+<p><strong>② 传输到设备</strong>（宿主机执行，目标目录如 <code>/userdata/vbot/apps/subscribe-state</code>）。</p>
+<p><strong>③ 设备上创建 venv 并离线安装</strong>：</p>
+<div class="codewrap"><span class="lang">bash</span><pre><code class="language-bash">tar -xzf python-recipe.tar.gz &amp;&amp;
+unset PYTHONPATH &amp;&amp; unset AORTA_CORE_FFI_LIB &amp;&amp; export PYTHONNOUSERSITE=1 &amp;&amp;
+python3 -m venv .venv &amp;&amp;
+.venv/bin/python -m pip install --no-index --find-links wheelhouse -r requirements.txt &amp;&amp;
+.venv/bin/python -c 'import aorta; core = aorta.load_library(); print(&quot;ABI&quot;, core.aorta_abi_version())'
+</code></pre></div>
+<p><strong>④ 加载设备环境并运行</strong>：</p>
+<div class="codewrap"><span class="lang">bash</span><pre><code class="language-bash">. .venv/bin/activate &amp;&amp;
+export PATH=&quot;/opt/vita/aorta/bin:$PATH&quot; &amp;&amp;
+export ZENOH_SESSION_CONFIG_URI=/opt/vita/aorta/edu/edu_session.json5 &amp;&amp;
+python -m recipes.subscribe-state.main --execute --count 3 --timeout 10
+</code></pre></div>
+<p><strong>⑤ 验收</strong>：收到 3 条解码后的 <code>/locomotion/status</code>。可选依赖：音视频保存需 <code>numpy==2.2.6</code>，相机解码另需 <code>av==16.1.0</code>（Release 不附带，自行准备配套 wheel）。</p>
+<h3>离线 Bazel 构建</h3>
+<p>无外网环境用 <a href="https://github.com/VitaDynamics/vbot-lab/blob/main/docs/development/offline-build.zh-CN.md">offline-build 指南</a>：Bazel 7.6.1 + 配套依赖包（公开规则 + 注册表元数据），<code>tools/bazel_offline.py</code> 入口；ARM64 交叉工具链在镜像内（GCC/G++ 11）。依赖包需提前在联网机器生成，SDK 制品从 GitHub Releases 下载后校验哈希带入。</p>
+<h3>C++ 路径</h3>
+<p><code>bazel build //recipes/&lt;name&gt;:main_cpp</code> 交叉编译，部署二进制 + 库，设备直接运行 <code>./bin/&lt;name&gt;</code>，无需 Python。见 <a href="https://github.com/VitaDynamics/vbot-lab/blob/main/packages/aorta/cpp/README.zh-CN.md">C++ SDK 指南</a>。</p>
+<h2 id="s4">🤖 四、核心新增：vbot-lab + Claude Code / Codex 的 AI Coding 工作流</h2>
+<p><strong>这是本轮开发范式的主角</strong>：官方仓库内置三个 Coding Agent Skill，Claude Code 与 Codex 共享同一份内容源 <code>skills/</code>：</p>
 <table>
-  <thead>
-    <tr><th>层级</th><th>基线</th><th>说明</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>宿主机</td><td>x86_64 / macOS</td><td>只负责编辑代码，通过 VS Code + Dev Containers 接入</td></tr>
-    <tr><td>开发容器</td><td>Ubuntu 22.04 + Bazel 7.6.1</td><td>提供一致的构建与类型校验环境</td></tr>
-    <tr><td>目标主板</td><td>aarch64 计算主板</td><td>部署目录 <code>/userdata/vbot/apps/</code></td></tr>
-    <tr><td>构建产物</td><td>编译产物 / Python Wheelhouse</td><td>经 SCP 推送至实机</td></tr>
-  </tbody>
+<thead>
+<tr>
+<th style="text-align: left;">Skill</th>
+<th style="text-align: left;">触发场景</th>
+<th style="text-align: left;">Claude Code</th>
+<th style="text-align: left;">Codex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>vbot-dev-setup</code></td>
+<td style="text-align: left;">环境清点、容器复用、部署与首次收数</td>
+<td style="text-align: left;"><code>/vbot-dev-setup</code></td>
+<td style="text-align: left;"><code>$vbot-dev-setup</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>vbot-app-dev</code></td>
+<td style="text-align: left;">创建/扩展 Python/C++ 应用</td>
+<td style="text-align: left;"><code>/vbot-app-dev</code></td>
+<td style="text-align: left;"><code>$vbot-app-dev</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>vbot-diagnose</code></td>
+<td style="text-align: left;">分层只读诊断已有故障</td>
+<td style="text-align: left;"><code>/vbot-diagnose</code></td>
+<td style="text-align: left;"><code>$vbot-diagnose</code></td>
+</tr>
+</tbody>
 </table>
-
-<h2 id="s2">二、官方端到端五步部署工作流</h2>
-
-<p>千万别一上来就盲目把代码塞进机器狗。官方把从本地到实机的路径拆成五步：前一步没验收，不要跳下一步。五步走完，你拿到的不是“看起来能跑”，而是“每一步都可解释、可回退”。</p>
-
-<h3>1. 五步流程图</h3>
-
-<div class="flow5" role="img" aria-label="官方端到端五步部署流程图：第一步 check_environment 本地离线依赖与只读自检，第二步 Docker 容器与 SSH 建立 BatchMode 免密通道，第三步 Python SDK 沙箱创建独立 venv 并离线安装校验，第四步 Bazel 编译首个状态订阅配方，第五步 SCP 推送至 /userdata/vbot/apps/ 并完成物理响应验证">
-  <div class="f5">
-    <div class="n">1</div>
-    <div class="c"><b>第一步：check_environment</b><span>本地离线依赖与只读自检</span></div>
-  </div>
-  <div class="f5">
-    <div class="n">2</div>
-    <div class="c"><b>第二步：Docker 容器与 SSH</b><span>拉取官方镜像，建立 BatchMode 免密通道</span></div>
-  </div>
-  <div class="f5">
-    <div class="n">3</div>
-    <div class="c"><b>第三步：Python SDK 沙箱</b><span>在板载环境创建独立 <code>venv</code>，离线安装校验</span></div>
-  </div>
-  <div class="f5">
-    <div class="n">4</div>
-    <div class="c"><b>第四步：Bazel 编译配方</b><span>构建首个状态订阅配方，体验默认离线预览</span></div>
-  </div>
-  <div class="f5 end">
-    <div class="n">5</div>
-    <div class="c"><b>第五步：SCP 推送与物理响应</b><span>部署至 <code>/userdata/vbot/apps/</code>，实机安全执行</span></div>
-  </div>
-</div>
-<div class="figcap">图 2：从本地自检到物理响应，五步顺序固定；越靠后，越接近不可回退的物理世界</div>
-
-<h3>2. 逐步验收要点</h3>
-
-<ol class="steps">
-  <li><b>Step 1：check_environment 离线自检</b>在本地运行 <code>python3 tools/check_environment.py --profile host</code>，确认本地 Python ≥ 3.10、Docker 与 SSH 客户端完备。</li>
-  <li><b>Step 2：建立安全通道</b>通过 <code>ssh-copy-id</code> 注入 <code>ed25519</code> 公钥，再通过 <code>ssh -o BatchMode=yes vbot true</code> 验证免密畅通。</li>
-  <li><b>Step 3：端侧环境隔离</b>登录主板后在 <code>/userdata/vbot/</code> 下创建独立 <code>venv</code>，验证 SHA256 校验和并安装 <code>edu-sdk-2026.9.24</code> 三件套。</li>
-  <li><b>Step 4：离线预览守卫</b>使用 Bazel 编译测试配方。在未带 <code>--execute</code> 标志前，程序仅向终端打印 JSON 预览，杜绝误操作。</li>
-  <li><b>Step 5：物理响应验证</b>使用 SCP 推送程序包，登录实机加上 <code>--execute</code> 与 <code>--confirm-motion</code>，见证物理四足的真实响应！</li>
+<p>配置步骤：</p>
+<ol>
+<li>用 Claude Code / Codex 打开 <code>vbot-lab</code>（<code>release/V1.6.0</code> 分支）。Claude Code 读 <code>CLAUDE.md</code>（导入 <code>AGENTS.md</code>），经 <code>.claude/skills/</code> 发现 Skill；Codex 读 <code>AGENTS.md</code>，经 <code>.agents/skills/</code>；</li>
+<li>工作副本需<strong>保留软链接</strong>（Linux/WSL/开发容器合适；Windows 复制或解压后需验证链接）；</li>
+<li>第一句提示词推荐：<em>“检查这台工作站是否具备 VBOT 开发条件。报告已有工具、缺失依赖和发布限制。不要安装软件，也不要连接机器人。”</em>；</li>
+<li><strong>在自己的应用仓库工作</strong>：保留完整 vbot-lab 副本，把需要的 Skill 目录分别软链接进应用仓库的 <code>.claude/skills/</code> / <code>.agents/skills/</code>（不整目录替换、不只拷 SKILL.md）；</li>
+<li>新建应用用 <code>tools/create_app.py --language python|cpp &lt;目录&gt;</code>——复制的是健康监测 Blueprint 骨架，业务逻辑按任务修改；</li>
+<li>Agent 生成代码的事实链：<code>catalog/capabilities.json</code> → 接口文档 → <code>schemas/</code> → Recipes 参考实现。<strong>构建/预览通过不等于实机验证</strong>，新增实机示例发布前需设备验证。</li>
 </ol>
-
-<div class="callout danger"><span class="t">🚨 唯一的物理边界</span><code>--execute</code> 是“离线预览”与“实机写入”的分水岭；运动控制还必须显式传 <code>--confirm-motion</code>；麦克风录音与摄像头采流必须显式传 <code>--consent</code>。少一个标志，要么被程序拒绝，要么根本不该动。</div>
-
-<div class="callout warn"><span class="t">🔑 BatchMode 失败不要硬闯</span><code>BatchMode=yes</code> 的含义是禁止交互式密码提示。它验证失败，说明公钥没有真正注入或权限不对；不要靠反复输密码掩盖问题，先回头检查 <code>~/.ssh</code> 与 <code>authorized_keys</code>。</div>
-
-<h2 id="s3">三、深度解构 recipes/common.py：四大防御原则</h2>
-
-<p>在 <code>vbot-lab</code> 中，所有任务脚本都严格继承自 <code>recipes/common.py</code>。这 140 多行代码凝结了工业级机器人开发的防御性设计。对二次开发者来说，最重要的不是背代码，而是理解四个原则为什么存在——它们分别对应实机上最昂贵的一类事故。</p>
-
-<div class="principles">
-  <div class="pcard">
-    <h3><span class="idx">01</span>默认离线安全</h3>
-    <ul>
-      <li>凡是不带 <code>--execute</code> 的运行命令，程序<b>绝不向底层下发任何物理位移报文</b>，仅向终端打印 JSON 格式的目标动作预览。</li>
-      <li>运动控制必须显式传递 <code>--confirm-motion</code>。</li>
-      <li>麦克风录音与摄像头采流必须显式传递 <code>--consent</code>。</li>
-    </ul>
-  </div>
-  <div class="pcard">
-    <h3><span class="idx">02</span>有界一切</h3>
-    <ul>
-      <li><b>超时有界</b>：所有网络接收超时强制约束在 <code>(0, 120]</code> 秒内，杜绝无超时等待导致的永久挂死。</li>
-      <li><b>队列深度截断</b>：Aorta 消息接收队列深度严格限定为 <b>16</b>，消费不及时就主动丢弃最旧样本并向 stderr 抛出警告。</li>
-      <li><b>单样本体积上限</b>：单个点云或图像数据包上限截断为 <b>8 MiB</b>。</li>
-    </ul>
-  </div>
-  <div class="pcard">
-    <h3><span class="idx">03</span>版本硬性钉死</h3>
-    <ul>
-      <li>脚本启动前，必须通过 <code>importlib.metadata</code> 校验 SDK 三件套：<code>aorta</code>、<code>aorta-msgs</code>、<code>vbot-edu-msgs</code>。</li>
-      <li>版本号不一致立刻阻断，不给“先跑起来再说”的机会。</li>
-      <li>目标只有一个：杜绝因协议版本错位引发不可预测动作。</li>
-    </ul>
-  </div>
-  <div class="pcard">
-    <h3><span class="idx">04</span>优雅停机与安全归零</h3>
-    <ul>
-      <li>捕获系统的 <code>SIGINT</code>（Ctrl+C）与 <code>SIGTERM</code> 信号。</li>
-      <li>在进程退出的微秒级时间窗口内，向底盘注入全零速度急停报文。</li>
-      <li>让“停下来”成为默认结局，而不是依赖操作者的反应速度。</li>
-    </ul>
-  </div>
-</div>
-
-<h3>硬约束速查表</h3>
-
+<h2 id="s5">🔭 五、可视化联调：Vbot Viewer 与 Foxglove</h2>
+<h3>Vbot Viewer（模型，无需连机）</h3>
+<p><a href="https://vbot-viewer.vitarobot.cc/?model=VbotBaboEDU">打开 Viewer</a>：浏览 URDF、关节限位、连杆惯量、碰撞体；可编辑本地变体并导出。<strong>拖滑条不控制真机</strong>；共享模型的「+ 关键帧」会保存到服务端，其他用户可见，慎用。本地模型文件在 vbot-lab <code>assets/robots/foot_quadruped/</code>。</p>
+<h3>Foxglove（实时消息，需连机）</h3>
+<p>设备端运行 <code>aorta-foxglove-bridge</code>，电脑 Foxglove 走 WebSocket：</p>
 <table>
-  <thead>
-    <tr><th>防线</th><th>硬约束</th><th>拦截的风险</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>网络接收超时</td><td>强制落在 <code>(0, 120]</code> 秒</td><td>无超时等待导致线程永久挂死</td></tr>
-    <tr><td>Aorta 接收队列</td><td>深度固定 <b>16</b>，消费不及时丢弃最旧样本并警告</td><td>队列无限堆积，内存 OOM 撑爆主板</td></tr>
-    <tr><td>单样本体积</td><td>点云 / 图像单包上限 <b>8 MiB</b></td><td>超大包拖垮实时线程与内存</td></tr>
-    <tr><td>SDK 版本</td><td><code>aorta</code>、<code>aorta-msgs</code>、<code>vbot-edu-msgs</code> 与 <code>edu-sdk-2026.9.24</code> 对齐</td><td>协议版本错位引发不可预测动作</td></tr>
-    <tr><td>退出信号</td><td>捕获 <code>SIGINT</code> / <code>SIGTERM</code>，退出窗口注入全零速度</td><td>退出瞬间缺少急停兜底</td></tr>
-  </tbody>
+<thead>
+<tr>
+<th style="text-align: left;">连接方式</th>
+<th style="text-align: left;">设备监听</th>
+<th style="text-align: left;">电脑连接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">有线直连</td>
+<td style="text-align: left;"><code>192.168.126.2:8765</code></td>
+<td style="text-align: left;"><code>ws://192.168.126.2:8765</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Wi-Fi + SSH 隧道</td>
+<td style="text-align: left;"><code>127.0.0.1:8765</code></td>
+<td style="text-align: left;">隧道后连 <code>ws://127.0.0.1:8765</code></td>
+</tr>
+</tbody>
 </table>
+<p>Wi-Fi 示例（设备 shell）：</p>
+<div class="codewrap"><span class="lang">bash</span><pre><code class="language-bash">aorta-foxglove-bridge \
+  --group default \
+  --zenoh-config /opt/vita/aorta/edu/edu_session.json5 \
+  --host 127.0.0.1 --port 8765 --server-name edu-vbot \
+  --include bms_state --include imu_raw \
+  --blacklist-full 'aorta/*/ctx/**' \
+  --blacklist-full 'aorta/*/sys/telemetry/**' \
+  --ctx-snapshot-interval-ms 0
+</code></pre></div>
+<p>电脑侧：<code>ssh -L 8765:127.0.0.1:8765 vbot@&lt;robot-wifi-ip&gt;</code>，Foxglove 连 <code>ws://127.0.0.1:8765</code>。只 include 需要的流，避免同时订阅多路视频 + 点云；含音频/相机时先取得被采集人授权。有线场景可用设备发布的 <code>/opt/vita/aorta/edu/foxglove_bridge.yaml</code> 全量配置。</p>
 
-<div class="callout warn"><span class="t">⚠️ 这些数字不是风格偏好</span>机器狗的板载内存与实时线程极其宝贵。任何“先收着、以后处理”的无限扩张数据结构，最终都会以 OOM 或看门狗超时的形式出现在实机上——而那时机器狗已经在动了。</div>
 
-<h2 id="s4">四、极简标准工程模板</h2>
-
-<p>开发自己的 Python 二开项目时，推荐遵循以下结构。目录只保留必要层级：容器编排、离线自检、配方骨架与你的任务入口；业务代码永远只写业务，安全守卫交给骨架。</p>
-
-<div class="codewrap"><span class="lang">tree</span><button class="copy">复制</button>
-<pre class="tree"><code><span class="key">vbot-lab/</span>
-├── docker/
-│   └── compose.yaml            <span class="cm"># 一键启动开发容器</span>
-├── tools/
-│   └── check_environment.py    <span class="cm"># Step 1 本地离线自检</span>
-├── recipes/
-│   ├── common.py               <span class="cm"># 生产级防御骨架（所有任务继承）</span>
-│   ├── subscribe-state/        <span class="cm"># //recipes/subscribe-state:main</span>
-│   └── locomotion/             <span class="cm"># //recipes/locomotion:main_cpp</span>
-└── my_task.py                  <span class="cm"># 你的二开任务入口（套用下方模板）</span></code></pre>
-</div>
-
-<h3>关键文件职责表</h3>
-
-<table>
-  <thead>
-    <tr><th>路径</th><th>职责</th><th>对应本课</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>docker/compose.yaml</code></td><td>开发容器编排，一条命令拉起 dev 服务</td><td>容器一键启动</td></tr>
-    <tr><td><code>tools/check_environment.py</code></td><td>本地 Python、Docker、SSH 依赖自检</td><td>五步 Step 1</td></tr>
-    <tr><td><code>recipes/common.py</code></td><td>离线守卫、有界约束、版本校验、信号急停</td><td>四大防御原则</td></tr>
-    <tr><td><code>recipes/subscribe-state/</code></td><td>首个状态订阅配方</td><td><code>bazel run</code> 离线预览</td></tr>
-    <tr><td><code>recipes/locomotion/</code></td><td>C++ 生产级节点</td><td><code>bazel build</code> 编译</td></tr>
-    <tr><td><code>my_task.py</code></td><td>只写业务逻辑的任务入口</td><td>下方最小模板</td></tr>
-  </tbody>
-</table>
-
-<h3>1. 最小任务节点模板</h3>
-
-<p>下面这份模板把三道闸门写进了最小可运行结构：超时范围校验、离线预览守卫、异常与资源兜底。代码照录自源文档，可直接作为二开起点：</p>
-
-<div class="codewrap"><span class="lang">python</span><button class="copy">复制</button>
-<pre><code>import argparse
-import sys
-import time
-
-def parse_args():
-    parser = argparse.ArgumentParser(description="VBOT 生产级任务节点")
-    parser.add_argument("--execute", action="store_true", help="允许向机器人实机写入指令")
-    parser.add_argument("--timeout", type=float, default=10.0, help="任务有界超时时间(1-120秒)")
-    parser.add_argument("--confirm-motion", action="store_true", help="运动授权确认")
-    return parser.parse_args()
-
-def main():
-    args = parse_args()
-    
-    # 1. 强制超时范围校验
-    if not (0 &lt; args.timeout &lt;= 120):
-        print(f"❌ 错误: 超时时间 {args.timeout}s 超出有效安全区间 (0, 120]！", file=sys.stderr)
-        sys.exit(1)
-
-    # 2. 离线预览守卫
-    if not args.execute:
-        print("ℹ️ [离线预览模式] 当前未传入 --execute，仅输出仿真参数：")
-        print(f"{{ 'target_timeout': {args.timeout}, 'motion_confirmed': {args.confirm_motion} }}")
-        sys.exit(0)
-
-    # 3. 核心业务逻辑（带异常兜底）
-    print("🚀 [实机执行] 正在启动机器人控制任务...")
-    try:
-        # TODO: 执行具身智能逻辑
-        time.sleep(1)
-    except KeyboardInterrupt:
-        print("\n⚠️ 任务被外部中断，正在恢复待命状态...", file=sys.stderr)
-    finally:
-        print("✅ 资源安全释放，退出。")
-
-if __name__ == '__main__':
-    main()</code></pre>
-</div>
-
-<h3>2. 模板里的三道闸门</h3>
-
-<ol class="steps">
-  <li><b>超时闸门</b><code>if not (0 &lt; args.timeout &lt;= 120)</code> 把超时锁进 <code>(0, 120]</code> 秒；越界直接写 stderr 并以非零码退出，连预览都不给。</li>
-  <li><b>离线闸门</b><code>if not args.execute</code> 时只打印目标动作的 JSON 预览并 <code>sys.exit(0)</code>，绝不触碰物理底盘。</li>
-  <li><b>退出闸门</b>用 <code>except KeyboardInterrupt</code> 接住 Ctrl+C，用 <code>finally</code> 兜住资源释放，保证中断路径也能干净收场。</li>
-</ol>
-
-<div class="callout warn"><span class="t">🧱 这是“最小骨架”，不是完整生产骨架</span>模板用于讲清三道闸门的结构。真正上机请继承 <code>recipes/common.py</code>，让 SDK 版本校验、队列截断、信号急停与 <code>--confirm-motion</code> / <code>--consent</code> 全部生效。</div>
-
-<h2 id="s5">五、🧪 小实验：安全边界检查器</h2>
-
-<p>把一段运动指令压缩成三个数字：走多快（vx）、走多久（duration）、以多高的频率持续发包（rate）。下面的检查器会按生产骨架的三道边界即时判定，拖动滑块就能看到哪一条先越界。</p>
-
-<h3>1. 拖动参数，观察即时判定</h3>
-
-<div class="lab">
-  <h4>🧪 小实验：安全边界检查器</h4>
-  <p>判定口径：vx ≤ 0.5 m/s（官方行走配方建议 0.1–0.5）、duration ≤ 10 s、发布频率 ≥ 10 Hz（看门狗 0.5 s 收不到新指令即自动悬停）。阈值仅用于教学自查，真机以官方最新文档与现场物理急停为准。</p>
-
-  <div class="ctl">
-    <div class="ctl-head"><label for="vx">线速度 vx</label><output id="vxval" for="vx">0.20 m/s</output></div>
-    <input type="range" id="vx" min="0" max="1" step="0.05" value="0.2" aria-label="线速度 vx，单位米每秒">
-    <div class="ctl-hint">范围 0 – 1.0 m/s · 安全上限 0.5 m/s</div>
-  </div>
-
-  <div class="ctl">
-    <div class="ctl-head"><label for="dur">持续时间 duration</label><output id="durval" for="dur">2.0 s</output></div>
-    <input type="range" id="dur" min="0.5" max="30" step="0.5" value="2" aria-label="持续时间，单位秒">
-    <div class="ctl-hint">范围 0.5 – 30 s · 单次动作上限 10 s</div>
-  </div>
-
-  <div class="ctl">
-    <div class="ctl-head"><label for="rate">发布频率 rate</label><output id="rateval" for="rate">20 Hz</output></div>
-    <input type="range" id="rate" min="1" max="30" step="1" value="20" aria-label="发布频率，单位赫兹">
-    <div class="ctl-hint">范围 1 – 30 Hz · 低于 10 Hz 有看门狗风险</div>
-  </div>
-
-  <div class="btnrow"><button id="labbtn" type="button">检查</button><span class="hint">拖动滑块会即时重算，也可以点按钮复算</span></div>
-
-  <div id="labres" class="result" role="status" aria-live="polite"></div>
-
-  <div class="codewrap"><span class="lang">json · 离线预览</span><button class="copy">复制</button>
-<pre><code id="labjson"></code></pre>
-  </div>
-</div>
-
-<h3>2. 三条边界分别在防什么</h3>
-
-<table>
-  <thead>
-    <tr><th>参数</th><th>本实验边界</th><th>越界后的工程含义</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>线速度 <code>vx</code></td><td>≤ 0.5 m/s</td><td>已超出官方行走配方建议范围，实机风险随速度上升，制动与人为接管都更困难</td></tr>
-    <tr><td>持续时间 <code>duration</code></td><td>≤ 10 s</td><td>单次动作过长，异常时留给操作者与看门狗的反应窗口更小；应拆分动作并保留有界超时</td></tr>
-    <tr><td>发布频率 <code>rate</code></td><td>≥ 10 Hz</td><td>底层看门狗 0.5 s 收不到新指令就自动悬停，低频发包会让动作走走停停甚至触发保护</td></tr>
-  </tbody>
-</table>
-
-<div class="callout"><span class="t">💡 这个检查器不替代实机演练</span>它只覆盖三个最容易被忽视的参数。真机测试前，仍要把物理急停放在手边、在开阔场地进行，并逐项确认 <code>--execute</code> 与 <code>--confirm-motion</code> 的授权边界。</div>
-
-<h2 id="s6">六、本课小结</h2>
-
-<table>
-  <thead>
-    <tr><th>主题</th><th>一句话记住</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>DevContainer + Bazel</td><td>宿主机只编辑，容器内用 Ubuntu 22.04 + Bazel 7.6.1 完成离线构建与类型校验</td></tr>
-    <tr><td>五步部署</td><td><code>check_environment</code> → Docker/SSH → SDK 沙箱 → Bazel 配方 → SCP 推送与物理响应</td></tr>
-    <tr><td><code>recipes/common.py</code></td><td>默认离线安全、有界一切、版本硬性钉死、优雅停机归零</td></tr>
-    <tr><td>工程模板</td><td>目录分层 + 三道闸门，业务代码只写业务</td></tr>
-  </tbody>
-</table>
-
-<ul class="goals">
-  <li>环境差异交给容器，构建验证交给 Bazel，不再手工拼宿主机工具链</li>
-  <li>没带 <code>--execute</code> 只配看 JSON 预览；运动控制还要 <code>--confirm-motion</code></li>
-  <li>超时 <code>(0, 120]</code>、队列深度 16、单包 8 MiB、SDK 三件套版本必须对齐</li>
-  <li>上机前用安全边界检查器过一遍 vx、duration 与发布频率</li>
-</ul>
-
-<div class="callout"><span class="t">⏭️ 下一模块预告</span>环境与部署链路打通后，我们进入 <b>03 运控、感知与多模态 Agent</b>。第一课从状态订阅走向运动控制进阶与 RCP DAG 动作流编排：<a href="../03-embodied-agent/lesson_01.html">运动控制进阶与 RCP DAG 动作流编排</a>。</div>
-
-</div>
-
-<div class="wrap" style="padding-top:0">
 <footer class="nav">
-  <a href="lesson_02.html"><span class="dir">← 上一课</span><span class="ttl">2.2 Aorta（Zenoh 46 话题）主干道与 ROS 2 兼容子集</span></a>
-  <a class="home-link" href="index.html"><span class="dir">目录</span><span class="ttl">返回目录</span></a>
-  <a href="../03-embodied-agent/lesson_01.html" style="text-align:right"><span class="dir">下一课 →</span><span class="ttl">03 运动控制进阶与 RCP DAG 动作流编排</span></a>
+<a href="lesson_02.html"><span class="dir">← 上一课</span><span class="ttl">2.2 Aorta 与 ROS 2</span></a>
+<a class="home-link" href="index.html"><span class="dir">📚</span><span class="ttl">模块目录</span></a>
+<a href="../03-embodied-agent/lesson_01.html"><span class="dir">下一模块 →</span><span class="ttl">3.1 运控进阶与 RCP 编排</span></a>
 </footer>
-</div>
 
+</div>
 </main>
 
 <script>
-document.querySelectorAll('.copy').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    var pre=btn.parentElement.querySelector('pre');
-    if(!pre)return;
-    navigator.clipboard.writeText(pre.textContent).then(function(){
-      btn.textContent='已复制'; setTimeout(function(){btn.textContent='复制'},1500);
+
+document.querySelectorAll('.codewrap').forEach(function(w){
+  var b=document.createElement('button');b.className='copy';b.textContent='复制';
+  b.onclick=function(){
+    var c=w.querySelector('pre code')||w.querySelector('pre');
+    navigator.clipboard.writeText(c.innerText).then(function(){
+      b.textContent='已复制';setTimeout(function(){b.textContent='复制';},1500);
     });
-  });
+  };
+  w.appendChild(b);
 });
-(function(){
-  var vx=document.getElementById('vx');
-  if(!vx)return;
-  var dur=document.getElementById('dur');
-  var rate=document.getElementById('rate');
-  var vxval=document.getElementById('vxval');
-  var durval=document.getElementById('durval');
-  var rateval=document.getElementById('rateval');
-  var res=document.getElementById('labres');
-  var json=document.getElementById('labjson');
 
-  function check(){
-    var v=parseFloat(vx.value);
-    var d=parseFloat(dur.value);
-    var h=parseInt(rate.value,10);
-    vxval.textContent=v.toFixed(2)+' m/s';
-    durval.textContent=d.toFixed(1)+' s';
-    rateval.textContent=h+' Hz';
-
-    var problems=[];
-    if(v>0.5){
-      problems.push({t:'线速度 vx 超过安全上限',d:'当前 '+v.toFixed(2)+' m/s，官方行走配方建议 0.1–0.5 m/s。建议：降到 0.5 m/s 及以下，首次实机从 0.2 m/s 起步。'});
-    }
-    if(d>10){
-      problems.push({t:'持续时间 duration 过长',d:'当前 '+d.toFixed(1)+' s。单次动作建议不超过 10 s，并保留有界超时（骨架上限 (0, 120] s）。建议：拆分动作或缩短到 10 s 内。'});
-    }
-    if(h<10){
-      problems.push({t:'发布频率低于 10 Hz',d:'当前 '+h+' Hz。底层看门狗 0.5 s 收不到新指令就会悬停，低频发包等于主动触发急停。建议：提高到 10 Hz 以上，生产骨架常用 20 Hz。'});
-    }
-
-    if(problems.length){
-      var html='<b>发现 '+problems.length+' 项不符合生产级骨架约束：</b><ul>';
-      for(var i=0;i<problems.length;i++){
-        html+='<li><b>'+problems[i].t+'</b>：'+problems[i].d+'</li>';
-      }
-      html+='</ul>';
-      res.className='result bad';
-      res.innerHTML=html;
-    }else{
-      res.className='result ok';
-      res.innerHTML='<b>✅ 符合生产级骨架约束</b><br>vx '+v.toFixed(2)+' m/s · 持续 '+d.toFixed(1)+' s · '+h+' Hz，三道边界全部通过。';
-    }
-
-    json.textContent='{\n  "vx_mps": '+v.toFixed(2)+',\n  "duration_s": '+d.toFixed(1)+',\n  "publish_hz": '+h+',\n  "execute": false\n}';
-  }
-
-  [vx,dur,rate].forEach(function(el){el.addEventListener('input',check);});
-  document.getElementById('labbtn').addEventListener('click',check);
-  check();
-})();
 </script>
 </body>
 </html>
